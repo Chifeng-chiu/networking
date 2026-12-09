@@ -635,6 +635,165 @@
         @media (max-width: 900px) {
             .tu-grid { grid-template-columns: 1fr; }
         }
+
+        /* === 代理伺服器筆記卡片（對齊淺色藍紫風格） === */
+        .proxy-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 24px 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+            color: #1e293b;
+            line-height: 1.75;
+        }
+
+        .proxy-card-title {
+            margin: 0 0 16px 0;
+            padding-bottom: 10px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #0f172a;
+            border-bottom: 2px solid #e0e7ff;
+        }
+
+        .proxy-list {
+            margin: 0 0 20px 0;
+            padding-left: 20px;
+            font-size: 0.96rem;
+        }
+
+        .proxy-list li {
+            margin-bottom: 8px;
+        }
+
+        .proxy-card code {
+            background: #eff6ff;
+            color: #2563eb;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.88em;
+        }
+
+        .proxy-subtitle {
+            margin: 20px 0 10px 0;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        /* 圖解外框 */
+        .proxy-diagram-box {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 18px 20px;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .proxy-flow-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .proxy-flow-label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            min-width: 72px;
+            text-align: center;
+        }
+
+        .proxy-flow-label.forward {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .proxy-flow-label.reverse {
+            background: #ede9fe;
+            color: #6d28d9;
+        }
+
+        .proxy-flow-nodes {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .proxy-flow-nodes .node {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 5px 11px;
+            color: #334155;
+            font-weight: 500;
+        }
+
+        .proxy-flow-nodes .node.proxy-blue {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .proxy-flow-nodes .node.proxy-purple {
+            background: #6d28d9;
+            border-color: #6d28d9;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .proxy-flow-nodes .arrow {
+            color: #3b82f6;
+            font-weight: 700;
+        }
+
+        .proxy-caption {
+            margin: 8px 0 18px 0;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        /* 比較表格 */
+        .proxy-table-wrap {
+            overflow-x: auto;
+        }
+
+        .proxy-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.93rem;
+        }
+
+        .proxy-table th,
+        .proxy-table td {
+            padding: 11px 14px;
+            text-align: left;
+            border: 1px solid #e2e8f0;
+        }
+
+        .proxy-table th {
+            background: #f8fafc;
+            color: #1e293b;
+            font-weight: 700;
+        }
+
+        .proxy-table tr:last-child td {
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .proxy-table tbody tr:hover,
+        .proxy-table tbody tr:hover td {
+            background: #f8fafc;
+        }
     </style>
 </head>
 <body class="has-sidebar">
@@ -5040,7 +5199,7 @@ http://[::1]/                       ← 瀏覽本機 IPv6 網站</div>
     <section id="notes">
         <div class="sec-title">
             <h2>📝 隨堂筆記</h2>
-            <p>上課補充的實務筆記 — HTTP 方法、狀態碼、IP 尋徑表（Routing Table）與最長前綴匹配，以及可程式化路由器與防火牆導流（Traffic Redirection）等重點</p>
+            <p>上課補充的實務筆記 — HTTP 方法、狀態碼、IP 尋徑表（Routing Table）與最長前綴匹配、可程式化路由器與防火牆導流（Traffic Redirection），以及代理伺服器（Forward / Reverse Proxy）等重點</p>
         </div>
 
         <div class="card">
@@ -5538,6 +5697,88 @@ http://[::1]/                       ← 瀏覽本機 IPv6 網站</div>
                 <strong>考試常見題：</strong>為什麼預設路由 <code>0.0.0.0/0</code> 每次比對都會符合，卻不會攔截所有封包？
                 因為它的 Mask 只有 0 個 1，在最長前綴匹配中優先權最低，只有其他規則都不符合時才會走預設閘道。
             </blockquote>
+        </div>
+
+        <div class="proxy-card">
+            <h3 class="proxy-card-title">代理伺服器（Forward Proxy）與反向代理（Reverse Proxy）</h3>
+
+            <ul class="proxy-list">
+                <li>
+                    <strong>正向代理</strong>（<code>Forward Proxy</code>，一般簡稱代理伺服器）：站在<strong>用戶端（Client）</strong>這邊，替使用者向外部網站請求資料，負責<strong>隱藏用戶端真實 IP</strong>。
+                </li>
+                <li>
+                    <strong>反向代理</strong>（<code>Reverse Proxy</code>）：站在<strong>伺服器端（Server）</strong>前面，替後端伺服器接收外部請求並轉發，負責<strong>隱藏後端伺服器架構與真實 IP</strong>。
+                </li>
+                <li>
+                    常見工具：正向代理如 <code>Squid</code>、企業內網代理；反向代理如 <code>Nginx</code>、<code>Cloudflare</code>、<code>HAProxy</code>。
+                </li>
+            </ul>
+
+            <h4 class="proxy-subtitle">圖解：正向代理與反向代理的保護對象剛好相反</h4>
+            <div class="proxy-diagram-box">
+                <div class="proxy-flow-row">
+                    <span class="proxy-flow-label forward">正向代理</span>
+                    <div class="proxy-flow-nodes">
+                        <span class="node">Client (隱藏)</span>
+                        <span class="arrow">→</span>
+                        <span class="node proxy-blue">Forward Proxy</span>
+                        <span class="arrow">→</span>
+                        <span class="node">Internet</span>
+                        <span class="arrow">→</span>
+                        <span class="node">Server</span>
+                    </div>
+                </div>
+                <div class="proxy-flow-row">
+                    <span class="proxy-flow-label reverse">反向代理</span>
+                    <div class="proxy-flow-nodes">
+                        <span class="node">Client</span>
+                        <span class="arrow">→</span>
+                        <span class="node">Internet</span>
+                        <span class="arrow">→</span>
+                        <span class="node proxy-purple">Reverse Proxy</span>
+                        <span class="arrow">→</span>
+                        <span class="node">Servers (隱藏)</span>
+                    </div>
+                </div>
+            </div>
+            <p class="proxy-caption">
+                圖：正向代理像「代購」，幫買家出面；反向代理像「公司總機」，幫後端客服分流並擋在最前面。
+            </p>
+
+            <h4 class="proxy-subtitle">重點比較表</h4>
+            <div class="proxy-table-wrap">
+                <table class="proxy-table">
+                    <thead>
+                        <tr>
+                            <th>比較項目</th>
+                            <th>正向代理 (Forward Proxy)</th>
+                            <th>反向代理 (Reverse Proxy)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>服務對象</strong></td>
+                            <td>用戶端 (Client)</td>
+                            <td>伺服器端 (Server)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>隱藏對象</strong></td>
+                            <td>隱藏使用者真實 IP</td>
+                            <td>隱藏後端伺服器數量與真實 IP</td>
+                        </tr>
+                        <tr>
+                            <td><strong>誰需要設定</strong></td>
+                            <td>使用者端（瀏覽器、OS 或內網設定）</td>
+                            <td>網站架設者（使用者完全無感）</td>
+                        </tr>
+                        <tr>
+                            <td><strong>主要用途</strong></td>
+                            <td>突破網路限制、匿名瀏覽、內網控管、網頁快取</td>
+                            <td>負載平衡、防禦攻擊（DDoS）、統一處理 SSL、靜態快取</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </section>
 </main>
