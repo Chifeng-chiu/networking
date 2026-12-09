@@ -794,6 +794,150 @@
         .proxy-table tbody tr:hover td {
             background: #f8fafc;
         }
+
+        /* === 資料加密要件筆記卡片（對齊淺色藍紫風格） === */
+        .crypto-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 24px 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+            color: #1e293b;
+            line-height: 1.75;
+        }
+
+        .crypto-card-title {
+            margin: 0 0 16px 0;
+            padding-bottom: 10px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #0f172a;
+            border-bottom: 2px solid #e0e7ff;
+        }
+
+        .crypto-list {
+            margin: 0 0 20px 0;
+            padding-left: 20px;
+            font-size: 0.96rem;
+        }
+
+        .crypto-list li {
+            margin-bottom: 8px;
+        }
+
+        .crypto-card code {
+            background: #eff6ff;
+            color: #2563eb;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.88em;
+        }
+
+        .crypto-subtitle {
+            margin: 20px 0 10px 0;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        /* 圖解外框 */
+        .crypto-diagram-box {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 20px;
+            background: #ffffff;
+        }
+
+        .crypto-flow-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .crypto-flow-nodes {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .crypto-flow-nodes .node {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 6px 12px;
+            color: #334155;
+            font-weight: 500;
+        }
+
+        .crypto-flow-nodes .node.crypto-blue {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .crypto-flow-nodes .node.crypto-purple {
+            background: #6d28d9;
+            border-color: #6d28d9;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .crypto-flow-nodes .node.crypto-cipher {
+            background: #eff6ff;
+            border-color: #93c5fd;
+            color: #1d4ed8;
+            font-weight: 600;
+        }
+
+        .crypto-flow-nodes .arrow {
+            color: #3b82f6;
+            font-weight: 700;
+        }
+
+        .crypto-caption {
+            margin: 8px 0 18px 0;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        /* 對照表格 */
+        .crypto-table-wrap {
+            overflow-x: auto;
+        }
+
+        .crypto-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.93rem;
+        }
+
+        .crypto-table th,
+        .crypto-table td {
+            padding: 11px 14px;
+            text-align: left;
+            border: 1px solid #e2e8f0;
+        }
+
+        .crypto-table th {
+            background: #f8fafc;
+            color: #1e293b;
+            font-weight: 700;
+        }
+
+        .crypto-table tr:last-child td {
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .crypto-table tbody tr:hover,
+        .crypto-table tbody tr:hover td {
+            background: #f8fafc;
+        }
     </style>
 </head>
 <body class="has-sidebar">
@@ -3842,25 +3986,112 @@ TPID (2B, 0x8100) | Priority (3b) | CFI (1b) | VLAN ID (12b)
             </div>
         </div>
 
-        <div class="card">
-            <h3>12.4 加密（Encryption）</h3>
-            <ul>
-                <li>要件：<strong>私密性、完整性、不可否認性</strong>；明文（Plaintext）→ 加密 → 密文（Ciphertext）→ 解密。</li>
-                <li><strong>金鑰（Key）</strong>：加解密轉換的運算規則；加密是函數、解密是逆函數。</li>
+        <div class="crypto-card">
+            <h3 class="crypto-card-title">12.4 資料加密要件與加解密基礎</h3>
+
+            <ul class="crypto-list">
+                <li>
+                    <strong>私密性</strong>（<code>Confidentiality</code>）：確保資料只有合法收件人看得懂，就算在網路傳輸中被攔截，駭客看到的也只是一堆亂碼。
+                </li>
+                <li>
+                    <strong>完整性</strong>（<code>Integrity</code>）：確保資料在傳輸過程中<strong>沒有被竄改、刪減或損毀</strong>，收到的內容與寄出時完全一致。
+                </li>
+                <li>
+                    <strong>不可否認性</strong>（<code>Non-Repudiation</code>）：確保發送者事後無法賴帳說「這不是我傳的」，實務上常搭配數位簽章來證明身分。
+                </li>
             </ul>
-            <div class="table-wrap">
-                <table>
-                    <thead><tr><th>比較</th><th>秘密金鑰（對稱式）</th><th>公開金鑰（非對稱式）</th></tr></thead>
+
+            <h4 class="crypto-subtitle">圖解：明文、密文與加解密流程</h4>
+            <div class="crypto-diagram-box">
+                <div class="crypto-flow-nodes">
+                    <span class="node">明文 (Plaintext)</span>
+                    <span class="arrow">→</span>
+                    <span class="node crypto-blue">加密 (Encryption)</span>
+                    <span class="arrow">→</span>
+                    <span class="node crypto-cipher">密文 (Ciphertext)</span>
+                    <span class="arrow">→</span>
+                    <span class="node crypto-purple">解密 (Decryption)</span>
+                    <span class="arrow">→</span>
+                    <span class="node">明文 (Plaintext)</span>
+                </div>
+            </div>
+            <p class="crypto-caption">
+                圖：傳送端將原始可讀的「明文」轉換成亂碼「密文」進行傳輸，接收端收到後再透過「解密」還原回明文。
+            </p>
+
+            <h4 class="crypto-subtitle">核心名詞對照表</h4>
+            <div class="crypto-table-wrap">
+                <table class="crypto-table">
+                    <thead>
+                        <tr>
+                            <th>項目</th>
+                            <th>英文名稱</th>
+                            <th>核心說明</th>
+                        </tr>
+                    </thead>
                     <tbody>
-                        <tr><td><strong>金鑰</strong></td><td>加解密同一把</td><td>公鑰 + 私鑰兩把</td></tr>
-                        <tr><td><strong>金鑰數</strong></td><td>n 人需 n(n−1)/2 把</td><td>n 人只需 2n 把</td></tr>
-                        <tr><td><strong>優點</strong></td><td>運算簡單、速度快</td><td>金鑰管理負擔輕、公鑰可公開</td></tr>
-                        <tr><td><strong>缺點</strong></td><td>金鑰安全交付困難</td><td>計算複雜、大量資料負擔大</td></tr>
-                        <tr><td><strong>常見</strong></td><td>DES、FEAL、IDEA、SKIPJACK</td><td>RSA、DSA、SHA</td></tr>
+                        <tr>
+                            <td><strong>私密性</strong></td>
+                            <td><code>Confidentiality</code></td>
+                            <td>防止未授權者竊聽或讀取資料內容</td>
+                        </tr>
+                        <tr>
+                            <td><strong>完整性</strong></td>
+                            <td><code>Integrity</code></td>
+                            <td>確保資料在傳輸過程中未被竄改或破壞</td>
+                        </tr>
+                        <tr>
+                            <td><strong>不可否認性</strong></td>
+                            <td><code>Non-Repudiation</code></td>
+                            <td>防止發送方事後否認傳送行為，確保來源可追溯</td>
+                        </tr>
+                        <tr>
+                            <td><strong>明文</strong></td>
+                            <td><code>Plaintext</code> / <code>Cleartext</code></td>
+                            <td>尚未加密、人眼可以直接閱讀的原始資料</td>
+                        </tr>
+                        <tr>
+                            <td><strong>密文</strong></td>
+                            <td><code>Cryptogram</code> / <code>Ciphertext</code></td>
+                            <td>經過加密演算法與金鑰處理後的亂碼資料</td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
-            <blockquote>生活類比：汽車開關鎖 = 秘密金鑰；喇叭鎖 = 公開金鑰（鎖門公開、開門需私鑰）。</blockquote>
+
+            <h4 class="crypto-subtitle">金鑰（Key）</h4>
+            <ul class="crypto-list">
+                <li>
+                    <strong>定義</strong>：加解密轉換機制的運算法則，分為<strong>加密金鑰</strong>與<strong>解密金鑰</strong>。
+                </li>
+                <li>
+                    <strong>解密原理</strong>：解密是<strong>加密函數的逆函數</strong>，用來將密文還原成原始明文。
+                </li>
+                <li>
+                    <strong>實務重點</strong>：重視<strong>金鑰的保存</strong>，並<strong>選擇好的密碼系統</strong>以維持安全性。
+                </li>
+            </ul>
+
+            <h4 class="crypto-subtitle">範例（EX）：文字位移取代（+2）</h4>
+            <div class="crypto-diagram-box crypto-flow-stack">
+                <div class="crypto-flow-nodes">
+                    <span class="node">明文：A、B ...</span>
+                    <span class="arrow">→</span>
+                    <span class="node crypto-blue">加密金鑰（文字 +2）</span>
+                    <span class="arrow">→</span>
+                    <span class="node crypto-cipher">密文：C、D ...</span>
+                </div>
+                <div class="crypto-flow-nodes">
+                    <span class="node crypto-cipher">密文：C、D ...</span>
+                    <span class="arrow">→</span>
+                    <span class="node crypto-purple">解密金鑰（逆函數：文字 −2）</span>
+                    <span class="arrow">→</span>
+                    <span class="node">明文：A、B ...</span>
+                </div>
+            </div>
+            <p class="crypto-caption">
+                圖：明文每個文字以比它大 2 的文字取代（<code>A → C</code>、<code>B → D</code>，依此類推）；解密則執行加密函數的逆函數（每個文字 −2）還原回明文。
+            </p>
         </div>
 
         <div class="card">
