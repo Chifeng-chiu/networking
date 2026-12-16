@@ -1756,6 +1756,1030 @@
             color: #dc2626;
             font-weight: 700;
         }
+
+        /* ======================================================
+           總覽：互動式網路拓撲圖 / 學習路線圖 (Topology Map)
+           ====================================================== */
+        .overview-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.15rem;
+        }
+        .overview-header .sec-title {
+            margin-bottom: 0;
+        }
+        .overview-header-right {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: .65rem;
+        }
+        .reviewed-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: .42rem;
+            padding: .38rem .78rem;
+            border-radius: 999px;
+            background: var(--surface);
+            border: 1px solid #e2e8f0;
+            font-size: .78rem;
+            font-weight: 600;
+            color: #475569;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+            white-space: nowrap;
+        }
+        .reviewed-pill-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, .16);
+        }
+        .reviewed-pill strong {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            color: #0f172a;
+        }
+
+        /* 模式切換 Segmented Control */
+        .view-segmented {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px;
+            background: #e6e9f0;
+            border-radius: 10px;
+            border: 1px solid rgba(148, 163, 184, .22);
+            gap: 2px;
+        }
+        .view-seg-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .36rem;
+            padding: .38rem .82rem;
+            border: none;
+            border-radius: 7px;
+            background: transparent;
+            color: #475569;
+            font-family: inherit;
+            font-size: .8rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background .2s ease, color .2s ease, box-shadow .2s ease;
+        }
+        .view-seg-btn svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+        }
+        .view-seg-btn:hover:not(.active) { color: #0f172a; }
+        .view-seg-btn.active {
+            background: #ffffff;
+            color: var(--primary-dark);
+            box-shadow: 0 1px 3px rgba(15, 23, 42, .1), 0 1px 2px rgba(15, 23, 42, .06);
+        }
+
+        /* 檢視模式顯示控制 */
+        #overview[data-view="topology"] .overview-grid-view { display: none; }
+        #overview[data-view="grid"] .overview-topo-view { display: none; }
+
+        /* 拓撲主容器卡片（使用 overflow: clip 保留圓角同時支援行動版 sticky 詳情卡） */
+        .topo-shell {
+            background: #ffffff;
+            border: 1px solid #dde3ec;
+            border-radius: 18px;
+            box-shadow: 0 14px 36px -18px rgba(15, 23, 42, .12), 0 2px 6px rgba(15, 23, 42, .04);
+            overflow: clip;
+            margin-bottom: 1.15rem;
+            transition: border-color .3s ease, box-shadow .3s ease;
+        }
+        .topo-shell.is-exam-focus {
+            border-color: rgba(244, 63, 94, .42);
+            box-shadow: 0 16px 40px -18px rgba(225, 29, 72, .18), 0 2px 6px rgba(15, 23, 42, .04);
+        }
+
+        /* 頂部「考前聚焦控制列」 */
+        .topo-exam-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: .75rem 1rem;
+            padding: 12px 18px;
+            background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+            border-bottom: 1px solid #e6ebf2;
+            transition: background .3s ease, border-color .3s ease;
+        }
+        .topo-shell.is-exam-focus .topo-exam-bar {
+            background: linear-gradient(180deg, #fffafa 0%, #fff1f2 100%);
+            border-bottom-color: #fecdd3;
+        }
+        .topo-exam-left {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: .55rem;
+        }
+        .topo-exam-select-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: .42rem;
+            padding: 4px 10px 4px 10px;
+            background: #ffffff;
+            border: 1px solid #dce3ed;
+            border-radius: 999px;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, .03);
+        }
+        .topo-exam-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ef4444;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, .16);
+            flex-shrink: 0;
+        }
+        .topo-exam-lbl {
+            font-size: .74rem;
+            font-weight: 600;
+            color: #64748b;
+            white-space: nowrap;
+        }
+        .topo-exam-select {
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: .82rem;
+            font-weight: 700;
+            color: #0f172a;
+            padding: 2px 4px;
+            border-radius: 6px;
+            cursor: pointer;
+            outline: none;
+        }
+        .topo-exam-select:focus-visible {
+            box-shadow: 0 0 0 2px rgba(66, 99, 235, .3);
+        }
+        .topo-scope-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: .75rem;
+            font-weight: 600;
+            color: #9f1239;
+            background: #fff1f2;
+            border: 1px solid #fecdd3;
+            white-space: nowrap;
+        }
+
+        .topo-exam-right {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: .65rem;
+        }
+
+        /* 🎯 僅高亮考試範圍 Toggle Switch */
+        .topo-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            padding: 5px 11px 5px 10px;
+            border-radius: 999px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #334155;
+            font-family: inherit;
+            font-size: .79rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all .2s ease;
+        }
+        .topo-toggle-btn:hover {
+            border-color: #fda4af;
+            color: #be123c;
+        }
+        .topo-toggle-btn[aria-checked="true"] {
+            background: #fff1f2;
+            border-color: #fb7185;
+            color: #be123c;
+            box-shadow: 0 4px 12px rgba(244, 63, 94, .16);
+        }
+        .topo-switch-track {
+            position: relative;
+            width: 32px;
+            height: 18px;
+            border-radius: 999px;
+            background: #cbd5e1;
+            transition: background .2s ease;
+            flex-shrink: 0;
+        }
+        .topo-switch-thumb {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, .25);
+            transition: transform .22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .topo-toggle-btn[aria-checked="true"] .topo-switch-track {
+            background: linear-gradient(135deg, #f43f5e, #ea580c);
+        }
+        .topo-toggle-btn[aria-checked="true"] .topo-switch-thumb {
+            transform: translateX(14px);
+        }
+
+        /* 紅/橘色「直達必讀重點 →」快捷按鈕 */
+        .topo-exam-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: .44rem .96rem;
+            border: none;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #ef4444 0%, #ea580c 100%);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: .8rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            box-shadow: 0 6px 16px -4px rgba(239, 68, 68, .42);
+            transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+        }
+        .topo-exam-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 20px -4px rgba(239, 68, 68, .5);
+            filter: brightness(1.04);
+        }
+        .topo-exam-cta:active { transform: translateY(0); }
+
+        /* ===== 點狀網格畫布區 ===== */
+        .topo-canvas-area {
+            position: relative;
+            background-color: #fbfcfe;
+            background-image: radial-gradient(circle, #cbd5e1 1.05px, transparent 1.05px);
+            background-size: 20px 20px;
+            padding: 16px 14px 14px;
+            overflow: hidden;
+        }
+        .topo-shell.is-exam-focus .topo-canvas-area {
+            background-color: #fffdfd;
+            background-image: radial-gradient(circle, #f5d0d6 1.05px, transparent 1.05px);
+        }
+
+        /* 桌面版橫向拓撲圖（SVG viewBox 1000×408 與 HTML 百分比座標精準 1:1 對齊） */
+        .topo-desktop-board {
+            position: relative;
+            width: 100%;
+            max-width: 1040px;
+            margin: 0 auto;
+            aspect-ratio: 1000 / 408;
+            min-height: 330px;
+        }
+
+        /* 畫布頂部網路分層標籤 */
+        .topo-tier-labels {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 28px;
+            pointer-events: none;
+            z-index: 3;
+        }
+        .topo-tier-lbl {
+            position: absolute;
+            top: 2px;
+            transform: translateX(-50%);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: .67rem;
+            font-weight: 700;
+            letter-spacing: .04em;
+            color: #64748b;
+            background: rgba(255, 255, 255, .86);
+            border: 1px solid #e2e8f0;
+            padding: 2px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
+            backdrop-filter: blur(4px);
+        }
+
+        /* SVG 連線與封包層 */
+        .topo-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+            overflow: visible;
+        }
+        .topo-edge {
+            transition: opacity .28s ease;
+        }
+        .topo-edge .edge-base {
+            fill: none;
+            stroke: var(--edge-color, #94a3b8);
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            opacity: .42;
+            transition: stroke .28s ease, stroke-width .28s ease, opacity .28s ease;
+        }
+        .topo-edge .edge-trail {
+            fill: none;
+            stroke: var(--edge-color, #4263eb);
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-dasharray: 7 93;
+            stroke-dashoffset: 100;
+            opacity: .24;
+            animation: topoPacketFlow var(--pkt-dur, 4.4s) linear infinite;
+            animation-delay: var(--pkt-delay, 0s);
+        }
+        .topo-edge .edge-packet {
+            fill: none;
+            stroke: var(--edge-color, #4263eb);
+            stroke-width: 5.5;
+            stroke-linecap: round;
+            stroke-dasharray: 0.3 99.7;
+            stroke-dashoffset: 100;
+            opacity: .92;
+            filter: url(#topo-pkt-glow);
+            animation: topoPacketFlow var(--pkt-dur, 4.4s) linear infinite;
+            animation-delay: var(--pkt-delay, 0s);
+            transition: stroke .25s ease, stroke-width .25s ease, opacity .25s ease;
+        }
+        @keyframes topoPacketFlow {
+            from { stroke-dashoffset: 100; }
+            to { stroke-dashoffset: 0; }
+        }
+
+        /* Hover 連動高亮：相鄰路徑高亮，其餘微幅淡化 */
+        .topo-desktop-board.has-hover .topo-edge:not(.is-hover-edge) {
+            opacity: .18;
+        }
+        .topo-desktop-board.has-hover .topo-edge.is-hover-edge .edge-base {
+            opacity: .92;
+            stroke-width: 2.9;
+        }
+        .topo-desktop-board.has-hover .topo-edge.is-hover-edge .edge-packet {
+            stroke-width: 6.8;
+            opacity: 1;
+            animation-duration: 2.1s;
+        }
+        .topo-desktop-board.has-hover .topo-edge.is-hover-edge .edge-trail {
+            opacity: .42;
+            animation-duration: 2.1s;
+        }
+
+        /* 考試範圍高亮模式（SVG 連線與紅色高速封包） */
+        .topo-shell.is-exam-focus .topo-edge:not(.is-in-exam) {
+            opacity: .14;
+        }
+        .topo-shell.is-exam-focus .topo-edge:not(.is-in-exam) .edge-packet,
+        .topo-shell.is-exam-focus .topo-edge:not(.is-in-exam) .edge-trail {
+            animation-play-state: paused;
+            opacity: 0;
+        }
+        .topo-shell.is-exam-focus .topo-edge.is-in-exam {
+            opacity: 1;
+        }
+        .topo-shell.is-exam-focus .topo-edge.is-in-exam .edge-base {
+            stroke: #f43f5e;
+            stroke-width: 3;
+            opacity: .88;
+        }
+        .topo-shell.is-exam-focus .topo-edge.is-in-exam .edge-trail {
+            stroke: #fb7185;
+            stroke-width: 4;
+            opacity: .48;
+            animation-duration: 1.55s;
+        }
+        .topo-shell.is-exam-focus .topo-edge.is-in-exam .edge-packet {
+            stroke: #ef4444;
+            stroke-width: 7.2;
+            opacity: 1;
+            filter: url(#topo-pkt-glow-red);
+            animation-duration: 1.55s;
+        }
+
+        /* 節點卡片層 */
+        .topo-nodes-layer {
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+        }
+        .topo-node {
+            position: absolute;
+            width: clamp(108px, 14%, 146px);
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, .96);
+            border: 1.5px solid #dce3ed;
+            border-radius: 12px;
+            padding: 9px 10px 9px 10px;
+            box-shadow: 0 4px 14px -4px rgba(15, 23, 42, .08), 0 1px 2px rgba(15, 23, 42, .04);
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            transition:
+                transform .24s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow .24s ease,
+                border-color .24s ease,
+                opacity .26s ease,
+                filter .26s ease;
+            outline: none;
+            user-select: none;
+        }
+        .topo-node:hover {
+            transform: translate(-50%, -50%) scale(1.055);
+            border-color: var(--node-accent, var(--primary));
+            box-shadow: 0 10px 24px -6px rgba(15, 23, 42, .14), 0 0 0 3px rgba(66, 99, 235, .1);
+            z-index: 12;
+        }
+        .topo-node:focus-visible {
+            box-shadow: 0 0 0 3px var(--primary), 0 10px 22px -6px rgba(66, 99, 235, .22);
+            z-index: 15;
+        }
+        .topo-node.is-selected {
+            transform: translate(-50%, -50%) scale(1.07);
+            border-color: var(--node-accent, var(--primary));
+            box-shadow:
+                0 0 0 4px rgba(66, 99, 235, .17),
+                0 14px 28px -8px rgba(66, 99, 235, .26);
+            z-index: 14;
+        }
+        /* Hover 連動淡化無關節點 */
+        .topo-desktop-board.has-hover .topo-node:not(.is-hover-rel):not(.is-selected) {
+            opacity: .34;
+            filter: saturate(.55);
+        }
+        .topo-desktop-board.has-hover .topo-node.is-hover-rel {
+            border-color: var(--node-accent, var(--primary));
+            z-index: 11;
+        }
+
+        /* 考試範圍高亮模式（節點光暈與淡化） */
+        .topo-shell.is-exam-focus .topo-node:not(.is-in-exam) {
+            opacity: .26;
+            filter: saturate(.2);
+        }
+        .topo-shell.is-exam-focus .topo-node:not(.is-in-exam):hover {
+            opacity: .72;
+            filter: saturate(.75);
+        }
+        .topo-shell.is-exam-focus .topo-node.is-in-exam {
+            border-color: #f43f5e;
+            background: linear-gradient(180deg, #ffffff 0%, #fff7f8 100%);
+            box-shadow:
+                0 0 0 4px rgba(244, 63, 94, .16),
+                0 12px 26px -6px rgba(225, 29, 72, .24);
+            z-index: 10;
+        }
+        .topo-shell.is-exam-focus .topo-node.is-in-exam.is-selected {
+            box-shadow:
+                0 0 0 5px rgba(244, 63, 94, .26),
+                0 16px 32px -6px rgba(225, 29, 72, .34);
+            z-index: 16;
+        }
+
+        .node-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+        }
+        .node-id-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            min-width: 0;
+        }
+        .node-icon {
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--node-tint, #eef2ff);
+            color: var(--node-accent, #4263eb);
+            flex-shrink: 0;
+        }
+        .node-icon svg {
+            width: 13px;
+            height: 13px;
+        }
+        .topo-shell.is-exam-focus .topo-node.is-in-exam .node-icon {
+            background: #ffe4e6;
+            color: #e11d48;
+        }
+        .node-code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: .72rem;
+            font-weight: 800;
+            color: var(--node-accent, #4263eb);
+            letter-spacing: .02em;
+        }
+        .topo-shell.is-exam-focus .topo-node.is-in-exam .node-code {
+            color: #be123c;
+        }
+
+        /* 右上角狀態燈（已複習 = 綠燈） */
+        .node-status-led {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            border: 1.5px solid #cbd5e1;
+            flex-shrink: 0;
+            transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
+        }
+        .topo-node.is-reviewed .node-status-led,
+        .metro-card.is-reviewed .node-status-led {
+            background: #22c55e;
+            border-color: #16a34a;
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, .2);
+        }
+
+        .node-short-title {
+            font-size: .82rem;
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1.25;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .node-exam-tag {
+            display: none;
+            position: absolute;
+            top: -9px;
+            right: 8px;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #ef4444, #ea580c);
+            color: #fff;
+            font-size: .58rem;
+            font-weight: 800;
+            letter-spacing: .04em;
+            box-shadow: 0 3px 8px rgba(239, 68, 68, .32);
+            pointer-events: none;
+        }
+        .topo-shell.is-exam-focus .topo-node.is-in-exam .node-exam-tag {
+            display: inline-block;
+        }
+
+        /* 畫布底部圖例列 */
+        .topo-legend {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: .5rem 1rem;
+            margin-top: 8px;
+            padding: 0 4px;
+            font-size: .72rem;
+            color: #64748b;
+        }
+        .topo-legend-items {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: .55rem 1rem;
+        }
+        .topo-legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .topo-lg-line {
+            width: 16px;
+            height: 3px;
+            border-radius: 2px;
+            display: inline-block;
+        }
+        .topo-lg-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .topo-legend-tip {
+            color: #94a3b8;
+        }
+
+        /* ===== 手機版：垂直捷運路線圖 (Vertical Metro Timeline, <768px) ===== */
+        .topo-metro-mobile {
+            display: none;
+        }
+        .metro-group {
+            margin-bottom: 14px;
+        }
+        .metro-group:last-child {
+            margin-bottom: 4px;
+        }
+        .metro-group-head {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 8px;
+            font-size: .74rem;
+            font-weight: 700;
+            color: #475569;
+            letter-spacing: .03em;
+        }
+        .metro-group-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--group-color, #4263eb);
+            flex-shrink: 0;
+        }
+        .metro-list {
+            position: relative;
+            padding-left: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        /* 捷運垂直主幹軌道（精準起訖於首尾車站圓點中心） */
+        .metro-list::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 28px;
+            bottom: 28px;
+            width: 2.5px;
+            border-radius: 2px;
+            background: var(--group-line, #cbd5e1);
+        }
+        .topo-shell.is-exam-focus .metro-list::before {
+            background: rgba(244, 63, 94, .28);
+        }
+        .metro-card {
+            position: relative;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1.5px solid #dce3ed;
+            background: rgba(255, 255, 255, .96);
+            box-shadow: 0 2px 8px rgba(15, 23, 42, .05);
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+            transition: border-color .2s ease, box-shadow .2s ease, opacity .24s ease, transform .18s ease;
+        }
+        /* 車站節點圓點 */
+        .metro-card::before {
+            content: '';
+            position: absolute;
+            left: -20px;
+            top: 50%;
+            width: 10px;
+            height: 10px;
+            transform: translateY(-50%);
+            border-radius: 50%;
+            background: #ffffff;
+            border: 2.5px solid var(--node-accent, #4263eb);
+            box-shadow: 0 0 0 3px #fbfcfe;
+            transition: all .2s ease;
+        }
+        .metro-card.is-selected {
+            border-color: var(--node-accent, #4263eb);
+            box-shadow: 0 0 0 3px rgba(66, 99, 235, .15), 0 6px 16px -4px rgba(66, 99, 235, .2);
+        }
+        .metro-card.is-selected::before {
+            background: var(--node-accent, #4263eb);
+            transform: translateY(-50%) scale(1.22);
+        }
+        .topo-shell.is-exam-focus .metro-card:not(.is-in-exam) {
+            opacity: .32;
+            filter: saturate(.25);
+        }
+        .topo-shell.is-exam-focus .metro-card.is-in-exam {
+            border-color: #f43f5e;
+            background: linear-gradient(180deg, #ffffff 0%, #fff7f8 100%);
+            box-shadow: 0 0 0 3px rgba(244, 63, 94, .14), 0 6px 16px -4px rgba(225, 29, 72, .2);
+        }
+        .topo-shell.is-exam-focus .metro-card.is-in-exam::before {
+            border-color: #ef4444;
+            background: #ef4444;
+        }
+        .metro-card-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+        .metro-card-text {
+            min-width: 0;
+        }
+        .metro-card-title {
+            font-size: .88rem;
+            font-weight: 700;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .metro-card-sub {
+            font-size: .74rem;
+            color: #64748b;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 220px;
+        }
+        .metro-card-right {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .metro-exam-pill {
+            display: none;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #ef4444, #ea580c);
+            color: #fff;
+            font-size: .62rem;
+            font-weight: 700;
+        }
+        .topo-shell.is-exam-focus .metro-card.is-in-exam .metro-exam-pill {
+            display: inline-block;
+        }
+
+        /* ===== 下方動態詳情面板 (Floating Inspector Card) ===== */
+        .topo-inspector {
+            border-top: 1px solid #e6ebf2;
+            background: #ffffff;
+            padding: 18px 22px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+        .insp-main {
+            min-width: 0;
+            flex: 1;
+        }
+        .insp-main.is-switching {
+            animation: inspFadeUp .26s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes inspFadeUp {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .insp-badges {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+        .insp-code-badge {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: .72rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+        }
+        .insp-layer-badge {
+            font-size: .72rem;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: #f1f5f9;
+            color: #475569;
+        }
+        .insp-exam-badge {
+            display: none;
+            font-size: .72rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: #fff1f2;
+            color: #be123c;
+            border: 1px solid #fecdd3;
+        }
+        .insp-exam-badge.show { display: inline-flex; align-items: center; gap: 3px; }
+        .insp-reviewed-badge {
+            display: none;
+            font-size: .72rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+            background: #dcfce7;
+            color: #15803d;
+        }
+        .insp-reviewed-badge.show { display: inline-flex; align-items: center; gap: 3px; }
+
+        .insp-title {
+            font-size: 1.18rem;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -.02em;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+        .insp-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+        .insp-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: .76rem;
+            font-weight: 500;
+            color: #334155;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+        }
+        .insp-relations {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px 14px;
+            font-size: .76rem;
+            color: #64748b;
+        }
+        .insp-rel-group {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 5px;
+        }
+        .insp-rel-chip {
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            color: #334155;
+            border-radius: 6px;
+            padding: 2px 7px;
+            font-family: inherit;
+            font-size: .73rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: border-color .15s ease, color .15s ease, background .15s ease;
+        }
+        .insp-rel-chip:hover {
+            border-color: var(--primary);
+            color: var(--primary-dark);
+            background: #eff6ff;
+        }
+
+        .insp-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .insp-btn-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+        .insp-review-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: .56rem .95rem;
+            border-radius: 9px;
+            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+            color: #334155;
+            font-family: inherit;
+            font-size: .82rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all .16s ease;
+        }
+        .insp-review-btn:hover {
+            border-color: #22c55e;
+            color: #15803d;
+            background: #f0fdf4;
+        }
+        .insp-review-btn.is-done {
+            border-color: #86efac;
+            background: #dcfce7;
+            color: #15803d;
+        }
+        .insp-cta-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: .6rem 1.25rem;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #4263eb 0%, #5c5ce6 100%);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: .86rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            box-shadow: 0 8px 20px -6px rgba(66, 99, 235, .45);
+            transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+        }
+        .insp-cta-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 24px -6px rgba(66, 99, 235, .55);
+            filter: brightness(1.04);
+        }
+        .insp-cta-btn:active { transform: translateY(0); }
+        .insp-hint {
+            font-size: .72rem;
+            color: #94a3b8;
+        }
+
+        /* 響應式：中尺寸平板微調 */
+        @media (max-width: 960px) {
+            .topo-inspector {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 1rem;
+                padding: 16px 18px 18px;
+            }
+            .insp-actions { align-items: stretch; }
+            .insp-btn-row { justify-content: flex-start; }
+            .insp-hint { display: none; }
+        }
+
+        /* 響應式：<768px 自動切換為垂直捷運路線圖 + 底部吸底詳情面板 */
+        @media (max-width: 768px) {
+            .topo-desktop-board { display: none; }
+            .topo-metro-mobile { display: block; }
+            .topo-legend-tip { display: none; }
+            .topo-canvas-area { padding: 14px 12px 16px; }
+            .topo-exam-bar {
+                padding: 10px 12px;
+                gap: .55rem;
+            }
+            .topo-exam-left,
+            .topo-exam-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+            .topo-exam-lbl { display: none; }
+            .topo-scope-chip {
+                font-size: .7rem;
+                padding: 3px 8px;
+            }
+            .overview-header-right { width: 100%; justify-content: space-between; }
+            .view-segmented { flex: 1; }
+            .view-seg-btn { flex: 1; justify-content: center; }
+            .topo-inspector {
+                position: sticky;
+                bottom: 0;
+                z-index: 25;
+                padding: 12px 14px 14px;
+                gap: .65rem;
+                background: rgba(255, 255, 255, .96);
+                backdrop-filter: blur(10px);
+                box-shadow: 0 -10px 26px -10px rgba(15, 23, 42, .14);
+            }
+            .insp-title { font-size: 1.02rem; margin-bottom: 5px; }
+            .insp-tags { margin-bottom: 4px; gap: 4px; }
+            .insp-tag { font-size: .7rem; padding: 2px 7px; }
+            .insp-relations { display: none; }
+            .insp-btn-row { flex-direction: row; align-items: center; gap: 8px; }
+            .insp-review-btn { padding: .5rem .78rem; font-size: .78rem; }
+            .insp-cta-btn { flex: 1; padding: .54rem .9rem; font-size: .82rem; }
+        }
+
+        /* 減少動態偏好支援 */
+        @media (prefers-reduced-motion: reduce) {
+            .topo-edge .edge-packet,
+            .topo-edge .edge-trail { animation: none !important; opacity: 0 !important; }
+            .topo-node, .metro-card { transition-duration: .1s !important; }
+        }
     </style>
 </head>
 <body class="has-sidebar">
@@ -1806,90 +2830,234 @@
 </nav>
 
 <main>
-    <section id="overview" class="active">
-        <div class="sec-title">
-            <h2>總覽</h2>
-            <p>十一章重點一覽 — 快速掌握各章核心</p>
+    <section id="overview" class="active" data-view="topology">
+        <div class="overview-header">
+            <div class="sec-title">
+                <h2>總覽</h2>
+                <p>網路知識拓撲路線圖 — 點擊節點預覽重點，雙擊直接進入章節</p>
+            </div>
+
+            <div class="overview-header-right">
+                <span class="reviewed-pill" id="topo-reviewed-pill" title="已標記複習的章節數">
+                    <span class="reviewed-pill-dot" aria-hidden="true"></span>
+                    <span>已複習 <strong id="topo-reviewed-count">0 / 11</strong></span>
+                </span>
+
+                <div class="view-segmented" role="group" aria-label="總覽顯示模式切換">
+                    <button type="button" class="view-seg-btn active" id="view-btn-topology" onclick="setOverviewView('topology')" aria-pressed="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="5" cy="12" r="2.5"></circle>
+                            <circle cx="19" cy="6" r="2.5"></circle>
+                            <circle cx="19" cy="18" r="2.5"></circle>
+                            <path d="M7.5 11.2L16.5 7M7.5 12.8L16.5 17"></path>
+                        </svg>
+                        <span>拓撲地圖</span>
+                    </button>
+                    <button type="button" class="view-seg-btn" id="view-btn-grid" onclick="setOverviewView('grid')" aria-pressed="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                        </svg>
+                        <span>格狀清單</span>
+                    </button>
+                </div>
+            </div>
         </div>
 
-        <div class="grid2">
-            <div class="card link-card" data-sec="ch01" tabindex="0" role="button" aria-label="前往 Ch1 網路簡介">
-                <h3>Ch1 網路簡介</h3>
-                <p>網路定義、分類（規模/角色）、拓撲、傳輸模式、網路三要素</p>
-            </div>
-            <div class="card link-card" data-sec="ch02" tabindex="0" role="button" aria-label="前往 Ch2 通訊">
-                <h3>Ch2 通訊</h3>
-                <p>資料通訊元件、類比/數位訊號、編碼方式、傳輸媒介、多工技術</p>
-            </div>
-            <div class="card link-card" data-sec="ch03" tabindex="0" role="button" aria-label="前往 Ch3 設備">
-                <h3>Ch3 設備</h3>
-                <p>L1-L7 網路設備、碰撞域與廣播域、MAC表、路由表</p>
-            </div>
-            <div class="card link-card" data-sec="ch04" tabindex="0" role="button" aria-label="前往 Ch4 通訊協定">
-                <h3>Ch4 通訊協定</h3>
-                <p>OSI 七層、TCP/IP 四層、TCP/UDP、應用層協定、埠號</p>
-            </div>
-            <div class="card link-card" data-sec="ch05" tabindex="0" role="button" aria-label="前往 Ch5 乙太網路">
-                <h3>Ch5 乙太網路</h3>
-                <p>Ethernet 演進、CSMA/CD、幀格式、MAC 位址、自動協商</p>
-            </div>
-            <div class="card link-card" data-sec="ch07" tabindex="0" role="button" aria-label="前往 Ch7 區域網路">
-                <h3>Ch7 區域網路</h3>
-                <p>IEEE 802 標準、VLAN、STP、無線 LAN、Wi-Fi 演進</p>
-            </div>
-            <div class="card link-card" data-sec="ch08" tabindex="0" role="button" aria-label="前往 Ch8 網際網路協定">
-                <h3>Ch8 網際網路協定</h3>
-                <p>IPv4 分類、子網路切割、CIDR、NAT、路由協定、IPv6</p>
-            </div>
-<div class="card link-card" id="featured-card" data-sec="midterm115" tabindex="0" role="button" aria-label="前往115期中考重點" style="border: 2px solid var(--danger); background: var(--danger-light);">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.4rem;">
-                    <span style="font-size:.75rem;color:var(--text3);">目前備考（可切換）</span>
-                    <select id="featured-select" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()" onchange="setFeatured(this.value)" style="font-size:.78rem;padding:.25rem .4rem;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--text);" aria-label="選擇目前備考的考試">
-                        <option value="midterm115">115期中考</option>
-                        <option value="final115">115期末考</option>
-                        <option value="midterm">114期中考</option>
-                        <option value="final">114期末考</option>
-                    </select>
+        <!-- 互動式網路拓撲圖 / 學習路線圖模式 -->
+        <div class="overview-topo-view" id="overview-topo-view">
+            <div class="topo-shell" id="topo-shell">
+                <!-- 考前聚焦控制列 -->
+                <div class="topo-exam-bar">
+                    <div class="topo-exam-left">
+                        <div class="topo-exam-select-wrap">
+                            <span class="topo-exam-dot" aria-hidden="true"></span>
+                            <span class="topo-exam-lbl">目前備考</span>
+                            <select id="topo-featured-select" class="topo-exam-select" onchange="setFeatured(this.value)" aria-label="選擇目前備考的考試">
+                                <option value="midterm115">115期中考</option>
+                                <option value="final115">115期末考</option>
+                                <option value="midterm">114期中考</option>
+                                <option value="final">114期末考</option>
+                            </select>
+                        </div>
+                        <span class="topo-scope-chip" id="topo-scope-chip">範圍：Ch4・Ch5・Ch8</span>
+                    </div>
+
+                    <div class="topo-exam-right">
+                        <button type="button" class="topo-toggle-btn" id="exam-highlight-toggle" role="switch" aria-checked="false" onclick="toggleExamHighlight()">
+                            <span>🎯 僅高亮考試範圍</span>
+                            <span class="topo-switch-track" aria-hidden="true"><span class="topo-switch-thumb"></span></span>
+                        </button>
+                        <button type="button" class="topo-exam-cta" id="topo-exam-cta" onclick="goFeaturedExam()">
+                            <span>直達必讀重點</span>
+                            <span aria-hidden="true">→</span>
+                        </button>
+                    </div>
                 </div>
-                <h3 style="border-bottom-color: var(--danger); color: var(--danger);"><i class="icon">🎯</i> <span id="featured-title">115期中考必讀重點</span></h3>
-                <p id="featured-desc" style="color: #a52525;">考試範圍、封包解析實戰（Hex 拆解）、期中考題目，考前一次看完。</p>
-                <div style="margin-top:.8rem"><button class="btn" id="featured-btn" style="background: var(--danger);" onclick="showSec('midterm115')">立即前往複習</button></div>
+
+                <!-- 點狀網格拓撲畫布 -->
+                <div class="topo-canvas-area">
+                    <!-- 桌面版橫向拓撲地圖 -->
+                    <div class="topo-desktop-board" id="topo-desktop-board" role="region" aria-label="網路概論章節互動拓撲圖">
+                        <div class="topo-tier-labels" aria-hidden="true">
+                            <span class="topo-tier-lbl" style="left:8.8%">01 基礎起點</span>
+                            <span class="topo-tier-lbl" style="left:27.4%">02 通訊與協定</span>
+                            <span class="topo-tier-lbl" style="left:46.8%">03 鏈路與 IP 核心</span>
+                            <span class="topo-tier-lbl" style="left:68.2%">04 延伸與尋徑</span>
+                            <span class="topo-tier-lbl" style="left:89.8%">05 傳輸與資安</span>
+                        </div>
+
+                        <svg class="topo-svg" id="topo-svg" viewBox="0 0 1000 408" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                            <defs>
+                                <filter id="topo-pkt-glow" x="-60%" y="-60%" width="220%" height="220%">
+                                    <feGaussianBlur stdDeviation="2.4" result="blur"></feGaussianBlur>
+                                    <feMerge>
+                                        <feMergeNode in="blur"></feMergeNode>
+                                        <feMergeNode in="SourceGraphic"></feMergeNode>
+                                    </feMerge>
+                                </filter>
+                                <filter id="topo-pkt-glow-red" x="-80%" y="-80%" width="260%" height="260%">
+                                    <feGaussianBlur stdDeviation="3.2" result="blur"></feGaussianBlur>
+                                    <feMerge>
+                                        <feMergeNode in="blur"></feMergeNode>
+                                        <feMergeNode in="SourceGraphic"></feMergeNode>
+                                    </feMerge>
+                                </filter>
+                            </defs>
+                            <g id="topo-edges-layer"></g>
+                        </svg>
+
+                        <div class="topo-nodes-layer" id="topo-nodes-layer"></div>
+                    </div>
+
+                    <!-- 手機版垂直捷運路線圖 (<768px) -->
+                    <div class="topo-metro-mobile" id="topo-metro-mobile" role="region" aria-label="網路概論學習路線圖（垂直檢視）"></div>
+
+                    <!-- 畫布底部圖例 -->
+                    <div class="topo-legend">
+                        <div class="topo-legend-items">
+                            <span class="topo-legend-item"><span class="topo-lg-line" style="background:#0ea5e9"></span>底層實體與鏈路</span>
+                            <span class="topo-legend-item"><span class="topo-lg-line" style="background:#4263eb"></span>核心協定與網路層</span>
+                            <span class="topo-legend-item"><span class="topo-lg-line" style="background:#7c3aed"></span>傳輸與安全應用</span>
+                            <span class="topo-legend-item"><span class="topo-lg-dot" style="background:#22c55e"></span>已複習</span>
+                        </div>
+                        <span class="topo-legend-tip">滑過節點查看上下游脈絡 · 雙擊直接進入</span>
+                    </div>
+                </div>
+
+                <!-- 動態詳情面板 (Floating Inspector Card) -->
+                <div class="topo-inspector" id="topo-inspector" aria-live="polite">
+                    <div class="insp-main" id="insp-main">
+                        <div class="insp-badges">
+                            <span class="insp-code-badge" id="insp-code">Ch1</span>
+                            <span class="insp-layer-badge" id="insp-layer">基礎概論</span>
+                            <span class="insp-exam-badge" id="insp-exam-badge">🎯 本次考試範圍</span>
+                            <span class="insp-reviewed-badge" id="insp-reviewed-badge">✓ 已完成複習</span>
+                        </div>
+                        <h3 class="insp-title" id="insp-title">Ch1 網路簡介</h3>
+                        <div class="insp-tags" id="insp-tags"></div>
+                        <div class="insp-relations" id="insp-relations"></div>
+                    </div>
+                    <div class="insp-actions">
+                        <div class="insp-btn-row">
+                            <button type="button" class="insp-review-btn" id="insp-review-btn" onclick="toggleSelectedReviewed()">
+                                <span id="insp-review-icon">○</span>
+                                <span id="insp-review-label">標記已複習</span>
+                            </button>
+                            <button type="button" class="insp-cta-btn" id="insp-cta-btn" onclick="enterSelectedChapter()">
+                                <span>進入本章複習</span>
+                                <span aria-hidden="true">→</span>
+                            </button>
+                        </div>
+                        <span class="insp-hint">提示：雙擊拓撲節點也可直接進入該章節</span>
+                    </div>
+                </div>
             </div>
-            <div class="card link-card" data-sec="midterm115" tabindex="0" role="button" aria-label="前往115期中考重點">
-                <h3>115期中考重點</h3>
-                <p>考試範圍、封包解析實戰、期中考題目</p>
-            </div>
-            <div class="card link-card" data-sec="final115" tabindex="0" role="button" aria-label="前往115期末考重點">
-                <h3>115期末考重點</h3>
-                <p>考試範圍、重點整理（整理中）</p>
-            </div>
-            <div class="card link-card" onclick="location.href='midterm-practice.html'" tabindex="0" role="button" aria-label="前往期中考十大題模擬" onkeydown="if(event.key==='Enter')location.href='midterm-practice.html'">
-                <h3>🏆 期中考十大題模擬</h3>
-                <p>拖拉方塊、Hex 拆解、DNS 流程圖、Port 對應——互動批改（另開頁面）</p>
-            </div>
-            <div class="card link-card" data-sec="ch09" tabindex="0" role="button" aria-label="前往 Ch9 傳輸層協定">
-                <h3>Ch9 傳輸層協定</h3>
-                <p>TCP/UDP、埠編號、序列號碼、滑動視窗、TCP 標頭、三向交握、選擇項</p>
-            </div>
-            <div class="card link-card" data-sec="ch10" tabindex="0" role="button" aria-label="前往 Ch10 ARP / RARP / ICMP">
-                <h3>Ch10 ARP / RARP / ICMP</h3>
-                <p>位址解析、RARP 反向解析、網路控制訊息協定、ping/tracert</p>
-            </div>
-            <div class="card link-card" data-sec="ch11" tabindex="0" role="button" aria-label="前往 Ch11 尋徑協定">
-                <h3>Ch11 尋徑協定</h3>
-                <p>靜態/動態尋徑、距離向量、連線狀態、RIP/OSPF/BGP、自律系統</p>
-            </div>
-            <div class="card link-card" data-sec="ch12" tabindex="0" role="button" aria-label="前往 Ch12 網路安全">
-                <h3>Ch12 網路安全</h3>
-                <p>防火牆、加密、認證、數位簽章/憑證、IDS、駭客入侵方式</p>
+        </div>
+
+        <!-- 原始格狀清單模式（完整保留） -->
+        <div class="overview-grid-view" id="overview-grid-view">
+            <div class="grid2">
+                <div class="card link-card" data-sec="ch01" tabindex="0" role="button" aria-label="前往 Ch1 網路簡介">
+                    <h3>Ch1 網路簡介</h3>
+                    <p>網路定義、分類（規模/角色）、拓撲、傳輸模式、網路三要素</p>
+                </div>
+                <div class="card link-card" data-sec="ch02" tabindex="0" role="button" aria-label="前往 Ch2 通訊">
+                    <h3>Ch2 通訊</h3>
+                    <p>資料通訊元件、類比/數位訊號、編碼方式、傳輸媒介、多工技術</p>
+                </div>
+                <div class="card link-card" data-sec="ch03" tabindex="0" role="button" aria-label="前往 Ch3 設備">
+                    <h3>Ch3 設備</h3>
+                    <p>L1-L7 網路設備、碰撞域與廣播域、MAC表、路由表</p>
+                </div>
+                <div class="card link-card" data-sec="ch04" tabindex="0" role="button" aria-label="前往 Ch4 通訊協定">
+                    <h3>Ch4 通訊協定</h3>
+                    <p>OSI 七層、TCP/IP 四層、TCP/UDP、應用層協定、埠號</p>
+                </div>
+                <div class="card link-card" data-sec="ch05" tabindex="0" role="button" aria-label="前往 Ch5 乙太網路">
+                    <h3>Ch5 乙太網路</h3>
+                    <p>Ethernet 演進、CSMA/CD、幀格式、MAC 位址、自動協商</p>
+                </div>
+                <div class="card link-card" data-sec="ch07" tabindex="0" role="button" aria-label="前往 Ch7 區域網路">
+                    <h3>Ch7 區域網路</h3>
+                    <p>IEEE 802 標準、VLAN、STP、無線 LAN、Wi-Fi 演進</p>
+                </div>
+                <div class="card link-card" data-sec="ch08" tabindex="0" role="button" aria-label="前往 Ch8 網際網路協定">
+                    <h3>Ch8 網際網路協定</h3>
+                    <p>IPv4 分類、子網路切割、CIDR、NAT、路由協定、IPv6</p>
+                </div>
+                <div class="card link-card" id="featured-card" data-sec="midterm115" tabindex="0" role="button" aria-label="前往115期中考重點" style="border: 2px solid var(--danger); background: var(--danger-light);">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.4rem;">
+                        <span style="font-size:.75rem;color:var(--text3);">目前備考（可切換）</span>
+                        <select id="featured-select" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()" onchange="setFeatured(this.value)" style="font-size:.78rem;padding:.25rem .4rem;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--text);" aria-label="選擇目前備考的考試">
+                            <option value="midterm115">115期中考</option>
+                            <option value="final115">115期末考</option>
+                            <option value="midterm">114期中考</option>
+                            <option value="final">114期末考</option>
+                        </select>
+                    </div>
+                    <h3 style="border-bottom-color: var(--danger); color: var(--danger);"><i class="icon">🎯</i> <span id="featured-title">115期中考必讀重點</span></h3>
+                    <p id="featured-desc" style="color: #a52525;">考試範圍、封包解析實戰（Hex 拆解）、期中考題目，考前一次看完。</p>
+                    <div style="margin-top:.8rem"><button class="btn" id="featured-btn" style="background: var(--danger);" onclick="event.stopPropagation(); showSec('midterm115')">立即前往複習</button></div>
+                </div>
+                <div class="card link-card" data-sec="midterm115" tabindex="0" role="button" aria-label="前往115期中考重點">
+                    <h3>115期中考重點</h3>
+                    <p>考試範圍、封包解析實戰、期中考題目</p>
+                </div>
+                <div class="card link-card" data-sec="final115" tabindex="0" role="button" aria-label="前往115期末考重點">
+                    <h3>115期末考重點</h3>
+                    <p>考試範圍、重點整理（整理中）</p>
+                </div>
+                <div class="card link-card" onclick="location.href='midterm-practice.html'" tabindex="0" role="button" aria-label="前往期中考十大題模擬" onkeydown="if(event.key==='Enter')location.href='midterm-practice.html'">
+                    <h3>🏆 期中考十大題模擬</h3>
+                    <p>拖拉方塊、Hex 拆解、DNS 流程圖、Port 對應——互動批改（另開頁面）</p>
+                </div>
+                <div class="card link-card" data-sec="ch09" tabindex="0" role="button" aria-label="前往 Ch9 傳輸層協定">
+                    <h3>Ch9 傳輸層協定</h3>
+                    <p>TCP/UDP、埠編號、序列號碼、滑動視窗、TCP 標頭、三向交握、選擇項</p>
+                </div>
+                <div class="card link-card" data-sec="ch10" tabindex="0" role="button" aria-label="前往 Ch10 ARP / RARP / ICMP">
+                    <h3>Ch10 ARP / RARP / ICMP</h3>
+                    <p>位址解析、RARP 反向解析、網路控制訊息協定、ping/tracert</p>
+                </div>
+                <div class="card link-card" data-sec="ch11" tabindex="0" role="button" aria-label="前往 Ch11 尋徑協定">
+                    <h3>Ch11 尋徑協定</h3>
+                    <p>靜態/動態尋徑、距離向量、連線狀態、RIP/OSPF/BGP、自律系統</p>
+                </div>
+                <div class="card link-card" data-sec="ch12" tabindex="0" role="button" aria-label="前往 Ch12 網路安全">
+                    <h3>Ch12 網路安全</h3>
+                    <p>防火牆、加密、認證、數位簽章/憑證、IDS、駭客入侵方式</p>
+                </div>
             </div>
         </div>
 
         <div class="card">
             <h3>學習進度</h3>
-            <p>點擊上方章節卡片或左側導覽選單開始閱讀各章重點。</p>
+            <p>點擊上方拓撲節點標記已複習，或從左側導覽選單開始閱讀各章重點。</p>
             <div class="progress-track">
-                <span>已讀</span>
+                <span>已複習</span>
                 <div class="bar bar-wrap"><div class="bar-fill" id="overall-bar" style="width:0%"></div></div>
                 <span><span id="overall-pct">0</span>%</span>
             </div>
@@ -8217,32 +9385,551 @@ http://[::1]/                       ← 瀏覽本機 IPv6 網站</div>
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSidebar(); });
     window.addEventListener('resize', () => { if (window.innerWidth > 960) closeSidebar(); });
 
-    // Overview cards: click / Enter / Space jumps to the chapter
-    document.querySelectorAll('#overview .link-card').forEach(c => {
+    // Overview grid cards: click / Enter / Space jumps to the chapter
+    document.querySelectorAll('#overview-grid-view .link-card').forEach(c => {
+        if (!c.dataset.sec) return;
         c.addEventListener('click', () => showSec(c.dataset.sec));
         c.addEventListener('keydown', e => {
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showSec(c.dataset.sec); }
         });
     });
 
-    // Featured exam card: switchable target, remembered in localStorage
+    // Featured exam card & Topology exam scope: switchable target, remembered in localStorage
     const featuredMap = {
-        midterm115: { title: '115期中考必讀重點', desc: '考試範圍、封包解析實戰（Hex 拆解）、期中考題目，考前一次看完。' },
-        final115: { title: '115期末考必讀重點', desc: '考試範圍與重點整理（陸續補上）。' },
-        midterm: { title: '114期中考必讀重點', desc: '數位編碼比較表、互動式波形模擬器等期中考重點。' },
-        final: { title: '114期末考必讀重點', desc: '包含 CSMA 比較、IP 網段計算、子網路切割/超網化、Ethernet 標頭與 Wi-Fi 標準等重點。' }
+        midterm115: {
+            title: '115期中考必讀重點',
+            shortName: '115期中考',
+            desc: '考試範圍、封包解析實戰（Hex 拆解）、期中考題目，考前一次看完。',
+            scope: ['ch04', 'ch05', 'ch08'],
+            scopeText: '範圍：Ch4・Ch5・Ch8'
+        },
+        final115: {
+            title: '115期末考必讀重點',
+            shortName: '115期末考',
+            desc: '考試範圍與重點整理（陸續補上）。',
+            scope: ['ch09', 'ch10', 'ch11', 'ch12'],
+            scopeText: '範圍：Ch9・Ch10・Ch11・Ch12'
+        },
+        midterm: {
+            title: '114期中考必讀重點',
+            shortName: '114期中考',
+            desc: '數位編碼比較表、互動式波形模擬器等期中考重點。',
+            scope: ['ch01', 'ch02', 'ch03', 'ch04'],
+            scopeText: '範圍：Ch1・Ch2・Ch3・Ch4'
+        },
+        final: {
+            title: '114期末考必讀重點',
+            shortName: '114期末考',
+            desc: '包含 CSMA 比較、IP 網段計算、子網路切割/超網化、Ethernet 標頭與 Wi-Fi 標準等重點。',
+            scope: ['ch05', 'ch07', 'ch08'],
+            scopeText: '範圍：Ch5・Ch7・Ch8'
+        }
     };
+
+    let currentFeaturedId = 'midterm115';
+
     function setFeatured(id) {
         if (!featuredMap[id]) id = 'midterm115';
+        currentFeaturedId = id;
+        const info = featuredMap[id];
+
         const card = document.getElementById('featured-card');
-        card.dataset.sec = id;
-        card.setAttribute('aria-label', '前往' + featuredMap[id].title);
-        document.getElementById('featured-title').textContent = featuredMap[id].title;
-        document.getElementById('featured-desc').textContent = featuredMap[id].desc;
-        document.getElementById('featured-btn').setAttribute('onclick', "showSec('" + id + "')");
-        document.getElementById('featured-select').value = id;
+        if (card) {
+            card.dataset.sec = id;
+            card.setAttribute('aria-label', '前往' + info.title);
+        }
+        const titleEl = document.getElementById('featured-title');
+        const descEl = document.getElementById('featured-desc');
+        const btnEl = document.getElementById('featured-btn');
+        const gridSel = document.getElementById('featured-select');
+        const topoSel = document.getElementById('topo-featured-select');
+        const scopeChip = document.getElementById('topo-scope-chip');
+
+        if (titleEl) titleEl.textContent = info.title;
+        if (descEl) descEl.textContent = info.desc;
+        if (btnEl) btnEl.setAttribute('onclick', "event.stopPropagation(); showSec('" + id + "')");
+        if (gridSel) gridSel.value = id;
+        if (topoSel) topoSel.value = id;
+        if (scopeChip) scopeChip.textContent = info.scopeText;
+
         try { localStorage.setItem('featuredExam', id); } catch (e) {}
+        if (window.syncTopologyExam) {
+            window.syncTopologyExam(id);
+        }
     }
+
+    function goFeaturedExam() {
+        showSec(currentFeaturedId);
+    }
+
+    /* ======================================================
+       總覽：互動式網路拓撲圖 / 學習路線圖 (Topology Map)
+       ====================================================== */
+    (function initTopologyMap() {
+        const overviewEl = document.getElementById('overview');
+        const shellEl = document.getElementById('topo-shell');
+        const desktopBoard = document.getElementById('topo-desktop-board');
+        const edgesLayer = document.getElementById('topo-edges-layer');
+        const nodesLayer = document.getElementById('topo-nodes-layer');
+        const metroMobile = document.getElementById('topo-metro-mobile');
+        const highlightBtn = document.getElementById('exam-highlight-toggle');
+        const reviewedCountEl = document.getElementById('topo-reviewed-count');
+
+        const inspMain = document.getElementById('insp-main');
+        const inspCode = document.getElementById('insp-code');
+        const inspLayer = document.getElementById('insp-layer');
+        const inspExamBadge = document.getElementById('insp-exam-badge');
+        const inspReviewedBadge = document.getElementById('insp-reviewed-badge');
+        const inspTitle = document.getElementById('insp-title');
+        const inspTags = document.getElementById('insp-tags');
+        const inspRelations = document.getElementById('insp-relations');
+        const inspReviewBtn = document.getElementById('insp-review-btn');
+        const inspReviewIcon = document.getElementById('insp-review-icon');
+        const inspReviewLabel = document.getElementById('insp-review-label');
+
+        if (!desktopBoard || !edgesLayer || !nodesLayer) return;
+
+        // 極簡章節圖示（13×13px 線框風格）
+        const nodeIcons = {
+            ch01: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M2 12h20M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+            ch02: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2-7 5-7 7 0s5 7 7 0 4-6 6 0"/></svg>',
+            ch03: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><line x1="7" y1="7" x2="7.01" y2="7"/><line x1="7" y1="17" x2="7.01" y2="17"/></svg>',
+            ch04: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 21 8 12 13 3 8 12 3"/><polyline points="3 13 12 18 21 13"/><polyline points="3 17 12 22 21 17"/></svg>',
+            ch05: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="2"/><line x1="8" y1="7" x2="8" y2="17"/><line x1="16" y1="7" x2="16" y2="17"/></svg>',
+            ch07: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/></svg>',
+            ch08: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+            ch09: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 2 21 6 17 10"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><polyline points="7 22 3 18 7 14"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>',
+            ch10: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="12" r="3"/><circle cx="17" cy="12" r="3"/><path d="M10 10.5c1.2-1 2.8-1 4 0M14 13.5c-1.2 1-2.8 1-4 0"/></svg>',
+            ch11: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7.5 18H13a3 3 0 0 0 3-3V9a3 3 0 0 1 1-2.2"/></svg>',
+            ch12: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9.5 12l1.8 1.8 3.4-3.6"/></svg>'
+        };
+
+        // 讀取既有格狀卡片資料，保持單一資料來源
+        function readGridCard(secId, fallbackTitle, fallbackDesc) {
+            const el = document.querySelector(`#overview-grid-view .link-card[data-sec="${secId}"]`);
+            const fullTitle = el && el.querySelector('h3') ? el.querySelector('h3').textContent.trim() : fallbackTitle;
+            const desc = el && el.querySelector('p') ? el.querySelector('p').textContent.trim() : fallbackDesc;
+            const tags = desc.replace(/[。.]$/, '').split(/[、,]/).map(s => s.trim()).filter(Boolean);
+            return { fullTitle, desc, tags };
+        }
+
+        // 11 個章節節點座標（基於 SVG viewBox 1000×408，無交叉平面佈局）
+        const rawNodes = [
+            { sec: 'ch01', code: 'Ch1',  short: '簡介',       layer: '基礎概論',          tier: 'foundation', x: 88,  y: 212, accent: '#4263eb', tint: '#eef2ff', fbTitle: 'Ch1 網路簡介',          fbDesc: '網路定義、分類（規模/角色）、拓撲、傳輸模式、網路三要素' },
+            { sec: 'ch02', code: 'Ch2',  short: '通訊',       layer: 'L1 · 實體與訊號',   tier: 'link',       x: 274, y: 106, accent: '#0284c7', tint: '#e0f2fe', fbTitle: 'Ch2 通訊',              fbDesc: '資料通訊元件、類比/數位訊號、編碼方式、傳輸媒介、多工技術' },
+            { sec: 'ch03', code: 'Ch3',  short: '設備',       layer: 'L1-L3 · 網路設備',  tier: 'link',       x: 468, y: 94,  accent: '#0284c7', tint: '#e0f2fe', fbTitle: 'Ch3 設備',              fbDesc: 'L1-L7 網路設備、碰撞域與廣播域、MAC表、路由表' },
+            { sec: 'ch05', code: 'Ch5',  short: '乙太網路',   layer: 'L2 · 資料鏈結層',   tier: 'link',       x: 468, y: 208, accent: '#0891b2', tint: '#cffafe', fbTitle: 'Ch5 乙太網路',          fbDesc: 'Ethernet 演進、CSMA/CD、幀格式、MAC 位址、自動協商' },
+            { sec: 'ch07', code: 'Ch7',  short: '區域網路',   layer: 'L2 · LAN / Wi-Fi', tier: 'link',       x: 682, y: 104, accent: '#0d9488', tint: '#ccfbf1', fbTitle: 'Ch7 區域網路',          fbDesc: 'IEEE 802 標準、VLAN、STP、無線 LAN、Wi-Fi 演進' },
+            { sec: 'ch04', code: 'Ch4',  short: '協定',       layer: '架構 · OSI / TCP',  tier: 'core',       x: 274, y: 318, accent: '#4263eb', tint: '#dbe4ff', fbTitle: 'Ch4 通訊協定',          fbDesc: 'OSI 七層、TCP/IP 四層、TCP/UDP、應用層協定、埠號' },
+            { sec: 'ch08', code: 'Ch8',  short: 'IP',         layer: 'L3 · 網際網路層',   tier: 'core',       x: 468, y: 324, accent: '#3b5bdb', tint: '#dbe4ff', fbTitle: 'Ch8 網際網路協定',      fbDesc: 'IPv4 分類、子網路切割、CIDR、NAT、路由協定、IPv6' },
+            { sec: 'ch10', code: 'Ch10', short: 'ARP/ICMP',   layer: 'L3 · 輔助協定',     tier: 'core',       x: 682, y: 218, accent: '#4f46e5', tint: '#e0e7ff', fbTitle: 'Ch10 ARP / RARP / ICMP', fbDesc: '位址解析、RARP 反向解析、網路控制訊息協定、ping/tracert' },
+            { sec: 'ch11', code: 'Ch11', short: '尋徑',       layer: 'L3 · 路由協定',     tier: 'core',       x: 682, y: 334, accent: '#4f46e5', tint: '#e0e7ff', fbTitle: 'Ch11 尋徑協定',         fbDesc: '靜態/動態尋徑、距離向量、連線狀態、RIP/OSPF/BGP、自律系統' },
+            { sec: 'ch09', code: 'Ch9',  short: '傳輸層',     layer: 'L4 · 端對端傳輸',   tier: 'app',        x: 898, y: 156, accent: '#7c3aed', tint: '#ede9fe', fbTitle: 'Ch9 傳輸層協定',        fbDesc: 'TCP/UDP、埠編號、序列號碼、滑動視窗、TCP 標頭、三向交握、選擇項' },
+            { sec: 'ch12', code: 'Ch12', short: '安全',       layer: '資安 · 防護與加密', tier: 'app',        x: 898, y: 294, accent: '#7c3aed', tint: '#f3e8ff', fbTitle: 'Ch12 網路安全',         fbDesc: '防火牆、加密、認證、數位簽章/憑證、IDS、駭客入侵方式' }
+        ];
+
+        const nodes = rawNodes.map(n => ({
+            ...n,
+            ...readGridCard(n.sec, n.fbTitle, n.fbDesc),
+            icon: nodeIcons[n.sec]
+        }));
+        const nodeMap = Object.fromEntries(nodes.map(n => [n.sec, n]));
+
+        // 14 條零交叉知識拓撲路徑
+        const branchColors = { link: '#0ea5e9', core: '#4263eb', app: '#7c3aed' };
+        const edges = [
+            { from: 'ch01', to: 'ch02', branch: 'link' },
+            { from: 'ch02', to: 'ch03', branch: 'link' },
+            { from: 'ch03', to: 'ch05', branch: 'link' },
+            { from: 'ch05', to: 'ch07', branch: 'link' },
+            { from: 'ch01', to: 'ch04', branch: 'core' },
+            { from: 'ch04', to: 'ch08', branch: 'core' },
+            { from: 'ch05', to: 'ch08', branch: 'core' },
+            { from: 'ch08', to: 'ch10', branch: 'core' },
+            { from: 'ch08', to: 'ch11', branch: 'core' },
+            { from: 'ch07', to: 'ch09', branch: 'app'  },
+            { from: 'ch10', to: 'ch09', branch: 'app'  },
+            { from: 'ch10', to: 'ch12', branch: 'app'  },
+            { from: 'ch11', to: 'ch12', branch: 'app'  },
+            { from: 'ch09', to: 'ch12', branch: 'app'  }
+        ];
+
+        // 計算每個節點的上下游鄰近關係
+        const upstreamMap = {};
+        const downstreamMap = {};
+        nodes.forEach(n => { upstreamMap[n.sec] = []; downstreamMap[n.sec] = []; });
+        edges.forEach(e => {
+            downstreamMap[e.from].push(e.to);
+            upstreamMap[e.to].push(e.from);
+        });
+
+        // 讀取已複習狀態（localStorage）
+        let reviewedSet = new Set();
+        try {
+            const raw = JSON.parse(localStorage.getItem('reviewedChapters') || '[]');
+            if (Array.isArray(raw)) raw.forEach(id => { if (nodeMap[id]) reviewedSet.add(id); });
+        } catch (e) {}
+
+        let examHighlight = false;
+        try {
+            examHighlight = localStorage.getItem('topoExamHighlight') === '1';
+        } catch (e) {}
+
+        let selectedId = 'ch01';
+        const desktopNodeEls = {};
+        const mobileCardEls = {};
+        const edgeGroupEls = [];
+
+        // 生成平滑 SVG 貝茲曲線或垂直連線路徑
+        function buildEdgePath(a, b) {
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            if (Math.abs(dx) < 20) {
+                return `M ${a.x} ${a.y} L ${b.x} ${b.y}`;
+            }
+            const c1x = (a.x + dx * 0.52).toFixed(1);
+            const c2x = (b.x - dx * 0.48).toFixed(1);
+            return `M ${a.x} ${a.y} C ${c1x} ${a.y}, ${c2x} ${b.y}, ${b.x} ${b.y}`;
+        }
+
+        // 建立桌面 SVG 連線與流動封包
+        const SVG_NS = 'http://www.w3.org/2000/svg';
+        edges.forEach((edge, idx) => {
+            const a = nodeMap[edge.from];
+            const b = nodeMap[edge.to];
+            const d = buildEdgePath(a, b);
+            const color = branchColors[edge.branch] || '#4263eb';
+            const dur = (3.8 + (idx % 4) * 0.42).toFixed(2) + 's';
+            const delay = (-((idx * 0.57) % 3.8)).toFixed(2) + 's';
+
+            const g = document.createElementNS(SVG_NS, 'g');
+            g.setAttribute('class', 'topo-edge');
+            g.dataset.from = edge.from;
+            g.dataset.to = edge.to;
+            g.style.setProperty('--edge-color', color);
+            g.style.setProperty('--pkt-dur', dur);
+            g.style.setProperty('--pkt-delay', delay);
+
+            const pBase = document.createElementNS(SVG_NS, 'path');
+            pBase.setAttribute('class', 'edge-base');
+            pBase.setAttribute('d', d);
+
+            const pTrail = document.createElementNS(SVG_NS, 'path');
+            pTrail.setAttribute('class', 'edge-trail');
+            pTrail.setAttribute('d', d);
+            pTrail.setAttribute('pathLength', '100');
+
+            const pPkt = document.createElementNS(SVG_NS, 'path');
+            pPkt.setAttribute('class', 'edge-packet');
+            pPkt.setAttribute('d', d);
+            pPkt.setAttribute('pathLength', '100');
+
+            g.appendChild(pBase);
+            g.appendChild(pTrail);
+            g.appendChild(pPkt);
+            edgesLayer.appendChild(g);
+            edgeGroupEls.push({ edge, el: g });
+        });
+
+        // Hover 高亮連動
+        function setHoverNode(secId) {
+            if (!secId) {
+                desktopBoard.classList.remove('has-hover');
+                Object.values(desktopNodeEls).forEach(el => el.classList.remove('is-hover-rel'));
+                edgeGroupEls.forEach(({ el }) => el.classList.remove('is-hover-edge'));
+                return;
+            }
+            const related = new Set([secId, ...upstreamMap[secId], ...downstreamMap[secId]]);
+            desktopBoard.classList.add('has-hover');
+            Object.entries(desktopNodeEls).forEach(([id, el]) => {
+                el.classList.toggle('is-hover-rel', related.has(id));
+            });
+            edgeGroupEls.forEach(({ edge, el }) => {
+                el.classList.toggle('is-hover-edge', edge.from === secId || edge.to === secId);
+            });
+        }
+
+        // 建立桌面版 11 個節點卡片
+        nodes.forEach(n => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'topo-node';
+            btn.dataset.sec = n.sec;
+            btn.style.left = (n.x / 1000 * 100).toFixed(2) + '%';
+            btn.style.top = (n.y / 408 * 100).toFixed(2) + '%';
+            btn.style.setProperty('--node-accent', n.accent);
+            btn.style.setProperty('--node-tint', n.tint);
+            btn.setAttribute('aria-label', `${n.fullTitle}（點擊檢視重點，雙擊進入章節）`);
+
+            btn.innerHTML = `
+                <span class="node-exam-tag">必考</span>
+                <div class="node-top-row">
+                    <span class="node-id-group">
+                        <span class="node-icon" aria-hidden="true">${n.icon}</span>
+                        <span class="node-code">${n.code}</span>
+                    </span>
+                    <span class="node-status-led" title="複習狀態燈"></span>
+                </div>
+                <div class="node-short-title">${n.short}</div>
+            `;
+
+            btn.addEventListener('click', () => selectNode(n.sec, true));
+            btn.addEventListener('dblclick', () => showSec(n.sec));
+            btn.addEventListener('mouseenter', () => setHoverNode(n.sec));
+            btn.addEventListener('mouseleave', () => setHoverNode(null));
+            btn.addEventListener('focus', () => setHoverNode(n.sec));
+            btn.addEventListener('blur', () => setHoverNode(null));
+
+            nodesLayer.appendChild(btn);
+            desktopNodeEls[n.sec] = btn;
+        });
+
+        // 建立手機版垂直捷運路線圖（依知識分層分組）
+        const metroGroups = [
+            { title: '第一線 · 基礎與底層鏈路', color: '#0ea5e9', line: 'linear-gradient(180deg,#4263eb,#0ea5e9,#0d9488)', ids: ['ch01', 'ch02', 'ch03', 'ch05', 'ch07'] },
+            { title: '第二線 · 核心協定與網路層', color: '#4263eb', line: 'linear-gradient(180deg,#4263eb,#4f46e5)', ids: ['ch04', 'ch08', 'ch10', 'ch11'] },
+            { title: '第三線 · 傳輸與安全應用', color: '#7c3aed', line: 'linear-gradient(180deg,#7c3aed,#6d28d9)', ids: ['ch09', 'ch12'] }
+        ];
+
+        metroGroups.forEach(group => {
+            const gEl = document.createElement('div');
+            gEl.className = 'metro-group';
+            gEl.style.setProperty('--group-color', group.color);
+            gEl.style.setProperty('--group-line', group.line);
+
+            const head = document.createElement('div');
+            head.className = 'metro-group-head';
+            head.innerHTML = `<span class="metro-group-dot" aria-hidden="true"></span><span>${group.title}</span>`;
+            gEl.appendChild(head);
+
+            const list = document.createElement('div');
+            list.className = 'metro-list';
+
+            group.ids.forEach(secId => {
+                const n = nodeMap[secId];
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'metro-card';
+                card.dataset.sec = n.sec;
+                card.style.setProperty('--node-accent', n.accent);
+                card.style.setProperty('--node-tint', n.tint);
+
+                card.innerHTML = `
+                    <div class="metro-card-left">
+                        <span class="node-icon" aria-hidden="true">${n.icon}</span>
+                        <div class="metro-card-text">
+                            <div class="metro-card-title">
+                                <span class="node-code">${n.code}</span>
+                                <span>${n.short}</span>
+                                <span class="metro-exam-pill">必考</span>
+                            </div>
+                            <div class="metro-card-sub">${n.desc}</div>
+                        </div>
+                    </div>
+                    <div class="metro-card-right">
+                        <span class="node-status-led" title="複習狀態燈"></span>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => selectNode(n.sec, true));
+                card.addEventListener('dblclick', () => showSec(n.sec));
+
+                list.appendChild(card);
+                mobileCardEls[n.sec] = card;
+            });
+
+            gEl.appendChild(list);
+            metroMobile.appendChild(gEl);
+        });
+
+        function saveReviewed() {
+            try { localStorage.setItem('reviewedChapters', JSON.stringify([...reviewedSet])); } catch (e) {}
+        }
+
+        function syncReviewedVisuals() {
+            nodes.forEach(n => {
+                const done = reviewedSet.has(n.sec);
+                if (desktopNodeEls[n.sec]) desktopNodeEls[n.sec].classList.toggle('is-reviewed', done);
+                if (mobileCardEls[n.sec]) mobileCardEls[n.sec].classList.toggle('is-reviewed', done);
+            });
+            if (reviewedCountEl) {
+                reviewedCountEl.textContent = `${reviewedSet.size} / ${nodes.length}`;
+            }
+            window.topoReviewedCount = reviewedSet.size;
+            window.topoTotalCount = nodes.length;
+            if (typeof updateProgress === 'function') updateProgress();
+        }
+
+        function syncExamVisuals() {
+            const exam = featuredMap[currentFeaturedId] || featuredMap.midterm115;
+            const scopeSet = new Set(exam.scope || []);
+
+            shellEl.classList.toggle('is-exam-focus', examHighlight);
+            if (highlightBtn) highlightBtn.setAttribute('aria-checked', examHighlight ? 'true' : 'false');
+
+            nodes.forEach(n => {
+                const inScope = scopeSet.has(n.sec);
+                if (desktopNodeEls[n.sec]) desktopNodeEls[n.sec].classList.toggle('is-in-exam', inScope);
+                if (mobileCardEls[n.sec]) mobileCardEls[n.sec].classList.toggle('is-in-exam', inScope);
+            });
+
+            edgeGroupEls.forEach(({ edge, el }) => {
+                const bothInScope = scopeSet.has(edge.from) && scopeSet.has(edge.to);
+                el.classList.toggle('is-in-exam', bothInScope);
+            });
+        }
+
+        function renderInspector(animate) {
+            const n = nodeMap[selectedId] || nodes[0];
+            const exam = featuredMap[currentFeaturedId] || featuredMap.midterm115;
+            const inScope = (exam.scope || []).includes(n.sec);
+            const isReviewed = reviewedSet.has(n.sec);
+
+            inspCode.textContent = n.code;
+            inspLayer.textContent = n.layer;
+            inspExamBadge.textContent = `🎯 ${exam.shortName}範圍`;
+            inspExamBadge.classList.toggle('show', inScope);
+            inspReviewedBadge.classList.toggle('show', isReviewed);
+            inspTitle.textContent = n.fullTitle;
+
+            inspTags.innerHTML = '';
+            n.tags.forEach(t => {
+                const span = document.createElement('span');
+                span.className = 'insp-tag';
+                span.textContent = t;
+                inspTags.appendChild(span);
+            });
+
+            // 前後關聯章節快速跳選
+            inspRelations.innerHTML = '';
+            const ups = upstreamMap[n.sec];
+            const downs = downstreamMap[n.sec];
+
+            if (ups.length) {
+                const g = document.createElement('span');
+                g.className = 'insp-rel-group';
+                g.innerHTML = '<span>前置觀念：</span>';
+                ups.forEach(uid => {
+                    const u = nodeMap[uid];
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'insp-rel-chip';
+                    b.textContent = `${u.code} ${u.short}`;
+                    b.addEventListener('click', () => selectNode(uid, true));
+                    g.appendChild(b);
+                });
+                inspRelations.appendChild(g);
+            }
+            if (downs.length) {
+                const g = document.createElement('span');
+                g.className = 'insp-rel-group';
+                g.innerHTML = '<span>延伸銜接：</span>';
+                downs.forEach(did => {
+                    const d = nodeMap[did];
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'insp-rel-chip';
+                    b.textContent = `${d.code} ${d.short}`;
+                    b.addEventListener('click', () => selectNode(did, true));
+                    g.appendChild(b);
+                });
+                inspRelations.appendChild(g);
+            }
+
+            inspReviewBtn.classList.toggle('is-done', isReviewed);
+            inspReviewIcon.textContent = isReviewed ? '✓' : '○';
+            inspReviewLabel.textContent = isReviewed ? '已複習' : '標記已複習';
+
+            if (animate && inspMain) {
+                inspMain.classList.remove('is-switching');
+                void inspMain.offsetWidth;
+                inspMain.classList.add('is-switching');
+            }
+        }
+
+        function selectNode(secId, animate) {
+            if (!nodeMap[secId]) return;
+            selectedId = secId;
+            nodes.forEach(n => {
+                const isSel = n.sec === selectedId;
+                if (desktopNodeEls[n.sec]) {
+                    desktopNodeEls[n.sec].classList.toggle('is-selected', isSel);
+                    desktopNodeEls[n.sec].setAttribute('aria-pressed', isSel ? 'true' : 'false');
+                }
+                if (mobileCardEls[n.sec]) {
+                    mobileCardEls[n.sec].classList.toggle('is-selected', isSel);
+                    mobileCardEls[n.sec].setAttribute('aria-pressed', isSel ? 'true' : 'false');
+                }
+            });
+            renderInspector(animate !== false);
+        }
+
+        // 對外操作 API
+        window.toggleExamHighlight = function() {
+            examHighlight = !examHighlight;
+            try { localStorage.setItem('topoExamHighlight', examHighlight ? '1' : '0'); } catch (e) {}
+            syncExamVisuals();
+            if (examHighlight) {
+                const scope = (featuredMap[currentFeaturedId] || featuredMap.midterm115).scope || [];
+                if (scope.length && !scope.includes(selectedId)) {
+                    selectNode(scope[0], true);
+                } else {
+                    renderInspector(false);
+                }
+            }
+        };
+
+        window.syncTopologyExam = function(examId) {
+            syncExamVisuals();
+            if (examHighlight) {
+                const scope = (featuredMap[examId] || featuredMap.midterm115).scope || [];
+                if (scope.length && !scope.includes(selectedId)) {
+                    selectNode(scope[0], true);
+                    return;
+                }
+            }
+            renderInspector(false);
+        };
+
+        window.toggleSelectedReviewed = function() {
+            if (reviewedSet.has(selectedId)) reviewedSet.delete(selectedId);
+            else reviewedSet.add(selectedId);
+            saveReviewed();
+            syncReviewedVisuals();
+            renderInspector(false);
+        };
+
+        window.enterSelectedChapter = function() {
+            if (selectedId) showSec(selectedId);
+        };
+
+        window.setOverviewView = function(mode, skipSave) {
+            const validMode = mode === 'grid' ? 'grid' : 'topology';
+            overviewEl.dataset.view = validMode;
+            const topoBtn = document.getElementById('view-btn-topology');
+            const gridBtn = document.getElementById('view-btn-grid');
+            if (topoBtn) {
+                topoBtn.classList.toggle('active', validMode === 'topology');
+                topoBtn.setAttribute('aria-pressed', validMode === 'topology' ? 'true' : 'false');
+            }
+            if (gridBtn) {
+                gridBtn.classList.toggle('active', validMode === 'grid');
+                gridBtn.setAttribute('aria-pressed', validMode === 'grid' ? 'true' : 'false');
+            }
+            if (!skipSave) {
+                try { localStorage.setItem('overviewViewMode', validMode); } catch (e) {}
+            }
+        };
+
+        // 初始化檢視模式、複習燈號與預設選中節點
+        let savedMode = 'topology';
+        try { savedMode = localStorage.getItem('overviewViewMode') || 'topology'; } catch (e) {}
+        window.setOverviewView(savedMode, true);
+        syncReviewedVisuals();
+        syncExamVisuals();
+        selectNode(examHighlight && featuredMap[currentFeaturedId] ? featuredMap[currentFeaturedId].scope[0] : 'ch01', false);
+    })();
+
     (function initFeatured() {
         let id = 'midterm115';
         try { id = localStorage.getItem('featuredExam') || 'midterm115'; } catch (e) {}
@@ -8250,12 +9937,17 @@ http://[::1]/                       ← 瀏覽本機 IPv6 網站</div>
     })();
 
     function updateProgress() {
-const chapters = ['ch01','ch02','ch03','ch04','ch05','ch07','ch08','ch09','ch10','ch11','ch12','midterm','final','midterm115','final115'];
-        let viewed = 0;
-        chapters.forEach(id => {
-            if (document.getElementById(id) && document.getElementById(id).classList.contains('active')) viewed++;
-        });
-        const pct = Math.round(viewed / chapters.length * 100);
+        const chapters = ['ch01','ch02','ch03','ch04','ch05','ch07','ch08','ch09','ch10','ch11','ch12','midterm','final','midterm115','final115'];
+        let pct = 0;
+        if (typeof window.topoReviewedCount === 'number' && window.topoTotalCount > 0) {
+            pct = Math.round(window.topoReviewedCount / window.topoTotalCount * 100);
+        } else {
+            let viewed = 0;
+            chapters.forEach(id => {
+                if (document.getElementById(id) && document.getElementById(id).classList.contains('active')) viewed++;
+            });
+            pct = Math.round(viewed / chapters.length * 100);
+        }
         document.getElementById('overall-pct').textContent = pct;
         document.getElementById('overall-bar').style.width = pct + '%';
     }
