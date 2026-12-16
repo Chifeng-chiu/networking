@@ -938,6 +938,345 @@
         .crypto-table tbody tr:hover td {
             background: #f8fafc;
         }
+
+        /* === WAF 筆記卡片（對齊淺色藍紫風格） === */
+        .waf-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 24px 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+            color: #1e293b;
+            line-height: 1.75;
+        }
+
+        .waf-card-title {
+            margin: 0 0 16px 0;
+            padding-bottom: 10px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #0f172a;
+            border-bottom: 2px solid #e0e7ff;
+        }
+
+        .waf-list {
+            margin: 0 0 20px 0;
+            padding-left: 20px;
+            font-size: 0.96rem;
+        }
+
+        .waf-list li {
+            margin-bottom: 8px;
+        }
+
+        .waf-card code {
+            background: #eff6ff;
+            color: #2563eb;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.88em;
+        }
+
+        .waf-subtitle {
+            margin: 20px 0 10px 0;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        /* 圖解外框 */
+        .waf-diagram-box {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 18px 20px;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .waf-flow-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .waf-flow-label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            min-width: 72px;
+            text-align: center;
+        }
+
+        .waf-flow-label.allow {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .waf-flow-label.block {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .waf-flow-nodes {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .waf-flow-nodes .node {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 5px 11px;
+            color: #334155;
+            font-weight: 500;
+        }
+
+        .waf-flow-nodes .node.waf-blue {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .waf-flow-nodes .node.waf-purple {
+            background: #6d28d9;
+            border-color: #6d28d9;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .waf-flow-nodes .node.waf-ok {
+            background: #dcfce7;
+            border-color: #86efac;
+            color: #166534;
+            font-weight: 600;
+        }
+
+        .waf-flow-nodes .node.waf-deny {
+            background: #fee2e2;
+            border-color: #fca5a5;
+            color: #991b1b;
+            font-weight: 600;
+        }
+
+        .waf-flow-nodes .arrow {
+            color: #3b82f6;
+            font-weight: 700;
+        }
+
+        .waf-caption {
+            margin: 8px 0 18px 0;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        /* 比較表格 */
+        .waf-table-wrap {
+            overflow-x: auto;
+        }
+
+        .waf-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.93rem;
+        }
+
+        .waf-table th,
+        .waf-table td {
+            padding: 11px 14px;
+            text-align: left;
+            border: 1px solid #e2e8f0;
+        }
+
+        .waf-table th {
+            background: #f8fafc;
+            color: #1e293b;
+            font-weight: 700;
+        }
+
+        .waf-table tr:last-child td {
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .waf-table tbody tr:hover,
+        .waf-table tbody tr:hover td {
+            background: #f8fafc;
+        }
+
+        /* === 金鑰與密碼系統筆記卡片（對齊淺色藍紫風格） === */
+        .key-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 24px 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+            color: #1e293b;
+            line-height: 1.75;
+        }
+
+        .key-card-title {
+            margin: 0 0 16px 0;
+            padding-bottom: 10px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #0f172a;
+            border-bottom: 2px solid #e0e7ff;
+        }
+
+        .key-list {
+            margin: 0 0 20px 0;
+            padding-left: 20px;
+            font-size: 0.96rem;
+        }
+
+        .key-list li {
+            margin-bottom: 8px;
+        }
+
+        .key-card code {
+            background: #eff6ff;
+            color: #2563eb;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.88em;
+        }
+
+        .key-subtitle {
+            margin: 20px 0 10px 0;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        /* 圖解外框 */
+        .key-diagram-box {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 18px 20px;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .key-flow-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .key-flow-label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            min-width: 72px;
+            text-align: center;
+        }
+
+        .key-flow-label.enc {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .key-flow-label.dec {
+            background: #ede9fe;
+            color: #6d28d9;
+        }
+
+        .key-flow-nodes {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .key-flow-nodes .node {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 5px 11px;
+            color: #334155;
+            font-weight: 500;
+        }
+
+        .key-flow-nodes .node.key-blue {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .key-flow-nodes .node.key-purple {
+            background: #6d28d9;
+            border-color: #6d28d9;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .key-flow-nodes .node.key-cipher {
+            background: #eff6ff;
+            border-color: #93c5fd;
+            color: #1d4ed8;
+            font-weight: 600;
+        }
+
+        .key-flow-nodes .arrow {
+            color: #3b82f6;
+            font-weight: 700;
+        }
+
+        .key-caption {
+            margin: 8px 0 18px 0;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        /* 比較表格 */
+        .key-table-wrap {
+            overflow-x: auto;
+        }
+
+        .key-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.93rem;
+        }
+
+        .key-table th,
+        .key-table td {
+            padding: 11px 14px;
+            text-align: left;
+            border: 1px solid #e2e8f0;
+        }
+
+        .key-table th {
+            background: #f8fafc;
+            color: #1e293b;
+            font-weight: 700;
+        }
+
+        .key-table tr:last-child td {
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .key-table tbody tr:hover,
+        .key-table tbody tr:hover td {
+            background: #f8fafc;
+        }
     </style>
 </head>
 <body class="has-sidebar">
@@ -3986,6 +4325,86 @@ TPID (2B, 0x8100) | Priority (3b) | CFI (1b) | VLAN ID (12b)
             </div>
         </div>
 
+        <div class="waf-card">
+            <h3 class="waf-card-title">12.3 補充：WAF（Web Application Firewall，網站應用程式防火牆）</h3>
+
+            <ul class="waf-list">
+                <li>
+                    <strong>核心定義</strong>：運作在 OSI <strong>第 7 層（應用層）</strong>的防火牆，專門用來監控、過濾並阻擋針對網站的 <code>HTTP</code> / <code>HTTPS</code> 惡意流量。
+                </li>
+                <li>
+                    <strong>常見防禦攻擊</strong>：專門對付傳統防火牆擋不住的網頁漏洞攻擊，例如 <code>SQL Injection</code>（SQL 注入）、<code>XSS</code>（跨站腳本攻擊）、<code>CSRF</code>（跨站請求偽造）與惡意爬蟲。
+                </li>
+                <li>
+                    <strong>部署位置</strong>：通常架設在網站伺服器前端（常與<strong>反向代理</strong>或 CDN 結合，如 <code>Cloudflare WAF</code>、<code>AWS WAF</code>、<code>ModSecurity</code>）。
+                </li>
+            </ul>
+
+            <h4 class="waf-subtitle">圖解：WAF 如何攔截應用層惡意請求</h4>
+            <div class="waf-diagram-box">
+                <div class="waf-flow-row">
+                    <span class="waf-flow-label allow">合法流量</span>
+                    <div class="waf-flow-nodes">
+                        <span class="node">一般使用者</span>
+                        <span class="arrow">→</span>
+                        <span class="node waf-blue">WAF 檢查 HTTP 內容</span>
+                        <span class="arrow">→</span>
+                        <span class="node waf-ok">放行</span>
+                        <span class="arrow">→</span>
+                        <span class="node">Web Server</span>
+                    </div>
+                </div>
+                <div class="waf-flow-row">
+                    <span class="waf-flow-label block">惡意攻擊</span>
+                    <div class="waf-flow-nodes">
+                        <span class="node">駭客 (SQLi / XSS)</span>
+                        <span class="arrow">→</span>
+                        <span class="node waf-purple">WAF 偵測惡意語法</span>
+                        <span class="arrow">→</span>
+                        <span class="node waf-deny">直接阻擋 (403)</span>
+                    </div>
+                </div>
+            </div>
+            <p class="waf-caption">
+                圖：傳統防火牆只看「門牌與門號（IP / Port）」，WAF 則會打開包裹檢查「信件內容（HTTP 請求與參數）」，發現惡意語法就直接攔截。
+            </p>
+
+            <h4 class="waf-subtitle">傳統防火牆 vs. WAF 比較表</h4>
+            <div class="waf-table-wrap">
+                <table class="waf-table">
+                    <thead>
+                        <tr>
+                            <th>比較項目</th>
+                            <th>傳統網路防火牆 (Network Firewall)</th>
+                            <th>網站應用程式防火牆 (WAF)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>運作層級 (OSI)</strong></td>
+                            <td>第 3 層（網路層）、第 4 層（傳輸層）</td>
+                            <td><strong>第 7 層（應用層）</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>檢查內容</strong></td>
+                            <td>來源/目的 <code>IP</code>、<code>Port</code>（通訊埠）、協定類型</td>
+                            <td><code>HTTP/HTTPS</code> 標頭、URL 參數、Cookie、表單內容</td>
+                        </tr>
+                        <tr>
+                            <td><strong>主要防禦目標</strong></td>
+                            <td>未授權連線、Port Scan、基礎網路層攻擊</td>
+                            <td><code>SQL Injection</code>、<code>XSS</code>、<code>CSRF</code>、應用層 DDoS</td>
+                        </tr>
+                        <tr>
+                            <td><strong>生活比喻</strong></td>
+                            <td>大樓保全（只核對訪客證與要去的樓層）</td>
+                            <td>安檢人員（詳細檢查包包裡有沒有帶違禁品）</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
         <div class="crypto-card">
             <h3 class="crypto-card-title">12.4 資料加密要件與加解密基礎</h3>
 
@@ -4092,6 +4511,80 @@ TPID (2B, 0x8100) | Priority (3b) | CFI (1b) | VLAN ID (12b)
             <p class="crypto-caption">
                 圖：明文每個文字以比它大 2 的文字取代（<code>A → C</code>、<code>B → D</code>，依此類推）；解密則執行加密函數的逆函數（每個文字 −2）還原回明文。
             </p>
+        </div>
+
+        <div class="key-card">
+            <h3 class="key-card-title">12.4 補充：金鑰（Key）與密碼系統的種類</h3>
+
+            <ul class="key-list">
+                <li>
+                    <strong>金鑰（<code>Key</code>）定義</strong>：控制加解密轉換機制的運算法則，分為<strong>加密金鑰</strong>與<strong>解密金鑰</strong>。
+                </li>
+                <li>
+                    <strong>簡易範例（移位加密）</strong>：將明文每個字元以「比它大 2」的字元取代（例如 <code>A → C</code>、<code>B → D</code>，依此類推）。
+                </li>
+                <li>
+                    <strong>解密原理與保存</strong>：解密本質上是<strong>加密函數的反函數（逆函數）</strong>；實務上「金鑰的妥善保存」與「選擇好的密碼系統」同等重要。
+                </li>
+                <li>
+                    <strong>實務最佳解</strong>：對稱與非對稱密碼系統各有優缺點，<strong>將兩者結合使用（混合式加密）</strong>是最理想的方式（例如 HTTPS/TLS）。
+                </li>
+            </ul>
+
+            <h4 class="key-subtitle">圖解：加密金鑰與解密金鑰的運作流程</h4>
+            <div class="key-diagram-box">
+                <div class="key-flow-row">
+                    <span class="key-flow-label enc">加密過程</span>
+                    <div class="key-flow-nodes">
+                        <span class="node">明文 (Plaintext)</span>
+                        <span class="arrow">→</span>
+                        <span class="node key-blue">加密 ＋ 加密金鑰</span>
+                        <span class="arrow">→</span>
+                        <span class="node key-cipher">密文 (Ciphertext)</span>
+                    </div>
+                </div>
+                <div class="key-flow-row">
+                    <span class="key-flow-label dec">解密過程</span>
+                    <div class="key-flow-nodes">
+                        <span class="node key-cipher">密文 (Ciphertext)</span>
+                        <span class="arrow">→</span>
+                        <span class="node key-purple">解密 ＋ 解密金鑰</span>
+                        <span class="arrow">→</span>
+                        <span class="node">明文 (Plaintext)</span>
+                    </div>
+                </div>
+            </div>
+            <p class="key-caption">
+                圖：傳送端使用「加密金鑰」將明文鎖成密文；接收端則使用「解密金鑰」執行逆向運算還原回明文。
+            </p>
+
+            <h4 class="key-subtitle">密碼系統的種類（依金鑰性質分類）</h4>
+            <div class="key-table-wrap">
+                <table class="key-table">
+                    <thead>
+                        <tr>
+                            <th>分類名稱</th>
+                            <th>別稱</th>
+                            <th>加解密金鑰關係</th>
+                            <th>特色說明</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>秘密金鑰密碼系統</strong><br><code>Secret Key</code></td>
+                            <td>對稱金鑰密碼系統<br>（對稱式加密）</td>
+                            <td>加密與解密採用<strong>相同</strong>的金鑰</td>
+                            <td>運算速度快，但金鑰如何安全傳遞給對方是一大考驗</td>
+                        </tr>
+                        <tr>
+                            <td><strong>公開金鑰密碼系統</strong><br><code>Public Key</code></td>
+                            <td>非對稱金鑰密碼系統<br>（非對稱式加密）</td>
+                            <td>加密與解密採用<strong>不同</strong>的金鑰（公鑰／私鑰）</td>
+                            <td>金鑰管理較安全，但運算較慢；常與秘密金鑰系統搭配使用</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
 
         <div class="card">
