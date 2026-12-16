@@ -1620,6 +1620,142 @@
             font-size: 0.85rem;
             color: #64748b;
         }
+
+        /* === 數位簽章筆記卡片（對齊淺色藍紫風格） === */
+        .sig-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 24px 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+            color: #1e293b;
+            line-height: 1.75;
+        }
+
+        .sig-card-title {
+            margin: 0 0 16px 0;
+            padding-bottom: 10px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #0f172a;
+            border-bottom: 2px solid #e0e7ff;
+        }
+
+        .sig-list {
+            margin: 0 0 20px 0;
+            padding-left: 20px;
+            font-size: 0.96rem;
+        }
+
+        .sig-list li {
+            margin-bottom: 8px;
+        }
+
+        .sig-list ul {
+            margin-top: 6px;
+            padding-left: 20px;
+        }
+
+        .sig-card code {
+            background: #eff6ff;
+            color: #2563eb;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.88em;
+        }
+
+        /* 考試陷阱提醒框 */
+        .sig-exam-box {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid #7c3aed;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 20px;
+        }
+
+        .sig-exam-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #4c1d95;
+            margin-bottom: 8px;
+        }
+
+        .sig-exam-list {
+            margin: 0;
+            padding-left: 18px;
+            font-size: 0.93rem;
+        }
+
+        .sig-exam-list li {
+            margin-bottom: 4px;
+        }
+
+        .sig-subtitle {
+            margin: 22px 0 10px 0;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        /* SVG 圖解外框 */
+        .sig-svg-wrap {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 16px 12px;
+            background: #ffffff;
+            overflow-x: auto;
+        }
+
+        .sig-svg-wrap svg {
+            display: block;
+            max-width: 780px;
+            margin: 0 auto;
+            font-family: "Microsoft JhengHei", "PingFang TC", -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        .sig-caption {
+            margin: 8px 0 6px 0;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .sig-note-box {
+            margin-top: 16px;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-left: 4px solid #dc2626;
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 0.93rem;
+            color: #1e293b;
+        }
+
+        .sig-note-box p {
+            margin: 0;
+        }
+
+        .sig-note-box p + p {
+            margin-top: 6px;
+        }
+
+        .sig-trap-badge {
+            display: inline-block;
+            background: #fee2e2;
+            color: #b91c1c;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 4px;
+            margin-right: 4px;
+        }
+
+        .sig-trap-text {
+            color: #dc2626;
+            font-weight: 700;
+        }
     </style>
 </head>
 <body class="has-sidebar">
@@ -5314,6 +5450,10 @@ TPID (2B, 0x8100) | Priority (3b) | CFI (1b) | VLAN ID (12b)
                 <li>雜湊函數 + 公開金鑰系統：先算訊息雜湊值，再以<strong>發送者私鑰加密</strong>該雜湊值即成簽章。</li>
                 <li>接收端以<strong>發送者公鑰解密</strong>驗證完整性與不可否認性；訊息本身仍以明文傳送，要私密性再加密。</li>
             </ul>
+            <blockquote class="warn">
+                <strong>小筆記</strong>：數位簽章可以達到<strong>完整性（Integrity）</strong>和<strong>不可否認性（Non-Repudiation）</strong>。<br>
+                <span class="tag tag-d">陷阱</span> <span class="kword-red">不能達到私密性（Confidentiality）</span>（原始訊息仍以明文傳送，若要保密必須另外對訊息加密）。
+            </blockquote>
             <h4>數位憑證（Digital Certificate）</h4>
             <ul>
                 <li>證明「公鑰所有者」身份，如<strong>網路身份證</strong>；由公正的<strong>認證機構（CA）</strong>簽發。</li>
@@ -5443,6 +5583,173 @@ TPID (2B, 0x8100) | Priority (3b) | CFI (1b) | VLAN ID (12b)
             <p class="dual-caption">
                 圖：發送端 A 依序使用「<code>B 的公鑰</code> → <code>A 的私鑰</code>」進行雙重加密；接收端 B 則依序使用「<code>A 的公鑰</code> → <code>B 的私鑰</code>」進行雙重解密。
             </p>
+        </div>
+
+        <div class="sig-card">
+            <h3 class="sig-card-title">12.6-2 數位簽章（Digital Signature）運作過程與重點</h3>
+
+            <ul class="sig-list">
+                <li>
+                    <strong>核心組成</strong>：將<strong>雜湊函數（<code>Hash</code>）</strong>與<strong>公開金鑰密碼系統</strong>一起配合使用。
+                </li>
+                <li>
+                    <strong>簽章產生方式</strong>：發送者（A）先以雜湊函數計算訊息的雜湊值 <code>H</code>，再用<strong>自己的私鑰（<code>A 的私鑰</code>）</strong>對該雜湊值加密，產生<strong>數位簽章 <code>S</code></strong>。
+                    <ul>
+                        <li>以發送者私鑰加密：用來<strong>證明發送者身分</strong>。</li>
+                        <li>僅對固定長度的雜湊值加密：<strong>運算簡單</strong>、速度快（不需要加密整份文件）。</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>驗證方式</strong>：接收端（B）收到後，將數位簽章 <code>S'</code> 以<strong>發送者的公鑰（<code>A 的公鑰</code>）</strong>解密還原出 <code>H'</code>，再與自己重算的 <code>H''</code> 比對，藉此確保訊息的<strong>完整性</strong>及<strong>不可否認性</strong>。
+                </li>
+            </ul>
+
+            <!-- 考試必背陷阱提醒 -->
+            <div class="sig-exam-box">
+                <div class="sig-exam-title">考試必考陷阱：數位簽章與三大加密要件的關係</div>
+                <ul class="sig-exam-list">
+                    <li>✅ <strong>可確保</strong>：<strong>完整性（Integrity）</strong>、<strong>不可否認性（Non-Repudiation）</strong>。</li>
+                    <li>❌ <strong>不確保</strong>：<strong>私密性（Confidentiality）</strong> — 因為原始訊息 <code>M</code> <strong>仍是以明文傳送</strong>！若要確保私密性，必須再額外運用加密法對訊息本身加密。</li>
+                </ul>
+            </div>
+
+            <!-- SVG 數位簽章流程圖（繪圖必考） -->
+            <h4 class="sig-subtitle">圖解：數位簽章運作流程（繪圖必考）</h4>
+            <div class="sig-svg-wrap">
+                <svg viewBox="0 0 780 315" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="數位簽章運作流程圖">
+                    <defs>
+                        <marker id="sig-arrow-dark-ch12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+                        </marker>
+                        <marker id="sig-arrow-red-ch12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+                        </marker>
+                    </defs>
+
+                    <!-- ===== 左側：發送端 A ===== -->
+                    <rect x="24" y="20" width="88" height="38" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="68" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#9d174d">訊息 M</text>
+
+                    <text x="134" y="46" text-anchor="middle" font-size="22" font-weight="700" fill="#dc2626">+</text>
+
+                    <rect x="156" y="20" width="114" height="38" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
+                    <text x="213" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#854d0e">數位簽章 S</text>
+
+                    <!-- M 往下進 Hash 漏斗 -->
+                    <line x1="68" y1="58" x2="68" y2="90" stroke="#334155" stroke-width="1.8" marker-end="url(#sig-arrow-dark-ch12)" />
+
+                    <!-- 左側 Hash 漏斗 -->
+                    <g transform="translate(38, 96)">
+                        <polygon points="0,8 60,8 42,58 18,58" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5" />
+                        <ellipse cx="30" cy="8" rx="30" ry="7" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5" />
+                        <text x="30" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Hash</text>
+                    </g>
+
+                    <!-- Hash 往下輸出 雜湊值 H -->
+                    <line x1="68" y1="156" x2="68" y2="188" stroke="#334155" stroke-width="1.8" marker-end="url(#sig-arrow-dark-ch12)" />
+                    <rect x="20" y="194" width="96" height="36" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="68" y="217" text-anchor="middle" font-size="14" font-weight="700" fill="#9d174d">雜湊值 H</text>
+
+                    <!-- L 型加密粗箭頭（H -> 數位簽章 S） -->
+                    <polygon points="124,202 200,202 200,82 188,82 213,62 238,82 226,82 226,222 124,222" fill="#fed7aa" stroke="#ea580c" stroke-width="1.4" />
+                    <text x="213" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">加</text>
+                    <text x="213" y="156" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">密</text>
+
+                    <!-- A 的私鑰（金色） -->
+                    <g transform="translate(244, 120)">
+                        <circle cx="10" cy="10" r="8.5" fill="#facc15" stroke="#a16207" stroke-width="1.4" />
+                        <circle cx="10" cy="8.5" r="2.5" fill="#ffffff" />
+                        <rect x="7.5" y="18.5" width="5" height="22" rx="1" fill="#facc15" stroke="#a16207" stroke-width="1.1" />
+                        <rect x="12.5" y="28" width="4.5" height="2.6" fill="#facc15" />
+                        <rect x="12.5" y="34" width="5.5" height="2.6" fill="#facc15" />
+                    </g>
+                    <text x="268" y="144" font-size="12" font-weight="700" fill="#a16207">A 的私鑰</text>
+
+                    <!-- 底部大括號 A -->
+                    <path d="M 24 256 Q 24 270 90 270 L 130 270 Q 152 270 152 282 Q 152 270 174 270 L 214 270 Q 280 270 280 256" fill="none" stroke="#64748b" stroke-width="1.6" />
+                    <text x="152" y="304" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">A（發送端）</text>
+
+                    <!-- ===== 中間：傳送閃電箭頭 ===== -->
+                    <text x="330" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">傳送</text>
+                    <polyline points="282,42 316,42 309,52 346,36 339,46 372,46" fill="none" stroke="#ef4444" stroke-width="2.2" marker-end="url(#sig-arrow-red-ch12)" />
+
+                    <!-- ===== 右側：接收端 B ===== -->
+                    <rect x="386" y="20" width="90" height="38" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="431" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#9d174d">訊息 M'</text>
+
+                    <text x="498" y="46" text-anchor="middle" font-size="22" font-weight="700" fill="#dc2626">+</text>
+
+                    <rect x="520" y="20" width="118" height="38" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
+                    <text x="579" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#854d0e">數位簽章 S'</text>
+
+                    <!-- M' 往下進 Hash 漏斗 -->
+                    <line x1="431" y1="58" x2="431" y2="90" stroke="#334155" stroke-width="1.8" marker-end="url(#sig-arrow-dark-ch12)" />
+
+                    <!-- 右側 Hash 漏斗 -->
+                    <g transform="translate(401, 96)">
+                        <polygon points="0,8 60,8 42,58 18,58" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5" />
+                        <ellipse cx="30" cy="8" rx="30" ry="7" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5" />
+                        <text x="30" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Hash</text>
+                    </g>
+
+                    <!-- Hash 往下輸出 雜湊值 H'' -->
+                    <line x1="431" y1="156" x2="431" y2="188" stroke="#334155" stroke-width="1.8" marker-end="url(#sig-arrow-dark-ch12)" />
+                    <rect x="380" y="194" width="102" height="36" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="431" y="217" text-anchor="middle" font-size="14" font-weight="700" fill="#9d174d">雜湊值 H''</text>
+
+                    <!-- S' 往下解密粗箭頭 -->
+                    <polygon points="566,64 592,64 592,106 604,106 579,124 554,106 566,106" fill="#fed7aa" stroke="#ea580c" stroke-width="1.4" />
+                    <text x="579" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c2410c">解</text>
+                    <text x="579" y="100" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c2410c">密</text>
+
+                    <!-- A 的公鑰（紫色） -->
+                    <g transform="translate(616, 68)">
+                        <circle cx="10" cy="10" r="8.5" fill="#a855f7" stroke="#6b21a8" stroke-width="1.4" />
+                        <circle cx="10" cy="8.5" r="2.5" fill="#ffffff" />
+                        <rect x="7.5" y="18.5" width="5" height="22" rx="1" fill="#a855f7" stroke="#6b21a8" stroke-width="1.1" />
+                        <rect x="12.5" y="28" width="4.5" height="2.6" fill="#a855f7" />
+                        <rect x="12.5" y="34" width="5.5" height="2.6" fill="#a855f7" />
+                    </g>
+                    <text x="640" y="92" font-size="12" font-weight="700" fill="#7e22ce">A 的公鑰</text>
+
+                    <!-- 解密後得到 雜湊值 H' -->
+                    <rect x="526" y="128" width="106" height="34" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
+                    <text x="579" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#854d0e">雜湊值 H'</text>
+
+                    <!-- H' 往下進入菱形 -->
+                    <line x1="579" y1="162" x2="579" y2="180" stroke="#334155" stroke-width="1.8" marker-end="url(#sig-arrow-dark-ch12)" />
+
+                    <!-- H'' 往右進入菱形 -->
+                    <line x1="482" y1="212" x2="526" y2="212" stroke="#334155" stroke-width="1.8" marker-end="url(#sig-arrow-dark-ch12)" />
+
+                    <!-- 判斷菱形：H' = H'' ? -->
+                    <polygon points="579,184 628,212 579,240 530,212" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+                    <text x="579" y="210" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">H' = H''</text>
+                    <text x="579" y="226" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">?</text>
+
+                    <!-- No -> 捨棄 -->
+                    <line x1="628" y1="212" x2="676" y2="212" stroke="#334155" stroke-width="1.8" marker-end="url(#sig-arrow-dark-ch12)" />
+                    <text x="650" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">No</text>
+                    <rect x="682" y="195" width="60" height="34" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" />
+                    <text x="712" y="217" text-anchor="middle" font-size="14" font-weight="700" fill="#991b1b">捨棄</text>
+
+                    <!-- Yes -> 正確 -->
+                    <line x1="579" y1="240" x2="579" y2="262" stroke="#15803d" stroke-width="1.8" marker-end="url(#sig-arrow-dark-ch12)" />
+                    <text x="598" y="255" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">Yes</text>
+                    <text x="579" y="284" text-anchor="middle" font-size="14.5" font-weight="700" fill="#15803d">正確</text>
+
+                    <!-- 底部大括號 B -->
+                    <path d="M 386 256 Q 386 270 446 270 L 486 270 Q 506 270 506 282 Q 506 270 526 270 L 548 270" fill="none" stroke="#64748b" stroke-width="1.6" />
+                    <text x="506" y="304" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">B（接收端）</text>
+                </svg>
+            </div>
+            <p class="sig-caption">
+                圖：發送端 A 用 <code>A 的私鑰</code> 加密雜湊值 <code>H</code> 變成簽章 <code>S</code>；接收端 B 用 <code>A 的公鑰</code> 解開簽章得到 <code>H'</code>，再與 <code>M'</code> 算出的 <code>H''</code> 比對。
+            </p>
+            <div class="sig-note-box">
+                <p><strong>小筆記</strong>：數位簽章可以達到<strong>完整性（Integrity）</strong>和<strong>不可否認性（Non-Repudiation）</strong>。</p>
+                <p><span class="sig-trap-badge">陷阱</span> <strong class="sig-trap-text">不能達到私密性（Confidentiality）</strong>（原始訊息仍以明文傳送，若要保密必須另外對訊息加密）。</p>
+            </div>
         </div>
 
         <div class="card">
@@ -7038,6 +7345,173 @@ http://[::1]/                       ← 瀏覽本機 IPv6 網站</div>
             <p class="hash-caption">
                 圖：傳送端 A 將 <code>M</code> 經 Hash 算出 <code>H</code> 後一併送出；接收端 B 將收到的 <code>M'</code> 再算一次得到 <code>H''</code>，比對 <code>H' = H''</code> 即可判斷資料是否完整無誤。
             </p>
+        </div>
+
+        <div class="sig-card">
+            <h3 class="sig-card-title">12-6 數位簽章（Digital Signature）運作過程與重點</h3>
+
+            <ul class="sig-list">
+                <li>
+                    <strong>核心組成</strong>：將<strong>雜湊函數（<code>Hash</code>）</strong>與<strong>公開金鑰密碼系統</strong>一起配合使用。
+                </li>
+                <li>
+                    <strong>簽章產生方式</strong>：發送者（A）先以雜湊函數計算訊息的雜湊值 <code>H</code>，再用<strong>自己的私鑰（<code>A 的私鑰</code>）</strong>對該雜湊值加密，產生<strong>數位簽章 <code>S</code></strong>。
+                    <ul>
+                        <li>以發送者私鑰加密：用來<strong>證明發送者身分</strong>。</li>
+                        <li>僅對固定長度的雜湊值加密：<strong>運算簡單</strong>、速度快（不需要加密整份文件）。</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>驗證方式</strong>：接收端（B）收到後，將數位簽章 <code>S'</code> 以<strong>發送者的公鑰（<code>A 的公鑰</code>）</strong>解密還原出 <code>H'</code>，再與自己重算的 <code>H''</code> 比對，藉此確保訊息的<strong>完整性</strong>及<strong>不可否認性</strong>。
+                </li>
+            </ul>
+
+            <!-- 考試必背陷阱提醒 -->
+            <div class="sig-exam-box">
+                <div class="sig-exam-title">考試必考陷阱：數位簽章與三大加密要件的關係</div>
+                <ul class="sig-exam-list">
+                    <li>✅ <strong>可確保</strong>：<strong>完整性（Integrity）</strong>、<strong>不可否認性（Non-Repudiation）</strong>。</li>
+                    <li>❌ <strong>不確保</strong>：<strong>私密性（Confidentiality）</strong> — 因為原始訊息 <code>M</code> <strong>仍是以明文傳送</strong>！若要確保私密性，必須再額外運用加密法對訊息本身加密。</li>
+                </ul>
+            </div>
+
+            <!-- SVG 數位簽章流程圖（繪圖必考） -->
+            <h4 class="sig-subtitle">圖解：數位簽章運作流程（繪圖必考）</h4>
+            <div class="sig-svg-wrap">
+                <svg viewBox="0 0 780 315" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="數位簽章運作流程圖">
+                    <defs>
+                        <marker id="sig-arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+                        </marker>
+                        <marker id="sig-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+                        </marker>
+                    </defs>
+
+                    <!-- ===== 左側：發送端 A ===== -->
+                    <rect x="24" y="20" width="88" height="38" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="68" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#9d174d">訊息 M</text>
+
+                    <text x="134" y="46" text-anchor="middle" font-size="22" font-weight="700" fill="#dc2626">+</text>
+
+                    <rect x="156" y="20" width="114" height="38" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
+                    <text x="213" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#854d0e">數位簽章 S</text>
+
+                    <!-- M 往下進 Hash 漏斗 -->
+                    <line x1="68" y1="58" x2="68" y2="90" stroke="#334155" stroke-width="1.8" marker-end="url(#sig-arrow-dark)" />
+
+                    <!-- 左側 Hash 漏斗 -->
+                    <g transform="translate(38, 96)">
+                        <polygon points="0,8 60,8 42,58 18,58" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5" />
+                        <ellipse cx="30" cy="8" rx="30" ry="7" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5" />
+                        <text x="30" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Hash</text>
+                    </g>
+
+                    <!-- Hash 往下輸出 雜湊值 H -->
+                    <line x1="68" y1="156" x2="68" y2="188" stroke="#334155" stroke-width="1.8" marker-end="url(#sig-arrow-dark)" />
+                    <rect x="20" y="194" width="96" height="36" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="68" y="217" text-anchor="middle" font-size="14" font-weight="700" fill="#9d174d">雜湊值 H</text>
+
+                    <!-- L 型加密粗箭頭（H -> 數位簽章 S） -->
+                    <polygon points="124,202 200,202 200,82 188,82 213,62 238,82 226,82 226,222 124,222" fill="#fed7aa" stroke="#ea580c" stroke-width="1.4" />
+                    <text x="213" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">加</text>
+                    <text x="213" y="156" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">密</text>
+
+                    <!-- A 的私鑰（金色） -->
+                    <g transform="translate(244, 120)">
+                        <circle cx="10" cy="10" r="8.5" fill="#facc15" stroke="#a16207" stroke-width="1.4" />
+                        <circle cx="10" cy="8.5" r="2.5" fill="#ffffff" />
+                        <rect x="7.5" y="18.5" width="5" height="22" rx="1" fill="#facc15" stroke="#a16207" stroke-width="1.1" />
+                        <rect x="12.5" y="28" width="4.5" height="2.6" fill="#facc15" />
+                        <rect x="12.5" y="34" width="5.5" height="2.6" fill="#facc15" />
+                    </g>
+                    <text x="268" y="144" font-size="12" font-weight="700" fill="#a16207">A 的私鑰</text>
+
+                    <!-- 底部大括號 A -->
+                    <path d="M 24 256 Q 24 270 90 270 L 130 270 Q 152 270 152 282 Q 152 270 174 270 L 214 270 Q 280 270 280 256" fill="none" stroke="#64748b" stroke-width="1.6" />
+                    <text x="152" y="304" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">A（發送端）</text>
+
+                    <!-- ===== 中間：傳送閃電箭頭 ===== -->
+                    <text x="330" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">傳送</text>
+                    <polyline points="282,42 316,42 309,52 346,36 339,46 372,46" fill="none" stroke="#ef4444" stroke-width="2.2" marker-end="url(#sig-arrow-red)" />
+
+                    <!-- ===== 右側：接收端 B ===== -->
+                    <rect x="386" y="20" width="90" height="38" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="431" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#9d174d">訊息 M'</text>
+
+                    <text x="498" y="46" text-anchor="middle" font-size="22" font-weight="700" fill="#dc2626">+</text>
+
+                    <rect x="520" y="20" width="118" height="38" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
+                    <text x="579" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#854d0e">數位簽章 S'</text>
+
+                    <!-- M' 往下進 Hash 漏斗 -->
+                    <line x1="431" y1="58" x2="431" y2="90" stroke="#334155" stroke-width="1.8" marker-end="url(#sig-arrow-dark)" />
+
+                    <!-- 右側 Hash 漏斗 -->
+                    <g transform="translate(401, 96)">
+                        <polygon points="0,8 60,8 42,58 18,58" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5" />
+                        <ellipse cx="30" cy="8" rx="30" ry="7" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5" />
+                        <text x="30" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Hash</text>
+                    </g>
+
+                    <!-- Hash 往下輸出 雜湊值 H'' -->
+                    <line x1="431" y1="156" x2="431" y2="188" stroke="#334155" stroke-width="1.8" marker-end="url(#sig-arrow-dark)" />
+                    <rect x="380" y="194" width="102" height="36" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="431" y="217" text-anchor="middle" font-size="14" font-weight="700" fill="#9d174d">雜湊值 H''</text>
+
+                    <!-- S' 往下解密粗箭頭 -->
+                    <polygon points="566,64 592,64 592,106 604,106 579,124 554,106 566,106" fill="#fed7aa" stroke="#ea580c" stroke-width="1.4" />
+                    <text x="579" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c2410c">解</text>
+                    <text x="579" y="100" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c2410c">密</text>
+
+                    <!-- A 的公鑰（紫色） -->
+                    <g transform="translate(616, 68)">
+                        <circle cx="10" cy="10" r="8.5" fill="#a855f7" stroke="#6b21a8" stroke-width="1.4" />
+                        <circle cx="10" cy="8.5" r="2.5" fill="#ffffff" />
+                        <rect x="7.5" y="18.5" width="5" height="22" rx="1" fill="#a855f7" stroke="#6b21a8" stroke-width="1.1" />
+                        <rect x="12.5" y="28" width="4.5" height="2.6" fill="#a855f7" />
+                        <rect x="12.5" y="34" width="5.5" height="2.6" fill="#a855f7" />
+                    </g>
+                    <text x="640" y="92" font-size="12" font-weight="700" fill="#7e22ce">A 的公鑰</text>
+
+                    <!-- 解密後得到 雜湊值 H' -->
+                    <rect x="526" y="128" width="106" height="34" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
+                    <text x="579" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#854d0e">雜湊值 H'</text>
+
+                    <!-- H' 往下進入菱形 -->
+                    <line x1="579" y1="162" x2="579" y2="180" stroke="#334155" stroke-width="1.8" marker-end="url(#sig-arrow-dark)" />
+
+                    <!-- H'' 往右進入菱形 -->
+                    <line x1="482" y1="212" x2="526" y2="212" stroke="#334155" stroke-width="1.8" marker-end="url(#sig-arrow-dark)" />
+
+                    <!-- 判斷菱形：H' = H'' ? -->
+                    <polygon points="579,184 628,212 579,240 530,212" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+                    <text x="579" y="210" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">H' = H''</text>
+                    <text x="579" y="226" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">?</text>
+
+                    <!-- No -> 捨棄 -->
+                    <line x1="628" y1="212" x2="676" y2="212" stroke="#334155" stroke-width="1.8" marker-end="url(#sig-arrow-dark)" />
+                    <text x="650" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">No</text>
+                    <rect x="682" y="195" width="60" height="34" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" />
+                    <text x="712" y="217" text-anchor="middle" font-size="14" font-weight="700" fill="#991b1b">捨棄</text>
+
+                    <!-- Yes -> 正確 -->
+                    <line x1="579" y1="240" x2="579" y2="262" stroke="#15803d" stroke-width="1.8" marker-end="url(#sig-arrow-dark)" />
+                    <text x="598" y="255" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">Yes</text>
+                    <text x="579" y="284" text-anchor="middle" font-size="14.5" font-weight="700" fill="#15803d">正確</text>
+
+                    <!-- 底部大括號 B -->
+                    <path d="M 386 256 Q 386 270 446 270 L 486 270 Q 506 270 506 282 Q 506 270 526 270 L 548 270" fill="none" stroke="#64748b" stroke-width="1.6" />
+                    <text x="506" y="304" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">B（接收端）</text>
+                </svg>
+            </div>
+            <p class="sig-caption">
+                圖：發送端 A 用 <code>A 的私鑰</code> 加密雜湊值 <code>H</code> 變成簽章 <code>S</code>；接收端 B 用 <code>A 的公鑰</code> 解開簽章得到 <code>H'</code>，再與 <code>M'</code> 算出的 <code>H''</code> 比對。
+            </p>
+            <div class="sig-note-box">
+                <p><strong>小筆記</strong>：數位簽章可以達到<strong>完整性（Integrity）</strong>和<strong>不可否認性（Non-Repudiation）</strong>。</p>
+                <p><span class="sig-trap-badge">陷阱</span> <strong class="sig-trap-text">不能達到私密性（Confidentiality）</strong>（原始訊息仍以明文傳送，若要保密必須另外對訊息加密）。</p>
+            </div>
         </div>
     </section>
 
