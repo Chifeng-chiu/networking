@@ -1277,6 +1277,169 @@
         .key-table tbody tr:hover td {
             background: #f8fafc;
         }
+
+        /* === 秘密金鑰與公開金鑰筆記卡片（對齊淺色藍紫風格） === */
+        .cipher-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 24px 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+            color: #1e293b;
+            line-height: 1.75;
+        }
+
+        .cipher-card-title {
+            margin: 0 0 16px 0;
+            padding-bottom: 10px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #0f172a;
+            border-bottom: 2px solid #e0e7ff;
+        }
+
+        .cipher-list {
+            margin: 0 0 20px 0;
+            padding-left: 20px;
+            font-size: 0.96rem;
+        }
+
+        .cipher-list li {
+            margin-bottom: 8px;
+        }
+
+        .cipher-card code {
+            background: #eff6ff;
+            color: #2563eb;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.88em;
+        }
+
+        /* 考試必背系統名單區塊 */
+        .cipher-exam-box {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid #2563eb;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 20px;
+        }
+
+        .cipher-exam-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+
+        .cipher-exam-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 12px;
+        }
+
+        .cipher-exam-item {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 14px;
+        }
+
+        .exam-badge {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 5px;
+            margin-bottom: 8px;
+        }
+
+        .cipher-exam-item.secret .exam-badge {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .cipher-exam-item.public .exam-badge {
+            background: #ede9fe;
+            color: #6d28d9;
+        }
+
+        .exam-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .exam-tags code {
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 3px 8px;
+        }
+
+        .cipher-subtitle {
+            margin: 22px 0 10px 0;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        /* SVG 圖解外框 */
+        .cipher-svg-wrap {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 16px 12px;
+            background: #ffffff;
+            overflow-x: auto;
+        }
+
+        .cipher-svg-wrap svg {
+            display: block;
+            max-width: 760px;
+            margin: 0 auto;
+            font-family: "Microsoft JhengHei", "PingFang TC", -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        .cipher-caption {
+            margin: 8px 0 18px 0;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        /* 比較表格 */
+        .cipher-table-wrap {
+            overflow-x: auto;
+        }
+
+        .cipher-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.93rem;
+        }
+
+        .cipher-table th,
+        .cipher-table td {
+            padding: 11px 14px;
+            text-align: left;
+            border: 1px solid #e2e8f0;
+        }
+
+        .cipher-table th {
+            background: #f8fafc;
+            color: #1e293b;
+            font-weight: 700;
+        }
+
+        .cipher-table tr:last-child td {
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .cipher-table tbody tr:hover,
+        .cipher-table tbody tr:hover td {
+            background: #f8fafc;
+        }
     </style>
 </head>
 <body class="has-sidebar">
@@ -4587,6 +4750,238 @@ TPID (2B, 0x8100) | Priority (3b) | CFI (1b) | VLAN ID (12b)
             </div>
         </div>
 
+        <div class="cipher-card">
+            <h3 class="cipher-card-title">12.4 補充：秘密金鑰 vs. 公開金鑰密碼系統</h3>
+
+            <ul class="cipher-list">
+                <li>
+                    <strong>秘密金鑰密碼系統（對稱式）</strong>：運算簡單、<strong>處理速度較快</strong>。對不同對象通訊不能共用同一把金鑰，每兩人需一把專屬金鑰，<code>n</code> 個使用者共需 <code>C(n, 2) = n(n - 1) / 2</code> 把金鑰；最大難題是「<strong>如何安全交付金鑰</strong>」。
+                </li>
+                <li>
+                    <strong>公開金鑰密碼系統（非對稱式）</strong>：加密與解密金鑰<strong>不同</strong>，每人保有<strong>公鑰（<code>Public Key</code>）</strong>與<strong>私鑰（<code>Private Key</code>）</strong>兩把金鑰，<code>n</code> 個使用者共需 <code>2n</code> 把金鑰。
+                </li>
+                <li>
+                    <strong>公開金鑰運作特性</strong>：所有人皆可用公鑰加密，但<strong>無法以公鑰解密</strong>（必須用私鑰解密）。公鑰本來就要公開，因此<strong>傳送沒有安全顧慮</strong>，金鑰管理負擔減輕很多。
+                </li>
+                <li>
+                    <strong>公開金鑰缺點</strong>：<strong>計算複雜</strong>，若用來進行大量資料加解密，<strong>系統負擔大</strong>。
+                </li>
+            </ul>
+
+            <!-- 考試必背：常見系統名單 -->
+            <div class="cipher-exam-box">
+                <div class="cipher-exam-title">考試必背：常見密碼系統有哪些？（依課本講義整理）</div>
+                <div class="cipher-exam-grid">
+                    <div class="cipher-exam-item secret">
+                        <span class="exam-badge">秘密金鑰系統</span>
+                        <div class="exam-tags">
+                            <code>DES</code>
+                            <code>FEAL</code>
+                            <code>IDEA</code>
+                            <code>SKIPJACK</code>
+                        </div>
+                    </div>
+                    <div class="cipher-exam-item public">
+                        <span class="exam-badge">公開金鑰系統</span>
+                        <div class="exam-tags">
+                            <code>RSA</code>
+                            <code>DSA</code>
+                            <code>SHA</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 圖一：秘密金鑰密碼系統（繪圖必考） -->
+            <h4 class="cipher-subtitle">圖解 1：秘密金鑰密碼系統加解密流程（繪圖必考）</h4>
+            <div class="cipher-svg-wrap">
+                <svg viewBox="0 0 760 245" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="秘密金鑰密碼系統加解密流程圖">
+                    <defs>
+                        <marker id="arrow-red-ch12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+                        </marker>
+                    </defs>
+
+                    <!-- 上方金鑰關係連線：相同 -->
+                    <path d="M 190 52 L 190 22 L 305 22" fill="none" stroke="#ef4444" stroke-width="1.8" marker-start="url(#arrow-red-ch12)" />
+                    <path d="M 455 22 L 570 22 L 570 52" fill="none" stroke="#ef4444" stroke-width="1.8" marker-end="url(#arrow-red-ch12)" />
+                    <text x="380" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">相同</text>
+                    <text x="380" y="38" text-anchor="middle" font-size="12" fill="#64748b">（如何安全交付？）</text>
+
+                    <!-- 左側：加密金鑰（紫色） -->
+                    <g transform="translate(178, 58)">
+                        <circle cx="12" cy="12" r="10" fill="#a855f7" stroke="#6b21a8" stroke-width="1.5" />
+                        <circle cx="12" cy="10" r="3" fill="#ffffff" />
+                        <rect x="9" y="22" width="6" height="24" rx="1" fill="#a855f7" stroke="#6b21a8" stroke-width="1.2" />
+                        <rect x="15" y="32" width="5" height="3" fill="#a855f7" />
+                        <rect x="15" y="39" width="6" height="3" fill="#a855f7" />
+                    </g>
+                    <text x="208" y="82" font-size="13" font-weight="600" fill="#7e22ce">加密金鑰</text>
+
+                    <!-- 右側：解密金鑰（同為紫色，代表相同金鑰） -->
+                    <g transform="translate(558, 58)">
+                        <circle cx="12" cy="12" r="10" fill="#a855f7" stroke="#6b21a8" stroke-width="1.5" />
+                        <circle cx="12" cy="10" r="3" fill="#ffffff" />
+                        <rect x="9" y="22" width="6" height="24" rx="1" fill="#a855f7" stroke="#6b21a8" stroke-width="1.2" />
+                        <rect x="15" y="32" width="5" height="3" fill="#a855f7" />
+                        <rect x="15" y="39" width="6" height="3" fill="#a855f7" />
+                    </g>
+                    <text x="588" y="82" font-size="13" font-weight="600" fill="#7e22ce">解密金鑰</text>
+
+                    <!-- 發送端(A) 主流程 -->
+                    <rect x="35" y="115" width="90" height="44" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="80" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#9d174d">明文</text>
+
+                    <!-- 加密箭頭 -->
+                    <polygon points="135,127 215,127 215,117 240,137 215,157 215,147 135,147" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+                    <text x="182" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">加密</text>
+
+                    <rect x="250" y="115" width="90" height="44" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5" />
+                    <text x="295" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#115e59">密文</text>
+
+                    <!-- 中間：傳送閃電箭頭 -->
+                    <text x="380" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">傳送</text>
+                    <polyline points="348,137 372,137 366,147 394,132 388,142 410,142" fill="none" stroke="#ef4444" stroke-width="2.2" marker-end="url(#arrow-red-ch12)" />
+
+                    <!-- 接收端(B) 主流程 -->
+                    <rect x="420" y="115" width="90" height="44" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5" />
+                    <text x="465" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#115e59">密文</text>
+
+                    <!-- 解密箭頭 -->
+                    <polygon points="520,127 600,127 600,117 625,137 600,157 600,147 520,147" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5" />
+                    <text x="567" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#c2410c">解密</text>
+
+                    <rect x="635" y="115" width="90" height="44" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="680" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#9d174d">明文</text>
+
+                    <!-- 底部大括號：發送端(A) 與 接收端(B) -->
+                    <path d="M 40 172 Q 40 188 115 188 L 165 188 Q 187 188 187 202 Q 187 188 210 188 L 260 188 Q 335 188 335 172" fill="none" stroke="#64748b" stroke-width="1.6" />
+                    <text x="187" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">發送端 (A)</text>
+
+                    <path d="M 425 172 Q 425 188 500 188 L 550 188 Q 572 188 572 202 Q 572 188 595 188 L 645 188 Q 720 188 720 172" fill="none" stroke="#64748b" stroke-width="1.6" />
+                    <text x="572" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">接收端 (B)</text>
+                </svg>
+            </div>
+            <p class="cipher-caption">
+                圖 1 繪圖重點：兩把金鑰必須標註「<strong>相同</strong>（如何安全交付？）」，其餘流程為：發送端(A) 明文 → 加密 → 密文 → 傳送 → 接收端(B) 密文 → 解密 → 明文。
+            </p>
+
+            <!-- 圖二：公開金鑰密碼系統（繪圖必考） -->
+            <h4 class="cipher-subtitle">圖解 2：公開金鑰密碼系統加解密流程（繪圖必考）</h4>
+            <div class="cipher-svg-wrap">
+                <svg viewBox="0 0 760 245" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="公開金鑰密碼系統加解密流程圖">
+                    <defs>
+                        <marker id="arrow-red-ch12-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+                        </marker>
+                    </defs>
+
+                    <!-- 上方金鑰關係連線：不同 -->
+                    <path d="M 190 52 L 190 22 L 345 22" fill="none" stroke="#ef4444" stroke-width="1.8" marker-start="url(#arrow-red-ch12-2)" />
+                    <path d="M 415 22 L 570 22 L 570 52" fill="none" stroke="#ef4444" stroke-width="1.8" marker-end="url(#arrow-red-ch12-2)" />
+                    <text x="380" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">不同</text>
+
+                    <!-- 左側：加密金鑰（紫色，公鑰） -->
+                    <g transform="translate(178, 58)">
+                        <circle cx="12" cy="12" r="10" fill="#a855f7" stroke="#6b21a8" stroke-width="1.5" />
+                        <circle cx="12" cy="10" r="3" fill="#ffffff" />
+                        <rect x="9" y="22" width="6" height="24" rx="1" fill="#a855f7" stroke="#6b21a8" stroke-width="1.2" />
+                        <rect x="15" y="32" width="5" height="3" fill="#a855f7" />
+                        <rect x="15" y="39" width="6" height="3" fill="#a855f7" />
+                    </g>
+                    <text x="208" y="77" font-size="13" font-weight="600" fill="#7e22ce">加密金鑰</text>
+                    <text x="208" y="94" font-size="11.5" fill="#64748b">(B 的公鑰)</text>
+
+                    <!-- 右側：解密金鑰（金色，私鑰，代表不同金鑰） -->
+                    <g transform="translate(558, 58)">
+                        <circle cx="12" cy="12" r="10" fill="#facc15" stroke="#a16207" stroke-width="1.5" />
+                        <circle cx="12" cy="10" r="3" fill="#ffffff" />
+                        <rect x="9" y="22" width="6" height="24" rx="1" fill="#facc15" stroke="#a16207" stroke-width="1.2" />
+                        <rect x="15" y="32" width="5" height="3" fill="#facc15" />
+                        <rect x="15" y="39" width="6" height="3" fill="#facc15" />
+                    </g>
+                    <text x="588" y="77" font-size="13" font-weight="600" fill="#a16207">解密金鑰</text>
+                    <text x="588" y="94" font-size="11.5" fill="#64748b">(B 的私鑰)</text>
+
+                    <!-- 發送端(A) 主流程 -->
+                    <rect x="35" y="115" width="90" height="44" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="80" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#9d174d">明文</text>
+
+                    <!-- 加密箭頭 -->
+                    <polygon points="135,127 215,127 215,117 240,137 215,157 215,147 135,147" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+                    <text x="182" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">加密</text>
+
+                    <rect x="250" y="115" width="90" height="44" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5" />
+                    <text x="295" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#115e59">密文</text>
+
+                    <!-- 中間：傳送閃電箭頭 -->
+                    <text x="380" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">傳送</text>
+                    <polyline points="348,137 372,137 366,147 394,132 388,142 410,142" fill="none" stroke="#ef4444" stroke-width="2.2" marker-end="url(#arrow-red-ch12-2)" />
+
+                    <!-- 接收端(B) 主流程 -->
+                    <rect x="420" y="115" width="90" height="44" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5" />
+                    <text x="465" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#115e59">密文</text>
+
+                    <!-- 解密箭頭 -->
+                    <polygon points="520,127 600,127 600,117 625,137 600,157 600,147 520,147" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5" />
+                    <text x="567" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#c2410c">解密</text>
+
+                    <rect x="635" y="115" width="90" height="44" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="680" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#9d174d">明文</text>
+
+                    <!-- 底部大括號：發送端(A) 與 接收端(B) -->
+                    <path d="M 40 172 Q 40 188 115 188 L 165 188 Q 187 188 187 202 Q 187 188 210 188 L 260 188 Q 335 188 335 172" fill="none" stroke="#64748b" stroke-width="1.6" />
+                    <text x="187" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">發送端 (A)</text>
+
+                    <path d="M 425 172 Q 425 188 500 188 L 550 188 Q 572 188 572 202 Q 572 188 595 188 L 645 188 Q 720 188 720 172" fill="none" stroke="#64748b" stroke-width="1.6" />
+                    <text x="572" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">接收端 (B)</text>
+                </svg>
+            </div>
+            <p class="cipher-caption">
+                圖 2 繪圖重點：兩把金鑰必須標註「<strong>不同</strong>」，且加密使用<strong>公鑰（B 的公鑰）</strong>、解密使用<strong>私鑰（B 的私鑰）</strong>。
+            </p>
+
+            <h4 class="cipher-subtitle">重點比較表（考試必背）</h4>
+            <div class="cipher-table-wrap">
+                <table class="cipher-table">
+                    <thead>
+                        <tr>
+                            <th>比較項目</th>
+                            <th>秘密金鑰密碼系統 (Secret Key)</th>
+                            <th>公開金鑰密碼系統 (Public Key)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>加解密金鑰</strong></td>
+                            <td><strong>相同</strong>（同一把金鑰）</td>
+                            <td><strong>不同</strong>（公鑰加密、私鑰解密；無法以公鑰解密）</td>
+                        </tr>
+                        <tr>
+                            <td><strong>n 人所需金鑰數</strong></td>
+                            <td><code>n(n - 1) / 2</code> 把（管理困難）</td>
+                            <td><code>2n</code> 把（管理負擔減輕很多）</td>
+                        </tr>
+                        <tr>
+                            <td><strong>運算速度 / 負擔</strong></td>
+                            <td>運算簡單、<strong>處理速度較快</strong></td>
+                            <td><strong>計算複雜</strong>、大量資料加解密時<strong>系統負擔大</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>金鑰傳送安全</strong></td>
+                            <td>須解決「如何安全交付金鑰」</td>
+                            <td>公鑰本來就要公開，<strong>傳送無安全顧慮</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>常見系統（必考）</strong></td>
+                            <td><code>DES</code>、<code>FEAL</code>、<code>IDEA</code>、<code>SKIPJACK</code></td>
+                            <td><code>RSA</code>、<code>DSA</code>、<code>SHA</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
         <div class="card">
             <h3>12.5 雜湊函數（Hash Function）</h3>
             <ul>
@@ -5850,6 +6245,238 @@ http://[::1]/                       ← 瀏覽本機 IPv6 網站</div>
                 <li><strong>錯誤訊息</strong>：3 目的不可達、4 來源抑制、5 重新導向、11 逾時、12 參數問題。</li>
                 <li>錯誤訊息會夾帶<strong>原封包的 IP 標頭 ＋ 64 位元原始資料</strong>，讓來源端知道是哪個封包出錯。</li>
             </ul>
+        </div>
+
+        <div class="cipher-card">
+            <h3 class="cipher-card-title">12-4 秘密金鑰 vs. 公開金鑰密碼系統</h3>
+
+            <ul class="cipher-list">
+                <li>
+                    <strong>秘密金鑰密碼系統（對稱式）</strong>：運算簡單、<strong>處理速度較快</strong>。對不同對象通訊不能共用同一把金鑰，每兩人需一把專屬金鑰，<code>n</code> 個使用者共需 <code>C(n, 2) = n(n - 1) / 2</code> 把金鑰；最大難題是「<strong>如何安全交付金鑰</strong>」。
+                </li>
+                <li>
+                    <strong>公開金鑰密碼系統（非對稱式）</strong>：加密與解密金鑰<strong>不同</strong>，每人保有<strong>公鑰（<code>Public Key</code>）</strong>與<strong>私鑰（<code>Private Key</code>）</strong>兩把金鑰，<code>n</code> 個使用者共需 <code>2n</code> 把金鑰。
+                </li>
+                <li>
+                    <strong>公開金鑰運作特性</strong>：所有人皆可用公鑰加密，但<strong>無法以公鑰解密</strong>（必須用私鑰解密）。公鑰本來就要公開，因此<strong>傳送沒有安全顧慮</strong>，金鑰管理負擔減輕很多。
+                </li>
+                <li>
+                    <strong>公開金鑰缺點</strong>：<strong>計算複雜</strong>，若用來進行大量資料加解密，<strong>系統負擔大</strong>。
+                </li>
+            </ul>
+
+            <!-- 考試必背：常見系統名單 -->
+            <div class="cipher-exam-box">
+                <div class="cipher-exam-title">考試必背：常見密碼系統有哪些？（依課本講義整理）</div>
+                <div class="cipher-exam-grid">
+                    <div class="cipher-exam-item secret">
+                        <span class="exam-badge">秘密金鑰系統</span>
+                        <div class="exam-tags">
+                            <code>DES</code>
+                            <code>FEAL</code>
+                            <code>IDEA</code>
+                            <code>SKIPJACK</code>
+                        </div>
+                    </div>
+                    <div class="cipher-exam-item public">
+                        <span class="exam-badge">公開金鑰系統</span>
+                        <div class="exam-tags">
+                            <code>RSA</code>
+                            <code>DSA</code>
+                            <code>SHA</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 圖一：秘密金鑰密碼系統（繪圖必考） -->
+            <h4 class="cipher-subtitle">圖解 1：秘密金鑰密碼系統加解密流程（繪圖必考）</h4>
+            <div class="cipher-svg-wrap">
+                <svg viewBox="0 0 760 245" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="秘密金鑰密碼系統加解密流程圖">
+                    <defs>
+                        <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+                        </marker>
+                    </defs>
+
+                    <!-- 上方金鑰關係連線：相同 -->
+                    <path d="M 190 52 L 190 22 L 305 22" fill="none" stroke="#ef4444" stroke-width="1.8" marker-start="url(#arrow-red)" />
+                    <path d="M 455 22 L 570 22 L 570 52" fill="none" stroke="#ef4444" stroke-width="1.8" marker-end="url(#arrow-red)" />
+                    <text x="380" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">相同</text>
+                    <text x="380" y="38" text-anchor="middle" font-size="12" fill="#64748b">（如何安全交付？）</text>
+
+                    <!-- 左側：加密金鑰（紫色） -->
+                    <g transform="translate(178, 58)">
+                        <circle cx="12" cy="12" r="10" fill="#a855f7" stroke="#6b21a8" stroke-width="1.5" />
+                        <circle cx="12" cy="10" r="3" fill="#ffffff" />
+                        <rect x="9" y="22" width="6" height="24" rx="1" fill="#a855f7" stroke="#6b21a8" stroke-width="1.2" />
+                        <rect x="15" y="32" width="5" height="3" fill="#a855f7" />
+                        <rect x="15" y="39" width="6" height="3" fill="#a855f7" />
+                    </g>
+                    <text x="208" y="82" font-size="13" font-weight="600" fill="#7e22ce">加密金鑰</text>
+
+                    <!-- 右側：解密金鑰（同為紫色，代表相同金鑰） -->
+                    <g transform="translate(558, 58)">
+                        <circle cx="12" cy="12" r="10" fill="#a855f7" stroke="#6b21a8" stroke-width="1.5" />
+                        <circle cx="12" cy="10" r="3" fill="#ffffff" />
+                        <rect x="9" y="22" width="6" height="24" rx="1" fill="#a855f7" stroke="#6b21a8" stroke-width="1.2" />
+                        <rect x="15" y="32" width="5" height="3" fill="#a855f7" />
+                        <rect x="15" y="39" width="6" height="3" fill="#a855f7" />
+                    </g>
+                    <text x="588" y="82" font-size="13" font-weight="600" fill="#7e22ce">解密金鑰</text>
+
+                    <!-- 發送端(A) 主流程 -->
+                    <rect x="35" y="115" width="90" height="44" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="80" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#9d174d">明文</text>
+
+                    <!-- 加密箭頭 -->
+                    <polygon points="135,127 215,127 215,117 240,137 215,157 215,147 135,147" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+                    <text x="182" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">加密</text>
+
+                    <rect x="250" y="115" width="90" height="44" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5" />
+                    <text x="295" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#115e59">密文</text>
+
+                    <!-- 中間：傳送閃電箭頭 -->
+                    <text x="380" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">傳送</text>
+                    <polyline points="348,137 372,137 366,147 394,132 388,142 410,142" fill="none" stroke="#ef4444" stroke-width="2.2" marker-end="url(#arrow-red)" />
+
+                    <!-- 接收端(B) 主流程 -->
+                    <rect x="420" y="115" width="90" height="44" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5" />
+                    <text x="465" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#115e59">密文</text>
+
+                    <!-- 解密箭頭 -->
+                    <polygon points="520,127 600,127 600,117 625,137 600,157 600,147 520,147" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5" />
+                    <text x="567" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#c2410c">解密</text>
+
+                    <rect x="635" y="115" width="90" height="44" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="680" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#9d174d">明文</text>
+
+                    <!-- 底部大括號：發送端(A) 與 接收端(B) -->
+                    <path d="M 40 172 Q 40 188 115 188 L 165 188 Q 187 188 187 202 Q 187 188 210 188 L 260 188 Q 335 188 335 172" fill="none" stroke="#64748b" stroke-width="1.6" />
+                    <text x="187" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">發送端 (A)</text>
+
+                    <path d="M 425 172 Q 425 188 500 188 L 550 188 Q 572 188 572 202 Q 572 188 595 188 L 645 188 Q 720 188 720 172" fill="none" stroke="#64748b" stroke-width="1.6" />
+                    <text x="572" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">接收端 (B)</text>
+                </svg>
+            </div>
+            <p class="cipher-caption">
+                圖 1 繪圖重點：兩把金鑰必須標註「<strong>相同</strong>（如何安全交付？）」，其餘流程為：發送端(A) 明文 → 加密 → 密文 → 傳送 → 接收端(B) 密文 → 解密 → 明文。
+            </p>
+
+            <!-- 圖二：公開金鑰密碼系統（繪圖必考） -->
+            <h4 class="cipher-subtitle">圖解 2：公開金鑰密碼系統加解密流程（繪圖必考）</h4>
+            <div class="cipher-svg-wrap">
+                <svg viewBox="0 0 760 245" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="公開金鑰密碼系統加解密流程圖">
+                    <defs>
+                        <marker id="arrow-red-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+                        </marker>
+                    </defs>
+
+                    <!-- 上方金鑰關係連線：不同 -->
+                    <path d="M 190 52 L 190 22 L 345 22" fill="none" stroke="#ef4444" stroke-width="1.8" marker-start="url(#arrow-red-2)" />
+                    <path d="M 415 22 L 570 22 L 570 52" fill="none" stroke="#ef4444" stroke-width="1.8" marker-end="url(#arrow-red-2)" />
+                    <text x="380" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">不同</text>
+
+                    <!-- 左側：加密金鑰（紫色，公鑰） -->
+                    <g transform="translate(178, 58)">
+                        <circle cx="12" cy="12" r="10" fill="#a855f7" stroke="#6b21a8" stroke-width="1.5" />
+                        <circle cx="12" cy="10" r="3" fill="#ffffff" />
+                        <rect x="9" y="22" width="6" height="24" rx="1" fill="#a855f7" stroke="#6b21a8" stroke-width="1.2" />
+                        <rect x="15" y="32" width="5" height="3" fill="#a855f7" />
+                        <rect x="15" y="39" width="6" height="3" fill="#a855f7" />
+                    </g>
+                    <text x="208" y="77" font-size="13" font-weight="600" fill="#7e22ce">加密金鑰</text>
+                    <text x="208" y="94" font-size="11.5" fill="#64748b">(B 的公鑰)</text>
+
+                    <!-- 右側：解密金鑰（金色，私鑰，代表不同金鑰） -->
+                    <g transform="translate(558, 58)">
+                        <circle cx="12" cy="12" r="10" fill="#facc15" stroke="#a16207" stroke-width="1.5" />
+                        <circle cx="12" cy="10" r="3" fill="#ffffff" />
+                        <rect x="9" y="22" width="6" height="24" rx="1" fill="#facc15" stroke="#a16207" stroke-width="1.2" />
+                        <rect x="15" y="32" width="5" height="3" fill="#facc15" />
+                        <rect x="15" y="39" width="6" height="3" fill="#facc15" />
+                    </g>
+                    <text x="588" y="77" font-size="13" font-weight="600" fill="#a16207">解密金鑰</text>
+                    <text x="588" y="94" font-size="11.5" fill="#64748b">(B 的私鑰)</text>
+
+                    <!-- 發送端(A) 主流程 -->
+                    <rect x="35" y="115" width="90" height="44" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="80" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#9d174d">明文</text>
+
+                    <!-- 加密箭頭 -->
+                    <polygon points="135,127 215,127 215,117 240,137 215,157 215,147 135,147" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+                    <text x="182" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">加密</text>
+
+                    <rect x="250" y="115" width="90" height="44" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5" />
+                    <text x="295" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#115e59">密文</text>
+
+                    <!-- 中間：傳送閃電箭頭 -->
+                    <text x="380" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">傳送</text>
+                    <polyline points="348,137 372,137 366,147 394,132 388,142 410,142" fill="none" stroke="#ef4444" stroke-width="2.2" marker-end="url(#arrow-red-2)" />
+
+                    <!-- 接收端(B) 主流程 -->
+                    <rect x="420" y="115" width="90" height="44" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5" />
+                    <text x="465" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#115e59">密文</text>
+
+                    <!-- 解密箭頭 -->
+                    <polygon points="520,127 600,127 600,117 625,137 600,157 600,147 520,147" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5" />
+                    <text x="567" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#c2410c">解密</text>
+
+                    <rect x="635" y="115" width="90" height="44" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="680" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#9d174d">明文</text>
+
+                    <!-- 底部大括號：發送端(A) 與 接收端(B) -->
+                    <path d="M 40 172 Q 40 188 115 188 L 165 188 Q 187 188 187 202 Q 187 188 210 188 L 260 188 Q 335 188 335 172" fill="none" stroke="#64748b" stroke-width="1.6" />
+                    <text x="187" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">發送端 (A)</text>
+
+                    <path d="M 425 172 Q 425 188 500 188 L 550 188 Q 572 188 572 202 Q 572 188 595 188 L 645 188 Q 720 188 720 172" fill="none" stroke="#64748b" stroke-width="1.6" />
+                    <text x="572" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">接收端 (B)</text>
+                </svg>
+            </div>
+            <p class="cipher-caption">
+                圖 2 繪圖重點：兩把金鑰必須標註「<strong>不同</strong>」，且加密使用<strong>公鑰（B 的公鑰）</strong>、解密使用<strong>私鑰（B 的私鑰）</strong>。
+            </p>
+
+            <h4 class="cipher-subtitle">重點比較表（考試必背）</h4>
+            <div class="cipher-table-wrap">
+                <table class="cipher-table">
+                    <thead>
+                        <tr>
+                            <th>比較項目</th>
+                            <th>秘密金鑰密碼系統 (Secret Key)</th>
+                            <th>公開金鑰密碼系統 (Public Key)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>加解密金鑰</strong></td>
+                            <td><strong>相同</strong>（同一把金鑰）</td>
+                            <td><strong>不同</strong>（公鑰加密、私鑰解密；無法以公鑰解密）</td>
+                        </tr>
+                        <tr>
+                            <td><strong>n 人所需金鑰數</strong></td>
+                            <td><code>n(n - 1) / 2</code> 把（管理困難）</td>
+                            <td><code>2n</code> 把（管理負擔減輕很多）</td>
+                        </tr>
+                        <tr>
+                            <td><strong>運算速度 / 負擔</strong></td>
+                            <td>運算簡單、<strong>處理速度較快</strong></td>
+                            <td><strong>計算複雜</strong>、大量資料加解密時<strong>系統負擔大</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>金鑰傳送安全</strong></td>
+                            <td>須解決「如何安全交付金鑰」</td>
+                            <td>公鑰本來就要公開，<strong>傳送無安全顧慮</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>常見系統（必考）</strong></td>
+                            <td><code>DES</code>、<code>FEAL</code>、<code>IDEA</code>、<code>SKIPJACK</code></td>
+                            <td><code>RSA</code>、<code>DSA</code>、<code>SHA</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
     </section>
 
