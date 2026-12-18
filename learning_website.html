@@ -2924,6 +2924,7 @@
         <button onclick="showSec('quiz')">練習題庫</button>
         <button onclick="showSec('exampaper')" style="color: #e03131; font-weight: bold;">🎯 考試練習（四份考卷）</button>
         <button onclick="location.href='midterm-practice.html'" style="color: #e03131; font-weight: bold;">🏆 期中考十大題模擬</button>
+        <button onclick="location.href='final-practice.html'" style="color: #e03131; font-weight: bold;">🏆 期末十大題模擬</button>
         <div class="nav-group">筆記</div>
         <button onclick="showSec('notes')">📝 隨堂筆記</button>
     </div>
@@ -2994,6 +2995,10 @@
                             <span>直達必讀重點</span>
                             <span aria-hidden="true">→</span>
                         </button>
+                        <a class="topo-exam-cta" href="final-practice.html" style="text-decoration:none;background:linear-gradient(135deg,#4263eb 0%,#7048e8 100%);box-shadow:0 6px 16px -4px rgba(66,99,235,.42);">
+                            <span>🏆 期末十大題模擬</span>
+                            <span aria-hidden="true">→</span>
+                        </a>
                     </div>
                 </div>
 
@@ -3133,6 +3138,10 @@
                 <div class="card link-card" onclick="location.href='midterm-practice.html'" tabindex="0" role="button" aria-label="前往期中考十大題模擬" onkeydown="if(event.key==='Enter')location.href='midterm-practice.html'">
                     <h3>🏆 期中考十大題模擬</h3>
                     <p>拖拉方塊、Hex 拆解、DNS 流程圖、Port 對應——互動批改（另開頁面）</p>
+                </div>
+                <div class="card link-card" onclick="location.href='final-practice.html'" tabindex="0" role="button" aria-label="前往 115 期末十大題模擬" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();location.href='final-practice.html';}" style="border: 2px solid var(--primary); background: #f3f6ff;">
+                    <h3 style="color: var(--primary-dark);">🏆 期末十大題模擬</h3>
+                    <p>資安目標、加解密與數位簽章流程圖、TCP 三向交握／半關閉、演算法默寫與 6 張手繪盲測（另開頁面）</p>
                 </div>
                 <div class="card link-card" data-sec="ch09" tabindex="0" role="button" aria-label="前往 Ch9 傳輸層協定">
                     <h3>Ch9 傳輸層協定</h3>
@@ -8205,6 +8214,14 @@ http://[::1]/                       ← 瀏覽本機 IPv6 網站</div>
             <p>115 期末考必考 7 大申論／繪圖題 ＋ 3 組填充題名單完整整理 — 亦可參考 <a href="#" onclick="showSec('final')" style="color:var(--primary);">114期末考重點</a></p>
         </div>
 
+        <div class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.9rem;background:linear-gradient(135deg,#eef2ff,#f3f0ff);border:1.5px solid #bac8ff;border-left:5px solid #4263eb;">
+            <div>
+                <h3 style="border-bottom:none;padding-bottom:0;margin-bottom:.25rem;color:#364fc7;">🏆 115 期末考十大題互動模擬</h3>
+                <p style="margin:0;color:#495057;">拖拉流程圖拼裝、金鑰動態計算、必背演算法默寫，以及 6 張必考手繪 SVG 掀牌盲測（即時批改、每題 10 分）。</p>
+            </div>
+            <a class="btn" href="final-practice.html" style="text-decoration:none;padding:.6rem 1.15rem;font-size:.9rem;font-weight:700;background:linear-gradient(135deg,#4263eb,#7048e8);white-space:nowrap;">開始模擬測驗 →</a>
+        </div>
+
         <div class="card">
             <h3>考試範圍（115 期末考必考清單）</h3>
             <div class="scope-grid">
@@ -10508,6 +10525,13 @@ http://[::1]/                       ← 瀏覽本機 IPv6 網站</div>
         let id = 'midterm115';
         try { id = localStorage.getItem('featuredExam') || 'midterm115'; } catch (e) {}
         setFeatured(id);
+    })();
+
+    (function initHashRoute() {
+        const h = (location.hash || '').replace(/^#/, '');
+        if (!h) return;
+        const target = document.getElementById(h);
+        if (target && target.tagName === 'SECTION') showSec(h);
     })();
 
     function updateProgress() {
