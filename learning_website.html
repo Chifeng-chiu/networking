@@ -2880,6 +2880,91 @@
         .scope-panel ol li {
             margin-bottom: 4px;
         }
+
+        /* === #final115 卡片標題標籤、平滑跳轉與錨點留白 === */
+        #final115 [id^="final115-q"] {
+            scroll-margin-top: 20px;
+        }
+
+        @media (max-width: 960px) {
+            #final115 [id^="final115-q"] {
+                scroll-margin-top: 64px;
+            }
+        }
+
+        #final115 .f115-card-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        #final115 .f115-ch-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 10px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            color: #364fc7;
+            background: #edf2ff;
+            border: 1px solid #bac8ff;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        #final115 .f115-ch-tag.ch9 {
+            color: #0b7285;
+            background: #e3fafc;
+            border-color: #99e9f2;
+        }
+
+        #final115 .f115-ch-tag.summary {
+            color: #5f3dc4;
+            background: #f3f0ff;
+            border-color: #d0bfff;
+        }
+
+        #final115 .scope-jump-hint {
+            margin-left: 8px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: #3b5bdb;
+            background: #edf2ff;
+            padding: 1px 8px;
+            border-radius: 999px;
+        }
+
+        #final115 .scope-jump {
+            color: inherit;
+            text-decoration: none;
+            border-bottom: 1px dashed rgba(59, 91, 219, 0.35);
+            border-radius: 4px;
+            padding: 1px 4px;
+            margin-left: -4px;
+            transition: background 0.15s, color 0.15s, border-color 0.15s;
+        }
+
+        #final115 .scope-jump:hover,
+        #final115 .scope-jump:focus-visible {
+            background: #e0e7ff;
+            color: #1e3a8a;
+            border-bottom-color: #3b5bdb;
+            outline: none;
+        }
+
+        #final115 .f115-extra-divider {
+            margin: 28px 0 14px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            background: #f1f5f9;
+            border: 1px dashed #cbd5e1;
+            color: #475569;
+            font-size: 0.86rem;
+            font-weight: 600;
+        }
     </style>
 </head>
 <body class="has-sidebar">
@@ -8226,15 +8311,15 @@ http://[::1]/                       ← 瀏覽本機 IPv6 網站</div>
             <h3>考試範圍（115 期末考必考清單）</h3>
             <div class="scope-grid">
                 <div class="scope-panel">
-                    <h4>一、申論／手繪流程圖題（7 題）</h4>
+                    <h4>一、申論／手繪流程圖題（7 題）<span class="scope-jump-hint">點擊題目快速跳轉 ↓</span></h4>
                     <ol>
-                        <li><strong>資訊安全目標</strong>（私密性 Confidentiality、完整性 Integrity、不可否認性 Non-Repudiation；區分 CIA）</li>
-                        <li><strong>Public Key System</strong>（公開金鑰系統：公鑰加密／私鑰解密、<code>2n</code>、優缺點與流程圖）</li>
-                        <li><strong>Private Key System</strong>（秘密／對稱金鑰系統：同金鑰、<code>n(n-1)/2</code> 與流程圖）</li>
-                        <li><strong>Hash Function</strong>（雜湊函數：<code>M + H</code> 傳送、接收端比對 <code>H' = H''</code> 流程圖）</li>
-                        <li><strong>(c) 同時達到私密性和不可否認性</strong>（雙重加解密流程圖：B 公鑰 → A 私鑰 → A 公鑰 → B 私鑰）</li>
-                        <li><strong>數位簽章 Digital Signature</strong>（Hash ＋ 非對稱加密流程圖；達完整性與不可否認性，<strong>陷阱：不達私密性</strong>）</li>
-                        <li><strong>TCP Three-way Handshake（三向交握）與 Half Close（半關閉）</strong>流程圖與說明</li>
+                        <li><a class="scope-jump" href="#final115-q1" onclick="event.preventDefault();document.getElementById('final115-q1')?.scrollIntoView({behavior:'smooth',block:'start'})"><strong>資訊安全目標</strong>（私密性 Confidentiality、完整性 Integrity、不可否認性 Non-Repudiation；區分 CIA）</a></li>
+                        <li><a class="scope-jump" href="#final115-q2" onclick="event.preventDefault();document.getElementById('final115-q2')?.scrollIntoView({behavior:'smooth',block:'start'})"><strong>Public Key System</strong>（公開金鑰系統：公鑰加密／私鑰解密、<code>2n</code>、優缺點與流程圖）</a></li>
+                        <li><a class="scope-jump" href="#final115-q3" onclick="event.preventDefault();document.getElementById('final115-q3')?.scrollIntoView({behavior:'smooth',block:'start'})"><strong>Private Key System</strong>（秘密／對稱金鑰系統：同金鑰、<code>n(n-1)/2</code> 與流程圖）</a></li>
+                        <li><a class="scope-jump" href="#final115-q4" onclick="event.preventDefault();document.getElementById('final115-q4')?.scrollIntoView({behavior:'smooth',block:'start'})"><strong>Hash Function</strong>（雜湊函數：<code>M + H</code> 傳送、接收端比對 <code>H' = H''</code> 流程圖）</a></li>
+                        <li><a class="scope-jump" href="#final115-q5" onclick="event.preventDefault();document.getElementById('final115-q5')?.scrollIntoView({behavior:'smooth',block:'start'})"><strong>(c) 同時達到私密性和不可否認性</strong>（雙重加解密流程圖：B 公鑰 → A 私鑰 → A 公鑰 → B 私鑰）</a></li>
+                        <li><a class="scope-jump" href="#final115-q6" onclick="event.preventDefault();document.getElementById('final115-q6')?.scrollIntoView({behavior:'smooth',block:'start'})"><strong>數位簽章 Digital Signature</strong>（Hash ＋ 非對稱加密流程圖；達完整性與不可否認性，<strong>陷阱：不達私密性</strong>）</a></li>
+                        <li><a class="scope-jump" href="#final115-q7" onclick="event.preventDefault();document.getElementById('final115-q7')?.scrollIntoView({behavior:'smooth',block:'start'})"><strong>TCP Three-way Handshake（三向交握）與 Half Close（半關閉）</strong>流程圖與說明</a></li>
                     </ol>
                 </div>
                 <div class="scope-panel fill">
@@ -8248,8 +8333,724 @@ http://[::1]/                       ← 瀏覽本機 IPv6 網站</div>
             </div>
         </div>
 
-        <div class="crypto-card">
-            <h3 class="crypto-card-title">9-8 TCP 三向交握（Three-way Handshake）與半關閉（Half Close）</h3>
+        <div class="crypto-card" id="final115-q1">
+            <h3 class="crypto-card-title f115-card-title"><span>1. 資訊安全目標（私密性、完整性、不可否認性）</span><span class="f115-ch-tag">Ch12</span></h3>
+
+            <ul class="crypto-list">
+                <li>
+                    <strong>私密性（<code>Confidentiality</code>）</strong>：確保資料只有合法收件人看得懂，即使在網路傳輸中被攔截竊聽，未授權者看到的也只是一堆亂碼。
+                </li>
+                <li>
+                    <strong>完整性（<code>Integrity</code>）</strong>：確保資料在傳輸過程中<strong>沒有被竄改、刪減或損毀</strong>，接收端收到的內容與傳送端寄出時完全一致。
+                </li>
+                <li>
+                    <strong>不可否認性（<code>Non-Repudiation</code>）</strong>：確保發送者事後無法賴帳否認「這不是我傳的」，實務上常搭配數位簽章驗證身分。
+                </li>
+            </ul>
+
+            <h4 class="crypto-subtitle">圖解：明文、密文與加解密流程</h4>
+            <div class="crypto-diagram-box">
+                <div class="crypto-flow-nodes">
+                    <span class="node">明文 (Plaintext)</span>
+                    <span class="arrow">→</span>
+                    <span class="node crypto-blue">加密 (Encryption)</span>
+                    <span class="arrow">→</span>
+                    <span class="node crypto-cipher">密文 (Ciphertext)</span>
+                    <span class="arrow">→</span>
+                    <span class="node crypto-purple">解密 (Decryption)</span>
+                    <span class="arrow">→</span>
+                    <span class="node">明文 (Plaintext)</span>
+                </div>
+            </div>
+            <p class="crypto-caption">
+                圖：傳送端將原始可讀的「明文」加密成亂碼「密文」傳輸，接收端收到後再解密還原回明文。
+            </p>
+
+            <h4 class="crypto-subtitle">必考辨析：資料加密三要件 vs. 資訊安全 CIA 三要素</h4>
+            <div class="crypto-table-wrap">
+                <table class="crypto-table">
+                    <thead>
+                        <tr>
+                            <th>概念分類</th>
+                            <th>三項內容（中英文）</th>
+                            <th>差異與考試重點</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>資料加密三要件</strong><br>（Ch12 12.4，本次申論重點）</td>
+                            <td>
+                                <strong>私密性</strong>（<code>Confidentiality</code>）<br>
+                                <strong>完整性</strong>（<code>Integrity</code>）<br>
+                                <strong>不可否認性</strong>（<code>Non-Repudiation</code>）
+                            </td>
+                            <td>著重於<strong>資料傳輸加密與身分認證</strong>；第三項是「<strong>不可否認性</strong>」（防發送者賴帳）。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>資訊安全三要素 CIA</strong><br>（Ch12 12.1 紅字重點）</td>
+                            <td>
+                                <strong>機密性</strong>（<code>Confidentiality</code>）<br>
+                                <strong>完整性</strong>（<code>Integrity</code>）<br>
+                                <strong>可用性</strong>（<code>Availability</code>）
+                            </td>
+                            <td>著重於<strong>整體資訊系統安全目標</strong>；第三項是「<strong>可用性</strong>」（防資源中斷／DoS，系統隨時可用）。</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="cipher-card" id="final115-q2">
+            <h3 class="cipher-card-title f115-card-title"><span>2. Public Key System（公開金鑰系統）</span><span class="f115-ch-tag">Ch12</span></h3>
+
+            <ul class="cipher-list">
+                <li>
+                    <strong>公開金鑰密碼系統（非對稱式）</strong>：加密與解密金鑰<strong>不同</strong>，每人保有<strong>公鑰（<code>Public Key</code>）</strong>與<strong>私鑰（<code>Private Key</code>）</strong>兩把金鑰，<code>n</code> 個使用者共需 <code>2n</code> 把金鑰。
+                </li>
+                <li>
+                    <strong>公開金鑰運作特性</strong>：所有人皆可用公鑰加密，但<strong>無法以公鑰解密</strong>（必須用私鑰解密）。公鑰本來就要公開，因此<strong>傳送沒有安全顧慮</strong>，金鑰管理負擔減輕很多。
+                </li>
+                <li>
+                    <strong>公開金鑰缺點</strong>：<strong>計算複雜</strong>，若用來進行大量資料加解密，<strong>系統負擔大</strong>。
+                </li>
+            </ul>
+
+            <!-- 圖二：公開金鑰密碼系統（繪圖必考） -->
+            <h4 class="cipher-subtitle">圖解：公開金鑰密碼系統加解密流程（繪圖必考）</h4>
+            <div class="cipher-svg-wrap">
+                <svg viewBox="0 0 760 245" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="公開金鑰密碼系統加解密流程圖">
+                    <defs>
+                        <marker id="arrow-red-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+                        </marker>
+                    </defs>
+
+                    <!-- 上方金鑰關係連線：不同 -->
+                    <path d="M 190 52 L 190 22 L 345 22" fill="none" stroke="#ef4444" stroke-width="1.8" marker-start="url(#arrow-red-2)" />
+                    <path d="M 415 22 L 570 22 L 570 52" fill="none" stroke="#ef4444" stroke-width="1.8" marker-end="url(#arrow-red-2)" />
+                    <text x="380" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">不同</text>
+
+                    <!-- 左側：加密金鑰（紫色，公鑰） -->
+                    <g transform="translate(178, 58)">
+                        <circle cx="12" cy="12" r="10" fill="#a855f7" stroke="#6b21a8" stroke-width="1.5" />
+                        <circle cx="12" cy="10" r="3" fill="#ffffff" />
+                        <rect x="9" y="22" width="6" height="24" rx="1" fill="#a855f7" stroke="#6b21a8" stroke-width="1.2" />
+                        <rect x="15" y="32" width="5" height="3" fill="#a855f7" />
+                        <rect x="15" y="39" width="6" height="3" fill="#a855f7" />
+                    </g>
+                    <text x="208" y="77" font-size="13" font-weight="600" fill="#7e22ce">加密金鑰</text>
+                    <text x="208" y="94" font-size="11.5" fill="#64748b">(B 的公鑰)</text>
+
+                    <!-- 右側：解密金鑰（金色，私鑰，代表不同金鑰） -->
+                    <g transform="translate(558, 58)">
+                        <circle cx="12" cy="12" r="10" fill="#facc15" stroke="#a16207" stroke-width="1.5" />
+                        <circle cx="12" cy="10" r="3" fill="#ffffff" />
+                        <rect x="9" y="22" width="6" height="24" rx="1" fill="#facc15" stroke="#a16207" stroke-width="1.2" />
+                        <rect x="15" y="32" width="5" height="3" fill="#facc15" />
+                        <rect x="15" y="39" width="6" height="3" fill="#facc15" />
+                    </g>
+                    <text x="588" y="77" font-size="13" font-weight="600" fill="#a16207">解密金鑰</text>
+                    <text x="588" y="94" font-size="11.5" fill="#64748b">(B 的私鑰)</text>
+
+                    <!-- 發送端(A) 主流程 -->
+                    <rect x="35" y="115" width="90" height="44" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="80" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#9d174d">明文</text>
+
+                    <!-- 加密箭頭 -->
+                    <polygon points="135,127 215,127 215,117 240,137 215,157 215,147 135,147" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+                    <text x="182" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">加密</text>
+
+                    <rect x="250" y="115" width="90" height="44" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5" />
+                    <text x="295" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#115e59">密文</text>
+
+                    <!-- 中間：傳送閃電箭頭 -->
+                    <text x="380" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">傳送</text>
+                    <polyline points="348,137 372,137 366,147 394,132 388,142 410,142" fill="none" stroke="#ef4444" stroke-width="2.2" marker-end="url(#arrow-red-2)" />
+
+                    <!-- 接收端(B) 主流程 -->
+                    <rect x="420" y="115" width="90" height="44" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5" />
+                    <text x="465" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#115e59">密文</text>
+
+                    <!-- 解密箭頭 -->
+                    <polygon points="520,127 600,127 600,117 625,137 600,157 600,147 520,147" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5" />
+                    <text x="567" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#c2410c">解密</text>
+
+                    <rect x="635" y="115" width="90" height="44" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="680" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#9d174d">明文</text>
+
+                    <!-- 底部大括號：發送端(A) 與 接收端(B) -->
+                    <path d="M 40 172 Q 40 188 115 188 L 165 188 Q 187 188 187 202 Q 187 188 210 188 L 260 188 Q 335 188 335 172" fill="none" stroke="#64748b" stroke-width="1.6" />
+                    <text x="187" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">發送端 (A)</text>
+
+                    <path d="M 425 172 Q 425 188 500 188 L 550 188 Q 572 188 572 202 Q 572 188 595 188 L 645 188 Q 720 188 720 172" fill="none" stroke="#64748b" stroke-width="1.6" />
+                    <text x="572" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">接收端 (B)</text>
+                </svg>
+            </div>
+            <p class="cipher-caption">
+                繪圖重點：兩把金鑰必須標註「<strong>不同</strong>」，且加密使用<strong>公鑰（B 的公鑰）</strong>、解密使用<strong>私鑰（B 的私鑰）</strong>。
+            </p>
+        </div>
+
+        <div class="cipher-card" id="final115-q3">
+            <h3 class="cipher-card-title f115-card-title"><span>3. Private Key System（秘密／對稱金鑰系統）</span><span class="f115-ch-tag">Ch12</span></h3>
+
+            <ul class="cipher-list">
+                <li>
+                    <strong>秘密金鑰密碼系統（對稱式）</strong>：運算簡單、<strong>處理速度較快</strong>。對不同對象通訊不能共用同一把金鑰，每兩人需一把專屬金鑰，<code>n</code> 個使用者共需 <code>C(n, 2) = n(n - 1) / 2</code> 把金鑰；最大難題是「<strong>如何安全交付金鑰</strong>」。
+                </li>
+            </ul>
+
+            <!-- 圖一：秘密金鑰密碼系統（繪圖必考） -->
+            <h4 class="cipher-subtitle">圖解：秘密金鑰密碼系統加解密流程（繪圖必考）</h4>
+            <div class="cipher-svg-wrap">
+                <svg viewBox="0 0 760 245" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="秘密金鑰密碼系統加解密流程圖">
+                    <defs>
+                        <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+                        </marker>
+                    </defs>
+
+                    <!-- 上方金鑰關係連線：相同 -->
+                    <path d="M 190 52 L 190 22 L 305 22" fill="none" stroke="#ef4444" stroke-width="1.8" marker-start="url(#arrow-red)" />
+                    <path d="M 455 22 L 570 22 L 570 52" fill="none" stroke="#ef4444" stroke-width="1.8" marker-end="url(#arrow-red)" />
+                    <text x="380" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">相同</text>
+                    <text x="380" y="38" text-anchor="middle" font-size="12" fill="#64748b">（如何安全交付？）</text>
+
+                    <!-- 左側：加密金鑰（紫色） -->
+                    <g transform="translate(178, 58)">
+                        <circle cx="12" cy="12" r="10" fill="#a855f7" stroke="#6b21a8" stroke-width="1.5" />
+                        <circle cx="12" cy="10" r="3" fill="#ffffff" />
+                        <rect x="9" y="22" width="6" height="24" rx="1" fill="#a855f7" stroke="#6b21a8" stroke-width="1.2" />
+                        <rect x="15" y="32" width="5" height="3" fill="#a855f7" />
+                        <rect x="15" y="39" width="6" height="3" fill="#a855f7" />
+                    </g>
+                    <text x="208" y="82" font-size="13" font-weight="600" fill="#7e22ce">加密金鑰</text>
+
+                    <!-- 右側：解密金鑰（同為紫色，代表相同金鑰） -->
+                    <g transform="translate(558, 58)">
+                        <circle cx="12" cy="12" r="10" fill="#a855f7" stroke="#6b21a8" stroke-width="1.5" />
+                        <circle cx="12" cy="10" r="3" fill="#ffffff" />
+                        <rect x="9" y="22" width="6" height="24" rx="1" fill="#a855f7" stroke="#6b21a8" stroke-width="1.2" />
+                        <rect x="15" y="32" width="5" height="3" fill="#a855f7" />
+                        <rect x="15" y="39" width="6" height="3" fill="#a855f7" />
+                    </g>
+                    <text x="588" y="82" font-size="13" font-weight="600" fill="#7e22ce">解密金鑰</text>
+
+                    <!-- 發送端(A) 主流程 -->
+                    <rect x="35" y="115" width="90" height="44" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="80" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#9d174d">明文</text>
+
+                    <!-- 加密箭頭 -->
+                    <polygon points="135,127 215,127 215,117 240,137 215,157 215,147 135,147" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+                    <text x="182" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">加密</text>
+
+                    <rect x="250" y="115" width="90" height="44" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5" />
+                    <text x="295" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#115e59">密文</text>
+
+                    <!-- 中間：傳送閃電箭頭 -->
+                    <text x="380" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">傳送</text>
+                    <polyline points="348,137 372,137 366,147 394,132 388,142 410,142" fill="none" stroke="#ef4444" stroke-width="2.2" marker-end="url(#arrow-red)" />
+
+                    <!-- 接收端(B) 主流程 -->
+                    <rect x="420" y="115" width="90" height="44" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5" />
+                    <text x="465" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#115e59">密文</text>
+
+                    <!-- 解密箭頭 -->
+                    <polygon points="520,127 600,127 600,117 625,137 600,157 600,147 520,147" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5" />
+                    <text x="567" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#c2410c">解密</text>
+
+                    <rect x="635" y="115" width="90" height="44" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="680" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#9d174d">明文</text>
+
+                    <!-- 底部大括號：發送端(A) 與 接收端(B) -->
+                    <path d="M 40 172 Q 40 188 115 188 L 165 188 Q 187 188 187 202 Q 187 188 210 188 L 260 188 Q 335 188 335 172" fill="none" stroke="#64748b" stroke-width="1.6" />
+                    <text x="187" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">發送端 (A)</text>
+
+                    <path d="M 425 172 Q 425 188 500 188 L 550 188 Q 572 188 572 202 Q 572 188 595 188 L 645 188 Q 720 188 720 172" fill="none" stroke="#64748b" stroke-width="1.6" />
+                    <text x="572" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">接收端 (B)</text>
+                </svg>
+            </div>
+            <p class="cipher-caption">
+                繪圖重點：兩把金鑰必須標註「<strong>相同</strong>（如何安全交付？）」，其餘流程為：發送端(A) 明文 → 加密 → 密文 → 傳送 → 接收端(B) 密文 → 解密 → 明文。
+            </p>
+        </div>
+
+        <div class="cipher-card">
+            <h3 class="cipher-card-title f115-card-title"><span>2 &amp; 3 綜合比較：Public Key vs. Private Key 與必背演算法</span><span class="f115-ch-tag summary">Ch12 小結</span></h3>
+
+            <!-- 考試必背：常見系統名單 -->
+            <div class="cipher-exam-box">
+                <div class="cipher-exam-title">考試必背：常見密碼系統有哪些？（依課本講義整理）</div>
+                <div class="cipher-exam-grid">
+                    <div class="cipher-exam-item secret">
+                        <span class="exam-badge">秘密金鑰系統</span>
+                        <div class="exam-tags">
+                            <code>DES</code>
+                            <code>FEAL</code>
+                            <code>IDEA</code>
+                            <code>SKIPJACK</code>
+                        </div>
+                    </div>
+                    <div class="cipher-exam-item public">
+                        <span class="exam-badge">公開金鑰系統</span>
+                        <div class="exam-tags">
+                            <code>RSA</code>
+                            <code>DSA</code>
+                            <code>SHA</code>
+                        </div>
+                        <div class="sha-note">※ <code>SHA</code>（課本列於此，但實務為雜湊函數，填充題建議優先填 <strong>RSA、DSA</strong>）</div>
+                    </div>
+                </div>
+            </div>
+
+            <h4 class="cipher-subtitle">重點比較表（考試必背）</h4>
+            <div class="cipher-table-wrap">
+                <table class="cipher-table">
+                    <thead>
+                        <tr>
+                            <th>比較項目</th>
+                            <th>秘密金鑰密碼系統 (Secret Key)</th>
+                            <th>公開金鑰密碼系統 (Public Key)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>加解密金鑰</strong></td>
+                            <td><strong>相同</strong>（同一把金鑰）</td>
+                            <td><strong>不同</strong>（公鑰加密、私鑰解密；無法以公鑰解密）</td>
+                        </tr>
+                        <tr>
+                            <td><strong>n 人所需金鑰數</strong></td>
+                            <td><code>n(n - 1) / 2</code> 把（管理困難）</td>
+                            <td><code>2n</code> 把（管理負擔減輕很多）</td>
+                        </tr>
+                        <tr>
+                            <td><strong>運算速度 / 負擔</strong></td>
+                            <td>運算簡單、<strong>處理速度較快</strong></td>
+                            <td><strong>計算複雜</strong>、大量資料加解密時<strong>系統負擔大</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>金鑰傳送安全</strong></td>
+                            <td>須解決「如何安全交付金鑰」</td>
+                            <td>公鑰本來就要公開，<strong>傳送無安全顧慮</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>常見系統（必考）</strong></td>
+                            <td><code>DES</code>、<code>FEAL</code>、<code>IDEA</code>、<code>SKIPJACK</code></td>
+                            <td><code>RSA</code>、<code>DSA</code>、<code>SHA</code><br><span class="sha-inline-note">（課本列於此，但實務為雜湊函數，填充題建議優先填 <strong>RSA、DSA</strong>）</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="hash-card" id="final115-q4">
+            <h3 class="hash-card-title f115-card-title"><span>4. Hash Function（雜湊函數）</span><span class="f115-ch-tag">Ch12</span></h3>
+
+            <ul class="hash-list">
+                <li>
+                    <strong>運作方式</strong>：傳送端將「原始訊息 <code>M</code>」與計算出的「雜湊值 <code>H</code>」<strong>一起送出</strong>。
+                </li>
+                <li>
+                    <strong>完整性驗證</strong>：接收端收到後，以<strong>相同的雜湊函數</strong>重新計算收到訊息 <code>M'</code> 的雜湊值 <code>H''</code>，並與收到的 <code>H'</code> 進行比對：
+                    <ul>
+                        <li>若 <code>H' = H''</code>（相同）：代表訊息<strong>正確</strong>、未被更動。</li>
+                        <li>若 <code>H' ≠ H''</code>（不同）：代表訊息在傳輸過程中<strong>遭到干擾、破壞或篡改</strong>，直接<strong>捨棄</strong>。</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>極高靈敏度</strong>：良好的雜湊函數演算法具有極高靈敏度（原始訊息只要改動一個字元，產出的雜湊值就會完全不同）。
+                </li>
+                <li>
+                    <strong>碰撞機率</strong>：雜湊值的<strong>位元數愈多</strong>，雜湊值重覆（碰撞）的機率就<strong>愈低</strong>，安全性越高。
+                </li>
+            </ul>
+
+            <!-- 考試必背（紅筆圈選重點） -->
+            <div class="hash-exam-box">
+                <div class="hash-exam-title">考試必背：常見雜湊函數演算法（投影片紅筆重點）</div>
+                <div class="hash-exam-tags">
+                    <code>MD4</code>
+                    <code>MD5</code>
+                    <code>SHA</code>
+                </div>
+            </div>
+
+            <!-- SVG 運作流程圖（繪圖必考） -->
+            <h4 class="hash-subtitle">圖解：雜湊函數運作過程（繪圖必考）</h4>
+            <div class="hash-svg-wrap">
+                <svg viewBox="0 0 760 285" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="雜湊函數運作過程流程圖">
+                    <defs>
+                        <marker id="hash-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+                        </marker>
+                    </defs>
+
+                    <!-- ===== 左側：傳送端 A ===== -->
+                    <rect x="25" y="25" width="88" height="38" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="69" y="49" text-anchor="middle" font-size="14" font-weight="700" fill="#9d174d">訊息 M</text>
+
+                    <text x="133" y="51" text-anchor="middle" font-size="22" font-weight="700" fill="#dc2626">+</text>
+
+                    <rect x="155" y="25" width="106" height="38" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
+                    <text x="208" y="49" text-anchor="middle" font-size="14" font-weight="700" fill="#854d0e">雜湊值 H</text>
+
+                    <!-- M 往下進入 Hash 漏斗 -->
+                    <line x1="69" y1="63" x2="69" y2="96" stroke="#ef4444" stroke-width="1.8" marker-end="url(#hash-arrow-red)" />
+
+                    <!-- 左側 Hash 漏斗 -->
+                    <g transform="translate(39, 102)">
+                        <polygon points="0,8 60,8 42,58 18,58" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5" />
+                        <ellipse cx="30" cy="8" rx="30" ry="7" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5" />
+                        <text x="30" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Hash</text>
+                    </g>
+
+                    <!-- 漏斗輸出到 雜湊值 H -->
+                    <polyline points="69,162 69,185 208,185 208,68" fill="none" stroke="#ef4444" stroke-width="1.8" marker-end="url(#hash-arrow-red)" />
+
+                    <!-- 底部大括號 A -->
+                    <path d="M 25 232 Q 25 246 90 246 L 122 246 Q 143 246 143 258 Q 143 246 164 246 L 196 246 Q 261 246 261 232" fill="none" stroke="#64748b" stroke-width="1.6" />
+                    <text x="143" y="278" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">A（傳送端）</text>
+
+                    <!-- ===== 中間：傳送閃電箭頭 ===== -->
+                    <text x="322" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">傳送</text>
+                    <polyline points="274,47 308,47 301,57 338,41 331,51 364,51" fill="none" stroke="#ef4444" stroke-width="2.2" marker-end="url(#hash-arrow-red)" />
+
+                    <!-- ===== 右側：接收端 B ===== -->
+                    <rect x="378" y="25" width="90" height="38" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="423" y="49" text-anchor="middle" font-size="14" font-weight="700" fill="#9d174d">訊息 M'</text>
+
+                    <text x="490" y="51" text-anchor="middle" font-size="22" font-weight="700" fill="#dc2626">+</text>
+
+                    <rect x="514" y="25" width="110" height="38" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
+                    <text x="569" y="49" text-anchor="middle" font-size="14" font-weight="700" fill="#854d0e">雜湊值 H'</text>
+
+                    <!-- M' 往下進入 Hash 漏斗 -->
+                    <line x1="423" y1="63" x2="423" y2="96" stroke="#ef4444" stroke-width="1.8" marker-end="url(#hash-arrow-red)" />
+
+                    <!-- 右側 Hash 漏斗 -->
+                    <g transform="translate(393, 102)">
+                        <polygon points="0,8 60,8 42,58 18,58" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5" />
+                        <ellipse cx="30" cy="8" rx="30" ry="7" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5" />
+                        <text x="30" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Hash</text>
+                    </g>
+
+                    <!-- 漏斗輸出到 雜湊值 H'' -->
+                    <line x1="423" y1="160" x2="423" y2="182" stroke="#ef4444" stroke-width="1.8" marker-end="url(#hash-arrow-red)" />
+
+                    <rect x="370" y="187" width="106" height="36" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="423" y="210" text-anchor="middle" font-size="14" font-weight="700" fill="#9d174d">雜湊值 H''</text>
+
+                    <!-- H'' 往右進入菱形比對 -->
+                    <line x1="476" y1="205" x2="516" y2="205" stroke="#ef4444" stroke-width="1.8" marker-end="url(#hash-arrow-red)" />
+
+                    <!-- H' 往下進入菱形比對 -->
+                    <line x1="569" y1="63" x2="569" y2="171" stroke="#ef4444" stroke-width="1.8" marker-end="url(#hash-arrow-red)" />
+
+                    <!-- 判斷菱形：H' = H'' ? -->
+                    <polygon points="569,176 618,205 569,234 520,205" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+                    <text x="569" y="203" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">H' = H''</text>
+                    <text x="569" y="220" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">?</text>
+
+                    <!-- No -> 捨棄 -->
+                    <line x1="618" y1="205" x2="665" y2="205" stroke="#ef4444" stroke-width="1.8" marker-end="url(#hash-arrow-red)" />
+                    <text x="640" y="197" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">No</text>
+                    <rect x="672" y="188" width="60" height="34" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" />
+                    <text x="702" y="210" text-anchor="middle" font-size="14" font-weight="700" fill="#991b1b">捨棄</text>
+
+                    <!-- Yes -> 正確 -->
+                    <line x1="569" y1="234" x2="569" y2="252" stroke="#16a34a" stroke-width="1.8" marker-end="url(#hash-arrow-red)" />
+                    <text x="588" y="246" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">Yes</text>
+                    <text x="569" y="274" text-anchor="middle" font-size="15" font-weight="700" fill="#15803d">正確</text>
+
+                    <!-- 底部大括號 B -->
+                    <path d="M 378 232 Q 378 246 438 246 L 478 246 Q 498 246 498 258 Q 498 246 518 246 L 540 246" fill="none" stroke="#64748b" stroke-width="1.6" />
+                    <text x="498" y="278" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">B（接收端）</text>
+                </svg>
+            </div>
+            <p class="hash-caption">
+                圖：傳送端 A 將 <code>M</code> 經 Hash 算出 <code>H</code> 後一併送出；接收端 B 將收到的 <code>M'</code> 再算一次得到 <code>H''</code>，比對 <code>H' = H''</code> 即可判斷資料是否完整無誤。
+            </p>
+        </div>
+
+        <div class="dual-card" id="final115-q5">
+            <h3 class="dual-card-title f115-card-title"><span>5. (c) 同時達到私密性和不可否認性（雙重加解密）</span><span class="f115-ch-tag">Ch12</span></h3>
+
+            <ul class="dual-list">
+                <li>
+                    <strong>核心目的</strong>：結合「私密性（用對方公鑰加密）」與「不可否認性（用自己私鑰加密）」兩種方式，讓傳輸的資料<strong>既安全保密，發送者又無法賴帳</strong>。
+                </li>
+                <li>
+                    <strong>缺點</strong>：因為整份文件要經過兩次非對稱加解密，導致<strong>計算複雜，傳輸負擔重</strong>。
+                </li>
+                <li>
+                    <strong>金鑰順序口訣（剝洋蔥原則）</strong>：<strong>先鎖的最後解、後鎖的最先解</strong>。
+                    <ul>
+                        <li>發送端 A 加密順序：先用 <code>B 的公鑰</code>（保私密性）→ 再用 <code>A 的私鑰</code>（保不可否認性）。</li>
+                        <li>接收端 B 解密順序：先用 <code>A 的公鑰</code>（驗明是 A 傳的）→ 再用 <code>B 的私鑰</code>（解開看內容）。</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h4 class="dual-subtitle">圖解 (c)：雙重加解密運作流程（繪圖必考）</h4>
+            <div class="dual-svg-wrap">
+                <svg viewBox="0 0 820 225" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="雙重加解密金鑰系統運作流程圖">
+                    <defs>
+                        <marker id="dual-arrow-red-f115" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+                        </marker>
+                    </defs>
+
+                    <g transform="translate(106, 22)">
+                        <circle cx="10" cy="10" r="8.5" fill="#a855f7" stroke="#6b21a8" stroke-width="1.4" />
+                        <circle cx="10" cy="8.5" r="2.5" fill="#ffffff" />
+                        <rect x="7.5" y="18.5" width="5" height="22" rx="1" fill="#a855f7" stroke="#6b21a8" stroke-width="1.1" />
+                        <rect x="12.5" y="28" width="4.5" height="2.6" fill="#a855f7" />
+                        <rect x="12.5" y="34" width="5.5" height="2.6" fill="#a855f7" />
+                    </g>
+                    <text x="130" y="46" font-size="12" font-weight="700" fill="#7e22ce">B 的公鑰</text>
+
+                    <g transform="translate(248, 22)">
+                        <circle cx="10" cy="10" r="8.5" fill="#facc15" stroke="#a16207" stroke-width="1.4" />
+                        <circle cx="10" cy="8.5" r="2.5" fill="#ffffff" />
+                        <rect x="7.5" y="18.5" width="5" height="22" rx="1" fill="#facc15" stroke="#a16207" stroke-width="1.1" />
+                        <rect x="12.5" y="28" width="4.5" height="2.6" fill="#facc15" />
+                        <rect x="12.5" y="34" width="5.5" height="2.6" fill="#facc15" />
+                    </g>
+                    <text x="272" y="46" font-size="12" font-weight="700" fill="#a16207">A 的私鑰</text>
+
+                    <rect x="15" y="82" width="60" height="36" rx="5" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="45" y="105" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9d174d">明文</text>
+
+                    <polygon points="82,91 132,91 132,83 150,100 132,117 132,109 82,109" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" />
+                    <text x="112" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">加密</text>
+
+                    <rect x="156" y="82" width="60" height="36" rx="5" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5" />
+                    <text x="186" y="105" text-anchor="middle" font-size="13.5" font-weight="700" fill="#115e59">密文</text>
+
+                    <polygon points="223,91 273,91 273,83 291,100 273,117 273,109 223,109" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" />
+                    <text x="253" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">加密</text>
+
+                    <polygon points="308,82 350,82 362,100 350,118 308,118 296,100" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" />
+                    <text x="329" y="105" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0369a1">密文</text>
+
+                    <path d="M 20 138 Q 20 154 90 154 L 165 154 Q 188 154 188 168 Q 188 154 211 154 L 286 154 Q 356 154 356 138" fill="none" stroke="#64748b" stroke-width="1.5" />
+                    <text x="188" y="192" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">A（發送端）</text>
+
+                    <text x="410" y="86" text-anchor="middle" font-size="12.5" font-weight="700" fill="#dc2626">傳送</text>
+                    <polyline points="370,100 398,100 392,110 424,94 418,104 446,104" fill="none" stroke="#ef4444" stroke-width="2.2" marker-end="url(#dual-arrow-red-f115)" />
+
+                    <g transform="translate(550, 22)">
+                        <circle cx="10" cy="10" r="8.5" fill="#a855f7" stroke="#6b21a8" stroke-width="1.4" />
+                        <circle cx="10" cy="8.5" r="2.5" fill="#ffffff" />
+                        <rect x="7.5" y="18.5" width="5" height="22" rx="1" fill="#a855f7" stroke="#6b21a8" stroke-width="1.1" />
+                        <rect x="12.5" y="28" width="4.5" height="2.6" fill="#a855f7" />
+                        <rect x="12.5" y="34" width="5.5" height="2.6" fill="#a855f7" />
+                    </g>
+                    <text x="574" y="46" font-size="12" font-weight="700" fill="#7e22ce">A 的公鑰</text>
+
+                    <g transform="translate(692, 22)">
+                        <circle cx="10" cy="10" r="8.5" fill="#facc15" stroke="#a16207" stroke-width="1.4" />
+                        <circle cx="10" cy="8.5" r="2.5" fill="#ffffff" />
+                        <rect x="7.5" y="18.5" width="5" height="22" rx="1" fill="#facc15" stroke="#a16207" stroke-width="1.1" />
+                        <rect x="12.5" y="28" width="4.5" height="2.6" fill="#facc15" />
+                        <rect x="12.5" y="34" width="5.5" height="2.6" fill="#facc15" />
+                    </g>
+                    <text x="716" y="46" font-size="12" font-weight="700" fill="#a16207">B 的私鑰</text>
+
+                    <polygon points="468,82 510,82 522,100 510,118 468,118 456,100" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" />
+                    <text x="489" y="105" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0369a1">密文</text>
+
+                    <polygon points="529,91 579,91 579,83 597,100 579,117 579,109 529,109" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" />
+                    <text x="559" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#c2410c">解密</text>
+
+                    <rect x="603" y="82" width="60" height="36" rx="5" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5" />
+                    <text x="633" y="105" text-anchor="middle" font-size="13.5" font-weight="700" fill="#115e59">密文</text>
+
+                    <polygon points="670,91 720,91 720,83 738,100 720,117 720,109 670,109" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" />
+                    <text x="700" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#c2410c">解密</text>
+
+                    <rect x="744" y="82" width="60" height="36" rx="5" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="774" y="105" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9d174d">明文</text>
+
+                    <path d="M 462 138 Q 462 154 532 154 L 607 154 Q 630 154 630 168 Q 630 154 653 154 L 728 154 Q 798 154 798 138" fill="none" stroke="#64748b" stroke-width="1.5" />
+                    <text x="630" y="192" text-anchor="middle" font-size="15" font-weight="700" fill="#b91c1c">B（接收端）</text>
+                </svg>
+            </div>
+            <p class="dual-caption">
+                圖：發送端 A 依序使用「<code>B 的公鑰</code> → <code>A 的私鑰</code>」進行雙重加密；接收端 B 則依序使用「<code>A 的公鑰</code> → <code>B 的私鑰</code>」進行雙重解密。
+            </p>
+        </div>
+
+        <div class="sig-card" id="final115-q6">
+            <h3 class="sig-card-title f115-card-title"><span>6. 數位簽章（Digital Signature）</span><span class="f115-ch-tag">Ch12</span></h3>
+
+            <ul class="sig-list">
+                <li>
+                    <strong>核心組成</strong>：將<strong>雜湊函數（<code>Hash</code>）</strong>與<strong>公開金鑰密碼系統</strong>一起配合使用。
+                </li>
+                <li>
+                    <strong>簽章產生方式</strong>：發送者（A）先以雜湊函數計算訊息的雜湊值 <code>H</code>，再用<strong>自己的私鑰（<code>A 的私鑰</code>）</strong>對該雜湊值加密，產生<strong>數位簽章 <code>S</code></strong>。
+                    <ul>
+                        <li>以發送者私鑰加密：用來<strong>證明發送者身分</strong>。</li>
+                        <li>僅對固定長度的雜湊值加密：<strong>運算簡單</strong>、速度快（不需要加密整份文件）。</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>驗證方式</strong>：接收端（B）收到後，將數位簽章 <code>S'</code> 以<strong>發送者的公鑰（<code>A 的公鑰</code>）</strong>解密還原出 <code>H'</code>，再與自己重算的 <code>H''</code> 比對，藉此確保訊息的<strong>完整性</strong>及<strong>不可否認性</strong>。
+                </li>
+            </ul>
+
+            <!-- 考試必背陷阱提醒 -->
+            <div class="sig-exam-box">
+                <div class="sig-exam-title">考試必考陷阱：數位簽章與三大加密要件的關係</div>
+                <ul class="sig-exam-list">
+                    <li>✅ <strong>可確保</strong>：<strong>完整性（Integrity）</strong>、<strong>不可否認性（Non-Repudiation）</strong>。</li>
+                    <li>❌ <strong>不確保</strong>：<strong>私密性（Confidentiality）</strong> — 因為原始訊息 <code>M</code> <strong>仍是以明文傳送</strong>！若要確保私密性，必須再額外運用加密法對訊息本身加密。</li>
+                </ul>
+            </div>
+
+            <!-- SVG 數位簽章流程圖（繪圖必考） -->
+            <h4 class="sig-subtitle">圖解：數位簽章運作流程（繪圖必考）</h4>
+            <div class="sig-svg-wrap">
+                <svg viewBox="0 0 780 315" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="數位簽章運作流程圖">
+                    <defs>
+                        <marker id="sig-arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+                        </marker>
+                        <marker id="sig-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+                        </marker>
+                    </defs>
+
+                    <!-- ===== 左側：發送端 A ===== -->
+                    <rect x="24" y="20" width="88" height="38" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="68" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#9d174d">訊息 M</text>
+
+                    <text x="134" y="46" text-anchor="middle" font-size="22" font-weight="700" fill="#dc2626">+</text>
+
+                    <rect x="156" y="20" width="114" height="38" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
+                    <text x="213" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#854d0e">數位簽章 S</text>
+
+                    <!-- M 往下進 Hash 漏斗 -->
+                    <line x1="68" y1="58" x2="68" y2="90" stroke="#334155" stroke-width="1.8" marker-end="url(#sig-arrow-dark)" />
+
+                    <!-- 左側 Hash 漏斗 -->
+                    <g transform="translate(38, 96)">
+                        <polygon points="0,8 60,8 42,58 18,58" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5" />
+                        <ellipse cx="30" cy="8" rx="30" ry="7" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5" />
+                        <text x="30" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Hash</text>
+                    </g>
+
+                    <!-- Hash 往下輸出 雜湊值 H -->
+                    <line x1="68" y1="156" x2="68" y2="188" stroke="#334155" stroke-width="1.8" marker-end="url(#sig-arrow-dark)" />
+                    <rect x="20" y="194" width="96" height="36" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="68" y="217" text-anchor="middle" font-size="14" font-weight="700" fill="#9d174d">雜湊值 H</text>
+
+                    <!-- L 型加密粗箭頭（H -> 數位簽章 S） -->
+                    <polygon points="124,202 200,202 200,82 188,82 213,62 238,82 226,82 226,222 124,222" fill="#fed7aa" stroke="#ea580c" stroke-width="1.4" />
+                    <text x="213" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">加</text>
+                    <text x="213" y="156" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">密</text>
+
+                    <!-- A 的私鑰（金色） -->
+                    <g transform="translate(244, 120)">
+                        <circle cx="10" cy="10" r="8.5" fill="#facc15" stroke="#a16207" stroke-width="1.4" />
+                        <circle cx="10" cy="8.5" r="2.5" fill="#ffffff" />
+                        <rect x="7.5" y="18.5" width="5" height="22" rx="1" fill="#facc15" stroke="#a16207" stroke-width="1.1" />
+                        <rect x="12.5" y="28" width="4.5" height="2.6" fill="#facc15" />
+                        <rect x="12.5" y="34" width="5.5" height="2.6" fill="#facc15" />
+                    </g>
+                    <text x="268" y="144" font-size="12" font-weight="700" fill="#a16207">A 的私鑰</text>
+
+                    <!-- 底部大括號 A -->
+                    <path d="M 24 256 Q 24 270 90 270 L 130 270 Q 152 270 152 282 Q 152 270 174 270 L 214 270 Q 280 270 280 256" fill="none" stroke="#64748b" stroke-width="1.6" />
+                    <text x="152" y="304" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">A（發送端）</text>
+
+                    <!-- ===== 中間：傳送閃電箭頭 ===== -->
+                    <text x="330" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">傳送</text>
+                    <polyline points="282,42 316,42 309,52 346,36 339,46 372,46" fill="none" stroke="#ef4444" stroke-width="2.2" marker-end="url(#sig-arrow-red)" />
+
+                    <!-- ===== 右側：接收端 B ===== -->
+                    <rect x="386" y="20" width="90" height="38" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="431" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#9d174d">訊息 M'</text>
+
+                    <text x="498" y="46" text-anchor="middle" font-size="22" font-weight="700" fill="#dc2626">+</text>
+
+                    <rect x="520" y="20" width="118" height="38" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
+                    <text x="579" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#854d0e">數位簽章 S'</text>
+
+                    <!-- M' 往下進 Hash 漏斗 -->
+                    <line x1="431" y1="58" x2="431" y2="90" stroke="#334155" stroke-width="1.8" marker-end="url(#sig-arrow-dark)" />
+
+                    <!-- 右側 Hash 漏斗 -->
+                    <g transform="translate(401, 96)">
+                        <polygon points="0,8 60,8 42,58 18,58" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5" />
+                        <ellipse cx="30" cy="8" rx="30" ry="7" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5" />
+                        <text x="30" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Hash</text>
+                    </g>
+
+                    <!-- Hash 往下輸出 雜湊值 H'' -->
+                    <line x1="431" y1="156" x2="431" y2="188" stroke="#334155" stroke-width="1.8" marker-end="url(#sig-arrow-dark)" />
+                    <rect x="380" y="194" width="102" height="36" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="431" y="217" text-anchor="middle" font-size="14" font-weight="700" fill="#9d174d">雜湊值 H''</text>
+
+                    <!-- S' 往下解密粗箭頭 -->
+                    <polygon points="566,64 592,64 592,106 604,106 579,124 554,106 566,106" fill="#fed7aa" stroke="#ea580c" stroke-width="1.4" />
+                    <text x="579" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c2410c">解</text>
+                    <text x="579" y="100" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c2410c">密</text>
+
+                    <!-- A 的公鑰（紫色） -->
+                    <g transform="translate(616, 68)">
+                        <circle cx="10" cy="10" r="8.5" fill="#a855f7" stroke="#6b21a8" stroke-width="1.4" />
+                        <circle cx="10" cy="8.5" r="2.5" fill="#ffffff" />
+                        <rect x="7.5" y="18.5" width="5" height="22" rx="1" fill="#a855f7" stroke="#6b21a8" stroke-width="1.1" />
+                        <rect x="12.5" y="28" width="4.5" height="2.6" fill="#a855f7" />
+                        <rect x="12.5" y="34" width="5.5" height="2.6" fill="#a855f7" />
+                    </g>
+                    <text x="640" y="92" font-size="12" font-weight="700" fill="#7e22ce">A 的公鑰</text>
+
+                    <!-- 解密後得到 雜湊值 H' -->
+                    <rect x="526" y="128" width="106" height="34" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
+                    <text x="579" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#854d0e">雜湊值 H'</text>
+
+                    <!-- H' 往下進入菱形 -->
+                    <line x1="579" y1="162" x2="579" y2="180" stroke="#334155" stroke-width="1.8" marker-end="url(#sig-arrow-dark)" />
+
+                    <!-- H'' 往右進入菱形 -->
+                    <line x1="482" y1="212" x2="526" y2="212" stroke="#334155" stroke-width="1.8" marker-end="url(#sig-arrow-dark)" />
+
+                    <!-- 判斷菱形：H' = H'' ? -->
+                    <polygon points="579,184 628,212 579,240 530,212" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+                    <text x="579" y="210" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">H' = H''</text>
+                    <text x="579" y="226" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">?</text>
+
+                    <!-- No -> 捨棄 -->
+                    <line x1="628" y1="212" x2="676" y2="212" stroke="#334155" stroke-width="1.8" marker-end="url(#sig-arrow-dark)" />
+                    <text x="650" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">No</text>
+                    <rect x="682" y="195" width="60" height="34" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" />
+                    <text x="712" y="217" text-anchor="middle" font-size="14" font-weight="700" fill="#991b1b">捨棄</text>
+
+                    <!-- Yes -> 正確 -->
+                    <line x1="579" y1="240" x2="579" y2="262" stroke="#15803d" stroke-width="1.8" marker-end="url(#sig-arrow-dark)" />
+                    <text x="598" y="255" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">Yes</text>
+                    <text x="579" y="284" text-anchor="middle" font-size="14.5" font-weight="700" fill="#15803d">正確</text>
+
+                    <!-- 底部大括號 B -->
+                    <path d="M 386 256 Q 386 270 446 270 L 486 270 Q 506 270 506 282 Q 506 270 526 270 L 548 270" fill="none" stroke="#64748b" stroke-width="1.6" />
+                    <text x="506" y="304" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">B（接收端）</text>
+                </svg>
+            </div>
+            <p class="sig-caption">
+                圖：發送端 A 用 <code>A 的私鑰</code> 加密雜湊值 <code>H</code> 變成簽章 <code>S</code>；接收端 B 用 <code>A 的公鑰</code> 解開簽章得到 <code>H'</code>，再與 <code>M'</code> 算出的 <code>H''</code> 比對。
+            </p>
+            <div class="sig-note-box">
+                <p><strong>小筆記</strong>：數位簽章可以達到<strong>完整性（Integrity）</strong>和<strong>不可否認性（Non-Repudiation）</strong>。</p>
+                <p><span class="sig-trap-badge">陷阱</span> <strong class="sig-trap-text">不能達到私密性（Confidentiality）</strong>（原始訊息仍以明文傳送，若要保密必須另外對訊息加密）。</p>
+            </div>
+        </div>
+
+        <div class="crypto-card" id="final115-q7">
+            <h3 class="crypto-card-title f115-card-title"><span>7. TCP Three-way Handshake（三向交握）與 Half Close（半關閉）</span><span class="f115-ch-tag ch9">Ch9</span></h3>
 
             <h4 class="crypto-subtitle">一、連線建立：TCP 三向交握（Three-way Handshake）</h4>
             <ul class="crypto-list">
@@ -8418,6 +9219,8 @@ http://[::1]/                       ← 瀏覽本機 IPv6 網站</div>
             </p>
         </div>
 
+        <div class="f115-extra-divider">補充參考（Ch10 既有整理，非本次 7 大必考申論題）</div>
+
         <div class="card">
             <h3>10-1 ARP／RARP：位址互換與框架位置</h3>
             <p>
@@ -8566,711 +9369,6 @@ http://[::1]/                       ← 瀏覽本機 IPv6 網站</div>
                 <li><strong>錯誤訊息</strong>：3 目的不可達、4 來源抑制、5 重新導向、11 逾時、12 參數問題。</li>
                 <li>錯誤訊息會夾帶<strong>原封包的 IP 標頭 ＋ 64 位元原始資料</strong>，讓來源端知道是哪個封包出錯。</li>
             </ul>
-        </div>
-
-        <div class="crypto-card">
-            <h3 class="crypto-card-title">12-1 / 12-4 資訊安全目標與資料加密三要件</h3>
-
-            <ul class="crypto-list">
-                <li>
-                    <strong>私密性（<code>Confidentiality</code>）</strong>：確保資料只有合法收件人看得懂，即使在網路傳輸中被攔截竊聽，未授權者看到的也只是一堆亂碼。
-                </li>
-                <li>
-                    <strong>完整性（<code>Integrity</code>）</strong>：確保資料在傳輸過程中<strong>沒有被竄改、刪減或損毀</strong>，接收端收到的內容與傳送端寄出時完全一致。
-                </li>
-                <li>
-                    <strong>不可否認性（<code>Non-Repudiation</code>）</strong>：確保發送者事後無法賴帳否認「這不是我傳的」，實務上常搭配數位簽章驗證身分。
-                </li>
-            </ul>
-
-            <h4 class="crypto-subtitle">圖解：明文、密文與加解密流程</h4>
-            <div class="crypto-diagram-box">
-                <div class="crypto-flow-nodes">
-                    <span class="node">明文 (Plaintext)</span>
-                    <span class="arrow">→</span>
-                    <span class="node crypto-blue">加密 (Encryption)</span>
-                    <span class="arrow">→</span>
-                    <span class="node crypto-cipher">密文 (Ciphertext)</span>
-                    <span class="arrow">→</span>
-                    <span class="node crypto-purple">解密 (Decryption)</span>
-                    <span class="arrow">→</span>
-                    <span class="node">明文 (Plaintext)</span>
-                </div>
-            </div>
-            <p class="crypto-caption">
-                圖：傳送端將原始可讀的「明文」加密成亂碼「密文」傳輸，接收端收到後再解密還原回明文。
-            </p>
-
-            <h4 class="crypto-subtitle">必考辨析：資料加密三要件 vs. 資訊安全 CIA 三要素</h4>
-            <div class="crypto-table-wrap">
-                <table class="crypto-table">
-                    <thead>
-                        <tr>
-                            <th>概念分類</th>
-                            <th>三項內容（中英文）</th>
-                            <th>差異與考試重點</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>資料加密三要件</strong><br>（Ch12 12.4，本次申論重點）</td>
-                            <td>
-                                <strong>私密性</strong>（<code>Confidentiality</code>）<br>
-                                <strong>完整性</strong>（<code>Integrity</code>）<br>
-                                <strong>不可否認性</strong>（<code>Non-Repudiation</code>）
-                            </td>
-                            <td>著重於<strong>資料傳輸加密與身分認證</strong>；第三項是「<strong>不可否認性</strong>」（防發送者賴帳）。</td>
-                        </tr>
-                        <tr>
-                            <td><strong>資訊安全三要素 CIA</strong><br>（Ch12 12.1 紅字重點）</td>
-                            <td>
-                                <strong>機密性</strong>（<code>Confidentiality</code>）<br>
-                                <strong>完整性</strong>（<code>Integrity</code>）<br>
-                                <strong>可用性</strong>（<code>Availability</code>）
-                            </td>
-                            <td>著重於<strong>整體資訊系統安全目標</strong>；第三項是「<strong>可用性</strong>」（防資源中斷／DoS，系統隨時可用）。</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <div class="cipher-card">
-            <h3 class="cipher-card-title">12-4 秘密金鑰 vs. 公開金鑰密碼系統</h3>
-
-            <ul class="cipher-list">
-                <li>
-                    <strong>秘密金鑰密碼系統（對稱式）</strong>：運算簡單、<strong>處理速度較快</strong>。對不同對象通訊不能共用同一把金鑰，每兩人需一把專屬金鑰，<code>n</code> 個使用者共需 <code>C(n, 2) = n(n - 1) / 2</code> 把金鑰；最大難題是「<strong>如何安全交付金鑰</strong>」。
-                </li>
-                <li>
-                    <strong>公開金鑰密碼系統（非對稱式）</strong>：加密與解密金鑰<strong>不同</strong>，每人保有<strong>公鑰（<code>Public Key</code>）</strong>與<strong>私鑰（<code>Private Key</code>）</strong>兩把金鑰，<code>n</code> 個使用者共需 <code>2n</code> 把金鑰。
-                </li>
-                <li>
-                    <strong>公開金鑰運作特性</strong>：所有人皆可用公鑰加密，但<strong>無法以公鑰解密</strong>（必須用私鑰解密）。公鑰本來就要公開，因此<strong>傳送沒有安全顧慮</strong>，金鑰管理負擔減輕很多。
-                </li>
-                <li>
-                    <strong>公開金鑰缺點</strong>：<strong>計算複雜</strong>，若用來進行大量資料加解密，<strong>系統負擔大</strong>。
-                </li>
-            </ul>
-
-            <!-- 考試必背：常見系統名單 -->
-            <div class="cipher-exam-box">
-                <div class="cipher-exam-title">考試必背：常見密碼系統有哪些？（依課本講義整理）</div>
-                <div class="cipher-exam-grid">
-                    <div class="cipher-exam-item secret">
-                        <span class="exam-badge">秘密金鑰系統</span>
-                        <div class="exam-tags">
-                            <code>DES</code>
-                            <code>FEAL</code>
-                            <code>IDEA</code>
-                            <code>SKIPJACK</code>
-                        </div>
-                    </div>
-                    <div class="cipher-exam-item public">
-                        <span class="exam-badge">公開金鑰系統</span>
-                        <div class="exam-tags">
-                            <code>RSA</code>
-                            <code>DSA</code>
-                            <code>SHA</code>
-                        </div>
-                        <div class="sha-note">※ <code>SHA</code>（課本列於此，但實務為雜湊函數，填充題建議優先填 <strong>RSA、DSA</strong>）</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 圖一：秘密金鑰密碼系統（繪圖必考） -->
-            <h4 class="cipher-subtitle">圖解 1：秘密金鑰密碼系統加解密流程（繪圖必考）</h4>
-            <div class="cipher-svg-wrap">
-                <svg viewBox="0 0 760 245" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="秘密金鑰密碼系統加解密流程圖">
-                    <defs>
-                        <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
-                        </marker>
-                    </defs>
-
-                    <!-- 上方金鑰關係連線：相同 -->
-                    <path d="M 190 52 L 190 22 L 305 22" fill="none" stroke="#ef4444" stroke-width="1.8" marker-start="url(#arrow-red)" />
-                    <path d="M 455 22 L 570 22 L 570 52" fill="none" stroke="#ef4444" stroke-width="1.8" marker-end="url(#arrow-red)" />
-                    <text x="380" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">相同</text>
-                    <text x="380" y="38" text-anchor="middle" font-size="12" fill="#64748b">（如何安全交付？）</text>
-
-                    <!-- 左側：加密金鑰（紫色） -->
-                    <g transform="translate(178, 58)">
-                        <circle cx="12" cy="12" r="10" fill="#a855f7" stroke="#6b21a8" stroke-width="1.5" />
-                        <circle cx="12" cy="10" r="3" fill="#ffffff" />
-                        <rect x="9" y="22" width="6" height="24" rx="1" fill="#a855f7" stroke="#6b21a8" stroke-width="1.2" />
-                        <rect x="15" y="32" width="5" height="3" fill="#a855f7" />
-                        <rect x="15" y="39" width="6" height="3" fill="#a855f7" />
-                    </g>
-                    <text x="208" y="82" font-size="13" font-weight="600" fill="#7e22ce">加密金鑰</text>
-
-                    <!-- 右側：解密金鑰（同為紫色，代表相同金鑰） -->
-                    <g transform="translate(558, 58)">
-                        <circle cx="12" cy="12" r="10" fill="#a855f7" stroke="#6b21a8" stroke-width="1.5" />
-                        <circle cx="12" cy="10" r="3" fill="#ffffff" />
-                        <rect x="9" y="22" width="6" height="24" rx="1" fill="#a855f7" stroke="#6b21a8" stroke-width="1.2" />
-                        <rect x="15" y="32" width="5" height="3" fill="#a855f7" />
-                        <rect x="15" y="39" width="6" height="3" fill="#a855f7" />
-                    </g>
-                    <text x="588" y="82" font-size="13" font-weight="600" fill="#7e22ce">解密金鑰</text>
-
-                    <!-- 發送端(A) 主流程 -->
-                    <rect x="35" y="115" width="90" height="44" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
-                    <text x="80" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#9d174d">明文</text>
-
-                    <!-- 加密箭頭 -->
-                    <polygon points="135,127 215,127 215,117 240,137 215,157 215,147 135,147" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
-                    <text x="182" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">加密</text>
-
-                    <rect x="250" y="115" width="90" height="44" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5" />
-                    <text x="295" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#115e59">密文</text>
-
-                    <!-- 中間：傳送閃電箭頭 -->
-                    <text x="380" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">傳送</text>
-                    <polyline points="348,137 372,137 366,147 394,132 388,142 410,142" fill="none" stroke="#ef4444" stroke-width="2.2" marker-end="url(#arrow-red)" />
-
-                    <!-- 接收端(B) 主流程 -->
-                    <rect x="420" y="115" width="90" height="44" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5" />
-                    <text x="465" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#115e59">密文</text>
-
-                    <!-- 解密箭頭 -->
-                    <polygon points="520,127 600,127 600,117 625,137 600,157 600,147 520,147" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5" />
-                    <text x="567" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#c2410c">解密</text>
-
-                    <rect x="635" y="115" width="90" height="44" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
-                    <text x="680" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#9d174d">明文</text>
-
-                    <!-- 底部大括號：發送端(A) 與 接收端(B) -->
-                    <path d="M 40 172 Q 40 188 115 188 L 165 188 Q 187 188 187 202 Q 187 188 210 188 L 260 188 Q 335 188 335 172" fill="none" stroke="#64748b" stroke-width="1.6" />
-                    <text x="187" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">發送端 (A)</text>
-
-                    <path d="M 425 172 Q 425 188 500 188 L 550 188 Q 572 188 572 202 Q 572 188 595 188 L 645 188 Q 720 188 720 172" fill="none" stroke="#64748b" stroke-width="1.6" />
-                    <text x="572" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">接收端 (B)</text>
-                </svg>
-            </div>
-            <p class="cipher-caption">
-                圖 1 繪圖重點：兩把金鑰必須標註「<strong>相同</strong>（如何安全交付？）」，其餘流程為：發送端(A) 明文 → 加密 → 密文 → 傳送 → 接收端(B) 密文 → 解密 → 明文。
-            </p>
-
-            <!-- 圖二：公開金鑰密碼系統（繪圖必考） -->
-            <h4 class="cipher-subtitle">圖解 2：公開金鑰密碼系統加解密流程（繪圖必考）</h4>
-            <div class="cipher-svg-wrap">
-                <svg viewBox="0 0 760 245" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="公開金鑰密碼系統加解密流程圖">
-                    <defs>
-                        <marker id="arrow-red-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
-                        </marker>
-                    </defs>
-
-                    <!-- 上方金鑰關係連線：不同 -->
-                    <path d="M 190 52 L 190 22 L 345 22" fill="none" stroke="#ef4444" stroke-width="1.8" marker-start="url(#arrow-red-2)" />
-                    <path d="M 415 22 L 570 22 L 570 52" fill="none" stroke="#ef4444" stroke-width="1.8" marker-end="url(#arrow-red-2)" />
-                    <text x="380" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">不同</text>
-
-                    <!-- 左側：加密金鑰（紫色，公鑰） -->
-                    <g transform="translate(178, 58)">
-                        <circle cx="12" cy="12" r="10" fill="#a855f7" stroke="#6b21a8" stroke-width="1.5" />
-                        <circle cx="12" cy="10" r="3" fill="#ffffff" />
-                        <rect x="9" y="22" width="6" height="24" rx="1" fill="#a855f7" stroke="#6b21a8" stroke-width="1.2" />
-                        <rect x="15" y="32" width="5" height="3" fill="#a855f7" />
-                        <rect x="15" y="39" width="6" height="3" fill="#a855f7" />
-                    </g>
-                    <text x="208" y="77" font-size="13" font-weight="600" fill="#7e22ce">加密金鑰</text>
-                    <text x="208" y="94" font-size="11.5" fill="#64748b">(B 的公鑰)</text>
-
-                    <!-- 右側：解密金鑰（金色，私鑰，代表不同金鑰） -->
-                    <g transform="translate(558, 58)">
-                        <circle cx="12" cy="12" r="10" fill="#facc15" stroke="#a16207" stroke-width="1.5" />
-                        <circle cx="12" cy="10" r="3" fill="#ffffff" />
-                        <rect x="9" y="22" width="6" height="24" rx="1" fill="#facc15" stroke="#a16207" stroke-width="1.2" />
-                        <rect x="15" y="32" width="5" height="3" fill="#facc15" />
-                        <rect x="15" y="39" width="6" height="3" fill="#facc15" />
-                    </g>
-                    <text x="588" y="77" font-size="13" font-weight="600" fill="#a16207">解密金鑰</text>
-                    <text x="588" y="94" font-size="11.5" fill="#64748b">(B 的私鑰)</text>
-
-                    <!-- 發送端(A) 主流程 -->
-                    <rect x="35" y="115" width="90" height="44" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
-                    <text x="80" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#9d174d">明文</text>
-
-                    <!-- 加密箭頭 -->
-                    <polygon points="135,127 215,127 215,117 240,137 215,157 215,147 135,147" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
-                    <text x="182" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">加密</text>
-
-                    <rect x="250" y="115" width="90" height="44" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5" />
-                    <text x="295" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#115e59">密文</text>
-
-                    <!-- 中間：傳送閃電箭頭 -->
-                    <text x="380" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">傳送</text>
-                    <polyline points="348,137 372,137 366,147 394,132 388,142 410,142" fill="none" stroke="#ef4444" stroke-width="2.2" marker-end="url(#arrow-red-2)" />
-
-                    <!-- 接收端(B) 主流程 -->
-                    <rect x="420" y="115" width="90" height="44" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5" />
-                    <text x="465" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#115e59">密文</text>
-
-                    <!-- 解密箭頭 -->
-                    <polygon points="520,127 600,127 600,117 625,137 600,157 600,147 520,147" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5" />
-                    <text x="567" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#c2410c">解密</text>
-
-                    <rect x="635" y="115" width="90" height="44" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
-                    <text x="680" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#9d174d">明文</text>
-
-                    <!-- 底部大括號：發送端(A) 與 接收端(B) -->
-                    <path d="M 40 172 Q 40 188 115 188 L 165 188 Q 187 188 187 202 Q 187 188 210 188 L 260 188 Q 335 188 335 172" fill="none" stroke="#64748b" stroke-width="1.6" />
-                    <text x="187" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">發送端 (A)</text>
-
-                    <path d="M 425 172 Q 425 188 500 188 L 550 188 Q 572 188 572 202 Q 572 188 595 188 L 645 188 Q 720 188 720 172" fill="none" stroke="#64748b" stroke-width="1.6" />
-                    <text x="572" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">接收端 (B)</text>
-                </svg>
-            </div>
-            <p class="cipher-caption">
-                圖 2 繪圖重點：兩把金鑰必須標註「<strong>不同</strong>」，且加密使用<strong>公鑰（B 的公鑰）</strong>、解密使用<strong>私鑰（B 的私鑰）</strong>。
-            </p>
-
-            <h4 class="cipher-subtitle">重點比較表（考試必背）</h4>
-            <div class="cipher-table-wrap">
-                <table class="cipher-table">
-                    <thead>
-                        <tr>
-                            <th>比較項目</th>
-                            <th>秘密金鑰密碼系統 (Secret Key)</th>
-                            <th>公開金鑰密碼系統 (Public Key)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>加解密金鑰</strong></td>
-                            <td><strong>相同</strong>（同一把金鑰）</td>
-                            <td><strong>不同</strong>（公鑰加密、私鑰解密；無法以公鑰解密）</td>
-                        </tr>
-                        <tr>
-                            <td><strong>n 人所需金鑰數</strong></td>
-                            <td><code>n(n - 1) / 2</code> 把（管理困難）</td>
-                            <td><code>2n</code> 把（管理負擔減輕很多）</td>
-                        </tr>
-                        <tr>
-                            <td><strong>運算速度 / 負擔</strong></td>
-                            <td>運算簡單、<strong>處理速度較快</strong></td>
-                            <td><strong>計算複雜</strong>、大量資料加解密時<strong>系統負擔大</strong></td>
-                        </tr>
-                        <tr>
-                            <td><strong>金鑰傳送安全</strong></td>
-                            <td>須解決「如何安全交付金鑰」</td>
-                            <td>公鑰本來就要公開，<strong>傳送無安全顧慮</strong></td>
-                        </tr>
-                        <tr>
-                            <td><strong>常見系統（必考）</strong></td>
-                            <td><code>DES</code>、<code>FEAL</code>、<code>IDEA</code>、<code>SKIPJACK</code></td>
-                            <td><code>RSA</code>、<code>DSA</code>、<code>SHA</code><br><span class="sha-inline-note">（課本列於此，但實務為雜湊函數，填充題建議優先填 <strong>RSA、DSA</strong>）</span></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <div class="hash-card">
-            <h3 class="hash-card-title">12-5 雜湊函數（Hash Function）運作過程與重點</h3>
-
-            <ul class="hash-list">
-                <li>
-                    <strong>運作方式</strong>：傳送端將「原始訊息 <code>M</code>」與計算出的「雜湊值 <code>H</code>」<strong>一起送出</strong>。
-                </li>
-                <li>
-                    <strong>完整性驗證</strong>：接收端收到後，以<strong>相同的雜湊函數</strong>重新計算收到訊息 <code>M'</code> 的雜湊值 <code>H''</code>，並與收到的 <code>H'</code> 進行比對：
-                    <ul>
-                        <li>若 <code>H' = H''</code>（相同）：代表訊息<strong>正確</strong>、未被更動。</li>
-                        <li>若 <code>H' ≠ H''</code>（不同）：代表訊息在傳輸過程中<strong>遭到干擾、破壞或篡改</strong>，直接<strong>捨棄</strong>。</li>
-                    </ul>
-                </li>
-                <li>
-                    <strong>極高靈敏度</strong>：良好的雜湊函數演算法具有極高靈敏度（原始訊息只要改動一個字元，產出的雜湊值就會完全不同）。
-                </li>
-                <li>
-                    <strong>碰撞機率</strong>：雜湊值的<strong>位元數愈多</strong>，雜湊值重覆（碰撞）的機率就<strong>愈低</strong>，安全性越高。
-                </li>
-            </ul>
-
-            <!-- 考試必背（紅筆圈選重點） -->
-            <div class="hash-exam-box">
-                <div class="hash-exam-title">考試必背：常見雜湊函數演算法（投影片紅筆重點）</div>
-                <div class="hash-exam-tags">
-                    <code>MD4</code>
-                    <code>MD5</code>
-                    <code>SHA</code>
-                </div>
-            </div>
-
-            <!-- SVG 運作流程圖（繪圖必考） -->
-            <h4 class="hash-subtitle">圖解：雜湊函數運作過程（繪圖必考）</h4>
-            <div class="hash-svg-wrap">
-                <svg viewBox="0 0 760 285" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="雜湊函數運作過程流程圖">
-                    <defs>
-                        <marker id="hash-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
-                        </marker>
-                    </defs>
-
-                    <!-- ===== 左側：傳送端 A ===== -->
-                    <rect x="25" y="25" width="88" height="38" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
-                    <text x="69" y="49" text-anchor="middle" font-size="14" font-weight="700" fill="#9d174d">訊息 M</text>
-
-                    <text x="133" y="51" text-anchor="middle" font-size="22" font-weight="700" fill="#dc2626">+</text>
-
-                    <rect x="155" y="25" width="106" height="38" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
-                    <text x="208" y="49" text-anchor="middle" font-size="14" font-weight="700" fill="#854d0e">雜湊值 H</text>
-
-                    <!-- M 往下進入 Hash 漏斗 -->
-                    <line x1="69" y1="63" x2="69" y2="96" stroke="#ef4444" stroke-width="1.8" marker-end="url(#hash-arrow-red)" />
-
-                    <!-- 左側 Hash 漏斗 -->
-                    <g transform="translate(39, 102)">
-                        <polygon points="0,8 60,8 42,58 18,58" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5" />
-                        <ellipse cx="30" cy="8" rx="30" ry="7" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5" />
-                        <text x="30" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Hash</text>
-                    </g>
-
-                    <!-- 漏斗輸出到 雜湊值 H -->
-                    <polyline points="69,162 69,185 208,185 208,68" fill="none" stroke="#ef4444" stroke-width="1.8" marker-end="url(#hash-arrow-red)" />
-
-                    <!-- 底部大括號 A -->
-                    <path d="M 25 232 Q 25 246 90 246 L 122 246 Q 143 246 143 258 Q 143 246 164 246 L 196 246 Q 261 246 261 232" fill="none" stroke="#64748b" stroke-width="1.6" />
-                    <text x="143" y="278" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">A（傳送端）</text>
-
-                    <!-- ===== 中間：傳送閃電箭頭 ===== -->
-                    <text x="322" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">傳送</text>
-                    <polyline points="274,47 308,47 301,57 338,41 331,51 364,51" fill="none" stroke="#ef4444" stroke-width="2.2" marker-end="url(#hash-arrow-red)" />
-
-                    <!-- ===== 右側：接收端 B ===== -->
-                    <rect x="378" y="25" width="90" height="38" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
-                    <text x="423" y="49" text-anchor="middle" font-size="14" font-weight="700" fill="#9d174d">訊息 M'</text>
-
-                    <text x="490" y="51" text-anchor="middle" font-size="22" font-weight="700" fill="#dc2626">+</text>
-
-                    <rect x="514" y="25" width="110" height="38" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
-                    <text x="569" y="49" text-anchor="middle" font-size="14" font-weight="700" fill="#854d0e">雜湊值 H'</text>
-
-                    <!-- M' 往下進入 Hash 漏斗 -->
-                    <line x1="423" y1="63" x2="423" y2="96" stroke="#ef4444" stroke-width="1.8" marker-end="url(#hash-arrow-red)" />
-
-                    <!-- 右側 Hash 漏斗 -->
-                    <g transform="translate(393, 102)">
-                        <polygon points="0,8 60,8 42,58 18,58" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5" />
-                        <ellipse cx="30" cy="8" rx="30" ry="7" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5" />
-                        <text x="30" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Hash</text>
-                    </g>
-
-                    <!-- 漏斗輸出到 雜湊值 H'' -->
-                    <line x1="423" y1="160" x2="423" y2="182" stroke="#ef4444" stroke-width="1.8" marker-end="url(#hash-arrow-red)" />
-
-                    <rect x="370" y="187" width="106" height="36" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
-                    <text x="423" y="210" text-anchor="middle" font-size="14" font-weight="700" fill="#9d174d">雜湊值 H''</text>
-
-                    <!-- H'' 往右進入菱形比對 -->
-                    <line x1="476" y1="205" x2="516" y2="205" stroke="#ef4444" stroke-width="1.8" marker-end="url(#hash-arrow-red)" />
-
-                    <!-- H' 往下進入菱形比對 -->
-                    <line x1="569" y1="63" x2="569" y2="171" stroke="#ef4444" stroke-width="1.8" marker-end="url(#hash-arrow-red)" />
-
-                    <!-- 判斷菱形：H' = H'' ? -->
-                    <polygon points="569,176 618,205 569,234 520,205" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
-                    <text x="569" y="203" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">H' = H''</text>
-                    <text x="569" y="220" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">?</text>
-
-                    <!-- No -> 捨棄 -->
-                    <line x1="618" y1="205" x2="665" y2="205" stroke="#ef4444" stroke-width="1.8" marker-end="url(#hash-arrow-red)" />
-                    <text x="640" y="197" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">No</text>
-                    <rect x="672" y="188" width="60" height="34" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" />
-                    <text x="702" y="210" text-anchor="middle" font-size="14" font-weight="700" fill="#991b1b">捨棄</text>
-
-                    <!-- Yes -> 正確 -->
-                    <line x1="569" y1="234" x2="569" y2="252" stroke="#16a34a" stroke-width="1.8" marker-end="url(#hash-arrow-red)" />
-                    <text x="588" y="246" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">Yes</text>
-                    <text x="569" y="274" text-anchor="middle" font-size="15" font-weight="700" fill="#15803d">正確</text>
-
-                    <!-- 底部大括號 B -->
-                    <path d="M 378 232 Q 378 246 438 246 L 478 246 Q 498 246 498 258 Q 498 246 518 246 L 540 246" fill="none" stroke="#64748b" stroke-width="1.6" />
-                    <text x="498" y="278" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">B（接收端）</text>
-                </svg>
-            </div>
-            <p class="hash-caption">
-                圖：傳送端 A 將 <code>M</code> 經 Hash 算出 <code>H</code> 後一併送出；接收端 B 將收到的 <code>M'</code> 再算一次得到 <code>H''</code>，比對 <code>H' = H''</code> 即可判斷資料是否完整無誤。
-            </p>
-        </div>
-
-        <div class="dual-card">
-            <h3 class="dual-card-title">12-6 (c) 金鑰系統（雙重加解密）：同時兼顧私密性與不可否認性</h3>
-
-            <ul class="dual-list">
-                <li>
-                    <strong>核心目的</strong>：結合「私密性（用對方公鑰加密）」與「不可否認性（用自己私鑰加密）」兩種方式，讓傳輸的資料<strong>既安全保密，發送者又無法賴帳</strong>。
-                </li>
-                <li>
-                    <strong>缺點</strong>：因為整份文件要經過兩次非對稱加解密，導致<strong>計算複雜，傳輸負擔重</strong>。
-                </li>
-                <li>
-                    <strong>金鑰順序口訣（剝洋蔥原則）</strong>：<strong>先鎖的最後解、後鎖的最先解</strong>。
-                    <ul>
-                        <li>發送端 A 加密順序：先用 <code>B 的公鑰</code>（保私密性）→ 再用 <code>A 的私鑰</code>（保不可否認性）。</li>
-                        <li>接收端 B 解密順序：先用 <code>A 的公鑰</code>（驗明是 A 傳的）→ 再用 <code>B 的私鑰</code>（解開看內容）。</li>
-                    </ul>
-                </li>
-            </ul>
-
-            <h4 class="dual-subtitle">圖解 (c)：雙重加解密運作流程（繪圖必考）</h4>
-            <div class="dual-svg-wrap">
-                <svg viewBox="0 0 820 225" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="雙重加解密金鑰系統運作流程圖">
-                    <defs>
-                        <marker id="dual-arrow-red-f115" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
-                        </marker>
-                    </defs>
-
-                    <g transform="translate(106, 22)">
-                        <circle cx="10" cy="10" r="8.5" fill="#a855f7" stroke="#6b21a8" stroke-width="1.4" />
-                        <circle cx="10" cy="8.5" r="2.5" fill="#ffffff" />
-                        <rect x="7.5" y="18.5" width="5" height="22" rx="1" fill="#a855f7" stroke="#6b21a8" stroke-width="1.1" />
-                        <rect x="12.5" y="28" width="4.5" height="2.6" fill="#a855f7" />
-                        <rect x="12.5" y="34" width="5.5" height="2.6" fill="#a855f7" />
-                    </g>
-                    <text x="130" y="46" font-size="12" font-weight="700" fill="#7e22ce">B 的公鑰</text>
-
-                    <g transform="translate(248, 22)">
-                        <circle cx="10" cy="10" r="8.5" fill="#facc15" stroke="#a16207" stroke-width="1.4" />
-                        <circle cx="10" cy="8.5" r="2.5" fill="#ffffff" />
-                        <rect x="7.5" y="18.5" width="5" height="22" rx="1" fill="#facc15" stroke="#a16207" stroke-width="1.1" />
-                        <rect x="12.5" y="28" width="4.5" height="2.6" fill="#facc15" />
-                        <rect x="12.5" y="34" width="5.5" height="2.6" fill="#facc15" />
-                    </g>
-                    <text x="272" y="46" font-size="12" font-weight="700" fill="#a16207">A 的私鑰</text>
-
-                    <rect x="15" y="82" width="60" height="36" rx="5" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
-                    <text x="45" y="105" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9d174d">明文</text>
-
-                    <polygon points="82,91 132,91 132,83 150,100 132,117 132,109 82,109" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" />
-                    <text x="112" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">加密</text>
-
-                    <rect x="156" y="82" width="60" height="36" rx="5" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5" />
-                    <text x="186" y="105" text-anchor="middle" font-size="13.5" font-weight="700" fill="#115e59">密文</text>
-
-                    <polygon points="223,91 273,91 273,83 291,100 273,117 273,109 223,109" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" />
-                    <text x="253" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">加密</text>
-
-                    <polygon points="308,82 350,82 362,100 350,118 308,118 296,100" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" />
-                    <text x="329" y="105" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0369a1">密文</text>
-
-                    <path d="M 20 138 Q 20 154 90 154 L 165 154 Q 188 154 188 168 Q 188 154 211 154 L 286 154 Q 356 154 356 138" fill="none" stroke="#64748b" stroke-width="1.5" />
-                    <text x="188" y="192" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">A（發送端）</text>
-
-                    <text x="410" y="86" text-anchor="middle" font-size="12.5" font-weight="700" fill="#dc2626">傳送</text>
-                    <polyline points="370,100 398,100 392,110 424,94 418,104 446,104" fill="none" stroke="#ef4444" stroke-width="2.2" marker-end="url(#dual-arrow-red-f115)" />
-
-                    <g transform="translate(550, 22)">
-                        <circle cx="10" cy="10" r="8.5" fill="#a855f7" stroke="#6b21a8" stroke-width="1.4" />
-                        <circle cx="10" cy="8.5" r="2.5" fill="#ffffff" />
-                        <rect x="7.5" y="18.5" width="5" height="22" rx="1" fill="#a855f7" stroke="#6b21a8" stroke-width="1.1" />
-                        <rect x="12.5" y="28" width="4.5" height="2.6" fill="#a855f7" />
-                        <rect x="12.5" y="34" width="5.5" height="2.6" fill="#a855f7" />
-                    </g>
-                    <text x="574" y="46" font-size="12" font-weight="700" fill="#7e22ce">A 的公鑰</text>
-
-                    <g transform="translate(692, 22)">
-                        <circle cx="10" cy="10" r="8.5" fill="#facc15" stroke="#a16207" stroke-width="1.4" />
-                        <circle cx="10" cy="8.5" r="2.5" fill="#ffffff" />
-                        <rect x="7.5" y="18.5" width="5" height="22" rx="1" fill="#facc15" stroke="#a16207" stroke-width="1.1" />
-                        <rect x="12.5" y="28" width="4.5" height="2.6" fill="#facc15" />
-                        <rect x="12.5" y="34" width="5.5" height="2.6" fill="#facc15" />
-                    </g>
-                    <text x="716" y="46" font-size="12" font-weight="700" fill="#a16207">B 的私鑰</text>
-
-                    <polygon points="468,82 510,82 522,100 510,118 468,118 456,100" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" />
-                    <text x="489" y="105" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0369a1">密文</text>
-
-                    <polygon points="529,91 579,91 579,83 597,100 579,117 579,109 529,109" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" />
-                    <text x="559" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#c2410c">解密</text>
-
-                    <rect x="603" y="82" width="60" height="36" rx="5" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5" />
-                    <text x="633" y="105" text-anchor="middle" font-size="13.5" font-weight="700" fill="#115e59">密文</text>
-
-                    <polygon points="670,91 720,91 720,83 738,100 720,117 720,109 670,109" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" />
-                    <text x="700" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#c2410c">解密</text>
-
-                    <rect x="744" y="82" width="60" height="36" rx="5" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
-                    <text x="774" y="105" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9d174d">明文</text>
-
-                    <path d="M 462 138 Q 462 154 532 154 L 607 154 Q 630 154 630 168 Q 630 154 653 154 L 728 154 Q 798 154 798 138" fill="none" stroke="#64748b" stroke-width="1.5" />
-                    <text x="630" y="192" text-anchor="middle" font-size="15" font-weight="700" fill="#b91c1c">B（接收端）</text>
-                </svg>
-            </div>
-            <p class="dual-caption">
-                圖：發送端 A 依序使用「<code>B 的公鑰</code> → <code>A 的私鑰</code>」進行雙重加密；接收端 B 則依序使用「<code>A 的公鑰</code> → <code>B 的私鑰</code>」進行雙重解密。
-            </p>
-        </div>
-
-        <div class="sig-card">
-            <h3 class="sig-card-title">12-6 數位簽章（Digital Signature）運作過程與重點</h3>
-
-            <ul class="sig-list">
-                <li>
-                    <strong>核心組成</strong>：將<strong>雜湊函數（<code>Hash</code>）</strong>與<strong>公開金鑰密碼系統</strong>一起配合使用。
-                </li>
-                <li>
-                    <strong>簽章產生方式</strong>：發送者（A）先以雜湊函數計算訊息的雜湊值 <code>H</code>，再用<strong>自己的私鑰（<code>A 的私鑰</code>）</strong>對該雜湊值加密，產生<strong>數位簽章 <code>S</code></strong>。
-                    <ul>
-                        <li>以發送者私鑰加密：用來<strong>證明發送者身分</strong>。</li>
-                        <li>僅對固定長度的雜湊值加密：<strong>運算簡單</strong>、速度快（不需要加密整份文件）。</li>
-                    </ul>
-                </li>
-                <li>
-                    <strong>驗證方式</strong>：接收端（B）收到後，將數位簽章 <code>S'</code> 以<strong>發送者的公鑰（<code>A 的公鑰</code>）</strong>解密還原出 <code>H'</code>，再與自己重算的 <code>H''</code> 比對，藉此確保訊息的<strong>完整性</strong>及<strong>不可否認性</strong>。
-                </li>
-            </ul>
-
-            <!-- 考試必背陷阱提醒 -->
-            <div class="sig-exam-box">
-                <div class="sig-exam-title">考試必考陷阱：數位簽章與三大加密要件的關係</div>
-                <ul class="sig-exam-list">
-                    <li>✅ <strong>可確保</strong>：<strong>完整性（Integrity）</strong>、<strong>不可否認性（Non-Repudiation）</strong>。</li>
-                    <li>❌ <strong>不確保</strong>：<strong>私密性（Confidentiality）</strong> — 因為原始訊息 <code>M</code> <strong>仍是以明文傳送</strong>！若要確保私密性，必須再額外運用加密法對訊息本身加密。</li>
-                </ul>
-            </div>
-
-            <!-- SVG 數位簽章流程圖（繪圖必考） -->
-            <h4 class="sig-subtitle">圖解：數位簽章運作流程（繪圖必考）</h4>
-            <div class="sig-svg-wrap">
-                <svg viewBox="0 0 780 315" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="數位簽章運作流程圖">
-                    <defs>
-                        <marker id="sig-arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
-                        </marker>
-                        <marker id="sig-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
-                        </marker>
-                    </defs>
-
-                    <!-- ===== 左側：發送端 A ===== -->
-                    <rect x="24" y="20" width="88" height="38" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
-                    <text x="68" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#9d174d">訊息 M</text>
-
-                    <text x="134" y="46" text-anchor="middle" font-size="22" font-weight="700" fill="#dc2626">+</text>
-
-                    <rect x="156" y="20" width="114" height="38" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
-                    <text x="213" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#854d0e">數位簽章 S</text>
-
-                    <!-- M 往下進 Hash 漏斗 -->
-                    <line x1="68" y1="58" x2="68" y2="90" stroke="#334155" stroke-width="1.8" marker-end="url(#sig-arrow-dark)" />
-
-                    <!-- 左側 Hash 漏斗 -->
-                    <g transform="translate(38, 96)">
-                        <polygon points="0,8 60,8 42,58 18,58" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5" />
-                        <ellipse cx="30" cy="8" rx="30" ry="7" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5" />
-                        <text x="30" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Hash</text>
-                    </g>
-
-                    <!-- Hash 往下輸出 雜湊值 H -->
-                    <line x1="68" y1="156" x2="68" y2="188" stroke="#334155" stroke-width="1.8" marker-end="url(#sig-arrow-dark)" />
-                    <rect x="20" y="194" width="96" height="36" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
-                    <text x="68" y="217" text-anchor="middle" font-size="14" font-weight="700" fill="#9d174d">雜湊值 H</text>
-
-                    <!-- L 型加密粗箭頭（H -> 數位簽章 S） -->
-                    <polygon points="124,202 200,202 200,82 188,82 213,62 238,82 226,82 226,222 124,222" fill="#fed7aa" stroke="#ea580c" stroke-width="1.4" />
-                    <text x="213" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">加</text>
-                    <text x="213" y="156" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">密</text>
-
-                    <!-- A 的私鑰（金色） -->
-                    <g transform="translate(244, 120)">
-                        <circle cx="10" cy="10" r="8.5" fill="#facc15" stroke="#a16207" stroke-width="1.4" />
-                        <circle cx="10" cy="8.5" r="2.5" fill="#ffffff" />
-                        <rect x="7.5" y="18.5" width="5" height="22" rx="1" fill="#facc15" stroke="#a16207" stroke-width="1.1" />
-                        <rect x="12.5" y="28" width="4.5" height="2.6" fill="#facc15" />
-                        <rect x="12.5" y="34" width="5.5" height="2.6" fill="#facc15" />
-                    </g>
-                    <text x="268" y="144" font-size="12" font-weight="700" fill="#a16207">A 的私鑰</text>
-
-                    <!-- 底部大括號 A -->
-                    <path d="M 24 256 Q 24 270 90 270 L 130 270 Q 152 270 152 282 Q 152 270 174 270 L 214 270 Q 280 270 280 256" fill="none" stroke="#64748b" stroke-width="1.6" />
-                    <text x="152" y="304" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">A（發送端）</text>
-
-                    <!-- ===== 中間：傳送閃電箭頭 ===== -->
-                    <text x="330" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">傳送</text>
-                    <polyline points="282,42 316,42 309,52 346,36 339,46 372,46" fill="none" stroke="#ef4444" stroke-width="2.2" marker-end="url(#sig-arrow-red)" />
-
-                    <!-- ===== 右側：接收端 B ===== -->
-                    <rect x="386" y="20" width="90" height="38" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
-                    <text x="431" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#9d174d">訊息 M'</text>
-
-                    <text x="498" y="46" text-anchor="middle" font-size="22" font-weight="700" fill="#dc2626">+</text>
-
-                    <rect x="520" y="20" width="118" height="38" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
-                    <text x="579" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#854d0e">數位簽章 S'</text>
-
-                    <!-- M' 往下進 Hash 漏斗 -->
-                    <line x1="431" y1="58" x2="431" y2="90" stroke="#334155" stroke-width="1.8" marker-end="url(#sig-arrow-dark)" />
-
-                    <!-- 右側 Hash 漏斗 -->
-                    <g transform="translate(401, 96)">
-                        <polygon points="0,8 60,8 42,58 18,58" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5" />
-                        <ellipse cx="30" cy="8" rx="30" ry="7" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5" />
-                        <text x="30" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Hash</text>
-                    </g>
-
-                    <!-- Hash 往下輸出 雜湊值 H'' -->
-                    <line x1="431" y1="156" x2="431" y2="188" stroke="#334155" stroke-width="1.8" marker-end="url(#sig-arrow-dark)" />
-                    <rect x="380" y="194" width="102" height="36" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
-                    <text x="431" y="217" text-anchor="middle" font-size="14" font-weight="700" fill="#9d174d">雜湊值 H''</text>
-
-                    <!-- S' 往下解密粗箭頭 -->
-                    <polygon points="566,64 592,64 592,106 604,106 579,124 554,106 566,106" fill="#fed7aa" stroke="#ea580c" stroke-width="1.4" />
-                    <text x="579" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c2410c">解</text>
-                    <text x="579" y="100" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c2410c">密</text>
-
-                    <!-- A 的公鑰（紫色） -->
-                    <g transform="translate(616, 68)">
-                        <circle cx="10" cy="10" r="8.5" fill="#a855f7" stroke="#6b21a8" stroke-width="1.4" />
-                        <circle cx="10" cy="8.5" r="2.5" fill="#ffffff" />
-                        <rect x="7.5" y="18.5" width="5" height="22" rx="1" fill="#a855f7" stroke="#6b21a8" stroke-width="1.1" />
-                        <rect x="12.5" y="28" width="4.5" height="2.6" fill="#a855f7" />
-                        <rect x="12.5" y="34" width="5.5" height="2.6" fill="#a855f7" />
-                    </g>
-                    <text x="640" y="92" font-size="12" font-weight="700" fill="#7e22ce">A 的公鑰</text>
-
-                    <!-- 解密後得到 雜湊值 H' -->
-                    <rect x="526" y="128" width="106" height="34" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
-                    <text x="579" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#854d0e">雜湊值 H'</text>
-
-                    <!-- H' 往下進入菱形 -->
-                    <line x1="579" y1="162" x2="579" y2="180" stroke="#334155" stroke-width="1.8" marker-end="url(#sig-arrow-dark)" />
-
-                    <!-- H'' 往右進入菱形 -->
-                    <line x1="482" y1="212" x2="526" y2="212" stroke="#334155" stroke-width="1.8" marker-end="url(#sig-arrow-dark)" />
-
-                    <!-- 判斷菱形：H' = H'' ? -->
-                    <polygon points="579,184 628,212 579,240 530,212" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
-                    <text x="579" y="210" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">H' = H''</text>
-                    <text x="579" y="226" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">?</text>
-
-                    <!-- No -> 捨棄 -->
-                    <line x1="628" y1="212" x2="676" y2="212" stroke="#334155" stroke-width="1.8" marker-end="url(#sig-arrow-dark)" />
-                    <text x="650" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">No</text>
-                    <rect x="682" y="195" width="60" height="34" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" />
-                    <text x="712" y="217" text-anchor="middle" font-size="14" font-weight="700" fill="#991b1b">捨棄</text>
-
-                    <!-- Yes -> 正確 -->
-                    <line x1="579" y1="240" x2="579" y2="262" stroke="#15803d" stroke-width="1.8" marker-end="url(#sig-arrow-dark)" />
-                    <text x="598" y="255" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">Yes</text>
-                    <text x="579" y="284" text-anchor="middle" font-size="14.5" font-weight="700" fill="#15803d">正確</text>
-
-                    <!-- 底部大括號 B -->
-                    <path d="M 386 256 Q 386 270 446 270 L 486 270 Q 506 270 506 282 Q 506 270 526 270 L 548 270" fill="none" stroke="#64748b" stroke-width="1.6" />
-                    <text x="506" y="304" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">B（接收端）</text>
-                </svg>
-            </div>
-            <p class="sig-caption">
-                圖：發送端 A 用 <code>A 的私鑰</code> 加密雜湊值 <code>H</code> 變成簽章 <code>S</code>；接收端 B 用 <code>A 的公鑰</code> 解開簽章得到 <code>H'</code>，再與 <code>M'</code> 算出的 <code>H''</code> 比對。
-            </p>
-            <div class="sig-note-box">
-                <p><strong>小筆記</strong>：數位簽章可以達到<strong>完整性（Integrity）</strong>和<strong>不可否認性（Non-Repudiation）</strong>。</p>
-                <p><span class="sig-trap-badge">陷阱</span> <strong class="sig-trap-text">不能達到私密性（Confidentiality）</strong>（原始訊息仍以明文傳送，若要保密必須另外對訊息加密）。</p>
-            </div>
         </div>
     </section>
 
