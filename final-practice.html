@@ -287,6 +287,11 @@ body.sidebar-collapsed .collapse-btn svg { transform: rotate(180deg); }
     font-size: .73rem; cursor: pointer; transition: all .14s;
     padding: 3px 5px; text-align: center; background: #fff;
 }
+.d-slot.compact { min-height: 30px; padding: 2px 4px; }
+.post-grade-note { display: none; }
+.qcard.is-graded .post-grade-note { display: inline-block; }
+.post-grade-svg { opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+.qcard.is-graded .post-grade-svg { opacity: 1; }
 .d-slot:hover { border-color: var(--primary); background: #edf2ff; }
 .d-slot.can-drop { border-color: var(--primary); background: #f3f6ff; box-shadow: 0 0 0 2px rgba(66,99,235,.16); }
 .d-slot .hint { color: var(--text3); font-size: .68rem; font-weight: 600; pointer-events: none; line-height: 1.25; }
@@ -643,7 +648,7 @@ body.sidebar-collapsed .collapse-btn svg { transform: rotate(180deg); }
                     <div class="m-desc">確保發送者事後<strong>無法賴帳否認</strong>「這不是我傳的」，實務上常搭配數位簽章驗證身分。</div>
                 </div>
             </div>
-            <div class="dnd-pool" id="q1-pool"><span class="dnd-pool-label">方塊庫（共 4 塊，其中 1 塊為 CIA 干擾項；拖曳或點擊後再點空格）</span></div>
+            <div class="dnd-pool" id="q1-pool"><span class="dnd-pool-label">方塊庫</span></div>
         </div>
 
         <div class="sub-title"><span class="sub-pill">Part B · 4 分</span>必考辨析：資料加密三要件 vs. CIA 三要素</div>
@@ -690,7 +695,7 @@ body.sidebar-collapsed .collapse-btn svg { transform: rotate(180deg); }
     <!-- ==================== Q2 ==================== -->
     <section class="card qcard" id="q2">
         <h3>第 2 題｜秘密金鑰系統 Private Key System（10 分）<span class="tag tag-p">流程圖拼裝</span><span class="tag tag-a">動態計算</span><span class="q-badge" id="q2-badge"></span></h3>
-        <p class="q-desc">又稱對稱式密碼系統。請先補齊下方加解密流程圖（7 格，每格 1 分），再完成隨機人數的金鑰數量計算（3 分）。</p>
+        <p class="q-desc">又稱對稱式密碼系統。請先補齊下方完整加解密流程圖（共 9 格，佔 7 分），再完成隨機人數的金鑰數量計算（3 分）。</p>
         <div class="q-tools">
             <button class="btn" onclick="checkQ(2)">檢查答案</button>
             <button class="btn btn-outline" onclick="resetQ(2)">重設本題</button>
@@ -700,61 +705,58 @@ body.sidebar-collapsed .collapse-btn svg { transform: rotate(180deg); }
         <div class="sub-title"><span class="sub-pill">Part A · 7 分</span>秘密金鑰密碼系統流程圖</div>
         <div id="q2-dnd">
             <div class="diag-wrap">
-                <div class="canvas-stage" style="width:760px;height:260px;">
-                    <svg class="canvas-bg" viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg">
+                <div class="canvas-stage" style="width:780px;height:266px;">
+                    <svg class="canvas-bg" viewBox="0 0 780 266" xmlns="http://www.w3.org/2000/svg">
                         <defs>
                             <marker id="q2-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                                 <path d="M0,1 L10,5 L0,9 z" fill="#ef4444"/>
                             </marker>
                         </defs>
                         <!-- 上方紅線連結 -->
-                        <path d="M188,60 L188,28 L312,28" fill="none" stroke="#ef4444" stroke-width="1.9" marker-start="url(#q2-arr)"/>
-                        <path d="M448,28 L572,28 L572,60" fill="none" stroke="#ef4444" stroke-width="1.9" marker-end="url(#q2-arr)"/>
-                        <text x="380" y="59" text-anchor="middle" font-size="11.5" fill="#64748b">（如何安全交付？）</text>
-                        <!-- 左紫色鑰匙小圖 + 往下線 -->
-                        <g transform="translate(122,70) scale(0.85)">
-                            <circle cx="12" cy="12" r="9" fill="#a855f7" stroke="#6b21a8" stroke-width="1.5"/>
+                        <path d="M188,67 L188,28 L322,28" fill="none" stroke="#ef4444" stroke-width="1.9" marker-start="url(#q2-arr)"/>
+                        <path d="M458,28 L584,28 L584,67" fill="none" stroke="#ef4444" stroke-width="1.9" marker-end="url(#q2-arr)"/>
+                        <text class="post-grade-svg" x="390" y="61" text-anchor="middle" font-size="11.5" fill="#64748b">（如何安全交付？）</text>
+                        <!-- 中性鑰匙小圖 + 往下線 -->
+                        <g transform="translate(116,70) scale(0.85)">
+                            <circle cx="12" cy="12" r="9" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>
                             <circle cx="12" cy="10" r="2.6" fill="#fff"/>
-                            <rect x="9.2" y="21" width="5.6" height="19" rx="1" fill="#a855f7" stroke="#6b21a8" stroke-width="1.2"/>
-                            <rect x="14.8" y="29" width="4.5" height="2.6" fill="#a855f7"/>
-                            <rect x="14.8" y="35" width="5.5" height="2.6" fill="#a855f7"/>
+                            <rect x="9.2" y="21" width="5.6" height="19" rx="1" fill="#94a3b8" stroke="#475569" stroke-width="1.2"/>
+                            <rect x="14.8" y="29" width="4.5" height="2.6" fill="#94a3b8"/>
+                            <rect x="14.8" y="35" width="5.5" height="2.6" fill="#94a3b8"/>
                         </g>
-                        <line x1="188" y1="108" x2="188" y2="128" stroke="#7e22ce" stroke-width="1.8"/>
-                        <!-- 右紫色鑰匙小圖（同色）+ 往下線 -->
-                        <g transform="translate(506,70) scale(0.85)">
-                            <circle cx="12" cy="12" r="9" fill="#a855f7" stroke="#6b21a8" stroke-width="1.5"/>
+                        <line x1="188" y1="105" x2="188" y2="136" stroke="#475569" stroke-width="1.8"/>
+                        <g transform="translate(496,70) scale(0.85)">
+                            <circle cx="12" cy="12" r="9" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>
                             <circle cx="12" cy="10" r="2.6" fill="#fff"/>
-                            <rect x="9.2" y="21" width="5.6" height="19" rx="1" fill="#a855f7" stroke="#6b21a8" stroke-width="1.2"/>
-                            <rect x="14.8" y="29" width="4.5" height="2.6" fill="#a855f7"/>
-                            <rect x="14.8" y="35" width="5.5" height="2.6" fill="#a855f7"/>
+                            <rect x="9.2" y="21" width="5.6" height="19" rx="1" fill="#94a3b8" stroke="#475569" stroke-width="1.2"/>
+                            <rect x="14.8" y="29" width="4.5" height="2.6" fill="#94a3b8"/>
+                            <rect x="14.8" y="35" width="5.5" height="2.6" fill="#94a3b8"/>
                         </g>
-                        <line x1="572" y1="108" x2="572" y2="128" stroke="#7e22ce" stroke-width="1.8"/>
-                        <!-- 加密粗箭頭 -->
-                        <polygon points="135,142 215,142 215,131 240,152 215,173 215,162 135,162" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
-                        <text x="182" y="157" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">加密</text>
-                        <!-- 傳送閃電箭頭 -->
-                        <text x="380" y="136" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">傳送</text>
-                        <polyline points="348,152 372,152 366,162 394,147 388,157 410,157" fill="none" stroke="#ef4444" stroke-width="2.2" marker-end="url(#q2-arr)"/>
-                        <!-- 解密粗箭頭 -->
-                        <polygon points="520,142 600,142 600,131 625,152 600,173 600,162 520,162" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-                        <text x="567" y="157" text-anchor="middle" font-size="14" font-weight="700" fill="#c2410c">解密</text>
+                        <line x1="584" y1="105" x2="584" y2="136" stroke="#475569" stroke-width="1.8"/>
+                        <!-- 動作粗箭頭（左／右，挖空動作） -->
+                        <polygon points="126,136 226,136 226,125 250,154 226,183 226,172 126,172" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+                        <text x="390" y="136" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">傳送</text>
+                        <polyline points="352,154 378,154 372,164 402,149 396,159 426,159" fill="none" stroke="#ef4444" stroke-width="2.2" marker-end="url(#q2-arr)"/>
+                        <polygon points="530,136 630,136 630,125 654,154 630,183 630,172 530,172" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
                         <!-- 底部大括號 -->
-                        <path d="M36,188 Q36,204 115,204 L165,204 Q187,204 187,218 Q187,204 210,204 L260,204 Q338,204 338,188" fill="none" stroke="#64748b" stroke-width="1.6"/>
-                        <text x="187" y="242" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">發送端 (A)</text>
-                        <path d="M422,188 Q422,204 500,204 L550,204 Q572,204 572,218 Q572,204 595,204 L645,204 Q724,204 724,188" fill="none" stroke="#64748b" stroke-width="1.6"/>
-                        <text x="572" y="242" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">接收端 (B)</text>
+                        <path d="M32,192 Q32,208 112,208 L164,208 Q186,208 186,222 Q186,208 208,208 L260,208 Q340,208 340,192" fill="none" stroke="#64748b" stroke-width="1.6"/>
+                        <text x="186" y="246" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">發送端 (A)</text>
+                        <path d="M440,192 Q440,208 520,208 L572,208 Q594,208 594,222 Q594,208 616,208 L668,208 Q748,208 748,192" fill="none" stroke="#64748b" stroke-width="1.6"/>
+                        <text x="594" y="246" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">接收端 (B)</text>
                     </svg>
-                    <div class="d-slot c-pos" style="left:380px;top:28px;width:124px;height:36px;" data-group="q2-pool" data-accept="same" data-hint="金鑰關係？"><span class="hint">金鑰關係？</span></div>
-                    <div class="d-slot c-pos" style="left:202px;top:86px;width:112px;height:38px;" data-group="q2-pool" data-accept="ekey" data-hint="發送端金鑰"><span class="hint">發送端金鑰</span></div>
-                    <div class="d-slot c-pos" style="left:586px;top:86px;width:112px;height:38px;" data-group="q2-pool" data-accept="dkey" data-hint="接收端金鑰"><span class="hint">接收端金鑰</span></div>
-                    <div class="d-slot c-pos" style="left:80px;top:152px;width:94px;height:44px;" data-group="q2-pool" data-accept="plain" data-hint="原始資料"><span class="hint">原始資料</span></div>
-                    <div class="d-slot c-pos" style="left:295px;top:152px;width:94px;height:44px;" data-group="q2-pool" data-accept="cipher" data-hint="加密後"><span class="hint">加密後</span></div>
-                    <div class="d-slot c-pos" style="left:465px;top:152px;width:94px;height:44px;" data-group="q2-pool" data-accept="cipher" data-hint="收到資料"><span class="hint">收到資料</span></div>
-                    <div class="d-slot c-pos" style="left:680px;top:152px;width:94px;height:44px;" data-group="q2-pool" data-accept="plain" data-hint="解密後"><span class="hint">解密後</span></div>
+                    <div class="d-slot c-pos" style="left:390px;top:28px;width:122px;height:36px;" data-group="q2-pool" data-accept="same" data-hint="關係 ?"><span class="hint">關係 ?</span></div>
+                    <div class="d-slot c-pos" style="left:204px;top:86px;width:120px;height:38px;" data-group="q2-pool" data-accept="ekey" data-hint="金鑰 ?"><span class="hint">金鑰 ?</span></div>
+                    <div class="d-slot c-pos" style="left:584px;top:86px;width:120px;height:38px;" data-group="q2-pool" data-accept="dkey" data-hint="金鑰 ?"><span class="hint">金鑰 ?</span></div>
+                    <div class="d-slot c-pos" style="left:72px;top:154px;width:84px;height:42px;" data-group="q2-pool" data-accept="plain" data-hint="資料 ?"><span class="hint">資料 ?</span></div>
+                    <div class="d-slot compact c-pos" style="left:180px;top:154px;width:78px;height:32px;" data-group="q2-pool" data-accept="enc" data-hint="動作 ?"><span class="hint">動作 ?</span></div>
+                    <div class="d-slot c-pos" style="left:300px;top:154px;width:84px;height:42px;" data-group="q2-pool" data-accept="cipher" data-hint="資料 ?"><span class="hint">資料 ?</span></div>
+                    <div class="d-slot c-pos" style="left:480px;top:154px;width:84px;height:42px;" data-group="q2-pool" data-accept="cipher" data-hint="資料 ?"><span class="hint">資料 ?</span></div>
+                    <div class="d-slot compact c-pos" style="left:584px;top:154px;width:78px;height:32px;" data-group="q2-pool" data-accept="dec" data-hint="動作 ?"><span class="hint">動作 ?</span></div>
+                    <div class="d-slot c-pos" style="left:708px;top:154px;width:84px;height:42px;" data-group="q2-pool" data-accept="plain" data-hint="資料 ?"><span class="hint">資料 ?</span></div>
                 </div>
                 <div class="scroll-hint">← 左右滑動查看完整流程圖 →</div>
             </div>
-            <div class="dnd-pool" id="q2-pool"><span class="dnd-pool-label">方塊庫（共 8 塊，含 1 個干擾項「不同」；拖曳或點擊後再點空格）</span></div>
+            <div class="dnd-pool" id="q2-pool"><span class="dnd-pool-label">方塊庫</span></div>
         </div>
 
         <div class="calc-box">
@@ -764,7 +766,7 @@ body.sidebar-collapsed .collapse-btn svg { transform: rotate(180deg); }
             </div>
             <p style="font-size:.86rem;">若網路上有 <span class="calc-n" id="q2-n">10</span> 位使用者，彼此兩兩通訊皆不能共用同一把金鑰，採用秘密金鑰系統總共需要幾把金鑰？</p>
             <div class="calc-input-row">
-                <input type="number" class="fill-input" id="q2-calc" placeholder="輸入金鑰總數" min="0" inputmode="numeric">
+                <input type="number" class="fill-input" id="q2-calc" placeholder="請輸入答案" min="0" inputmode="numeric">
                 <span style="font-size:.85rem;font-weight:600;">把金鑰</span>
                 <span class="calc-res" id="q2-calc-res"></span>
             </div>
@@ -784,60 +786,60 @@ body.sidebar-collapsed .collapse-btn svg { transform: rotate(180deg); }
     <!-- ==================== Q3 ==================== -->
     <section class="card qcard" id="q3">
         <h3>第 3 題｜公開金鑰系統 Public Key System（10 分）<span class="tag tag-p">流程圖拼裝</span><span class="tag tag-a">計算 + 多選</span><span class="q-badge" id="q3-badge"></span></h3>
-        <p class="q-desc">又稱非對稱式密碼系統。補齊流程圖的 3 個金鑰空格（3 分）、計算 <code>2n</code> 把金鑰（3 分），並勾選所有正確的優缺點與特性（4 分）。</p>
+        <p class="q-desc">又稱非對稱式密碼系統。補齊完整流程圖（共 9 格，佔 4 分）、計算所需金鑰總數（3 分），並勾選所有正確的優缺點與特性（3 分）。</p>
         <div class="q-tools">
             <button class="btn" onclick="checkQ(3)">檢查答案</button>
             <button class="btn btn-outline" onclick="resetQ(3)">重設本題</button>
             <button class="btn btn-ghost" onclick="rollQ3()">🎲 換一個人數 n</button>
         </div>
 
-        <div class="sub-title"><span class="sub-pill">Part A · 3 分</span>公開金鑰密碼系統流程圖（A 傳送保密訊息給 B）</div>
+        <div class="sub-title"><span class="sub-pill">Part A · 4 分</span>公開金鑰密碼系統流程圖（A 傳送保密訊息給 B）</div>
         <div id="q3-dnd">
             <div class="diag-wrap">
-                <div class="canvas-stage" style="width:760px;height:256px;">
-                    <svg class="canvas-bg" viewBox="0 0 760 256" xmlns="http://www.w3.org/2000/svg">
+                <div class="canvas-stage" style="width:780px;height:266px;">
+                    <svg class="canvas-bg" viewBox="0 0 780 266" xmlns="http://www.w3.org/2000/svg">
                         <defs>
                             <marker id="q3-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                                 <path d="M0,1 L10,5 L0,9 z" fill="#ef4444"/>
                             </marker>
                         </defs>
-                        <path d="M188,60 L188,28 L312,28" fill="none" stroke="#ef4444" stroke-width="1.9" marker-start="url(#q3-arr)"/>
-                        <path d="M448,28 L572,28 L572,60" fill="none" stroke="#ef4444" stroke-width="1.9" marker-end="url(#q3-arr)"/>
-                        <!-- 中性鑰匙外框 -->
-                        <g transform="translate(104,70) scale(0.85)">
-                            <circle cx="12" cy="12" r="9" fill="#a855f7" stroke="#6b21a8" stroke-width="1.5"/>
+                        <path d="M188,67 L188,28 L322,28" fill="none" stroke="#ef4444" stroke-width="1.9" marker-start="url(#q3-arr)"/>
+                        <path d="M458,28 L584,28 L584,67" fill="none" stroke="#ef4444" stroke-width="1.9" marker-end="url(#q3-arr)"/>
+                        <!-- 中性鑰匙外框（不以顏色劇透） -->
+                        <g transform="translate(116,70) scale(0.85)">
+                            <circle cx="12" cy="12" r="9" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>
                             <circle cx="12" cy="10" r="2.6" fill="#fff"/>
-                            <rect x="9.2" y="21" width="5.6" height="19" rx="1" fill="#a855f7" stroke="#6b21a8" stroke-width="1.2"/>
+                            <rect x="9.2" y="21" width="5.6" height="19" rx="1" fill="#94a3b8" stroke="#475569" stroke-width="1.2"/>
                         </g>
-                        <line x1="188" y1="110" x2="188" y2="128" stroke="#475569" stroke-width="1.8"/>
-                        <g transform="translate(488,70) scale(0.85)">
-                            <circle cx="12" cy="12" r="9" fill="#facc15" stroke="#a16207" stroke-width="1.5"/>
+                        <line x1="188" y1="105" x2="188" y2="136" stroke="#475569" stroke-width="1.8"/>
+                        <g transform="translate(496,70) scale(0.85)">
+                            <circle cx="12" cy="12" r="9" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>
                             <circle cx="12" cy="10" r="2.6" fill="#fff"/>
-                            <rect x="9.2" y="21" width="5.6" height="19" rx="1" fill="#facc15" stroke="#a16207" stroke-width="1.2"/>
+                            <rect x="9.2" y="21" width="5.6" height="19" rx="1" fill="#94a3b8" stroke="#475569" stroke-width="1.2"/>
                         </g>
-                        <line x1="572" y1="110" x2="572" y2="128" stroke="#475569" stroke-width="1.8"/>
-                        <polygon points="135,140 215,140 215,129 240,150 215,171 215,160 135,160" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
-                        <text x="182" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">加密</text>
-                        <text x="380" y="134" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">傳送</text>
-                        <polyline points="348,150 372,150 366,160 394,145 388,155 410,155" fill="none" stroke="#ef4444" stroke-width="2.2" marker-end="url(#q3-arr)"/>
-                        <polygon points="520,140 600,140 600,129 625,150 600,171 600,160 520,160" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-                        <text x="567" y="155" text-anchor="middle" font-size="14" font-weight="700" fill="#c2410c">解密</text>
-                        <path d="M36,184 Q36,200 115,200 L165,200 Q187,200 187,214 Q187,200 210,200 L260,200 Q338,200 338,184" fill="none" stroke="#64748b" stroke-width="1.6"/>
-                        <text x="187" y="238" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">發送端 (A)</text>
-                        <path d="M422,184 Q422,200 500,200 L550,200 Q572,200 572,214 Q572,200 595,200 L645,200 Q724,200 724,184" fill="none" stroke="#64748b" stroke-width="1.6"/>
-                        <text x="572" y="238" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">接收端 (B)</text>
+                        <line x1="584" y1="105" x2="584" y2="136" stroke="#475569" stroke-width="1.8"/>
+                        <polygon points="126,136 226,136 226,125 250,154 226,183 226,172 126,172" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+                        <text x="390" y="136" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">傳送</text>
+                        <polyline points="352,154 378,154 372,164 402,149 396,159 426,159" fill="none" stroke="#ef4444" stroke-width="2.2" marker-end="url(#q3-arr)"/>
+                        <polygon points="530,136 630,136 630,125 654,154 630,183 630,172 530,172" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+                        <path d="M32,192 Q32,208 112,208 L164,208 Q186,208 186,222 Q186,208 208,208 L260,208 Q340,208 340,192" fill="none" stroke="#64748b" stroke-width="1.6"/>
+                        <text x="186" y="246" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">發送端 (A)</text>
+                        <path d="M440,192 Q440,208 520,208 L572,208 Q594,208 594,222 Q594,208 616,208 L668,208 Q748,208 748,192" fill="none" stroke="#64748b" stroke-width="1.6"/>
+                        <text x="594" y="246" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">接收端 (B)</text>
                     </svg>
-                    <div class="d-slot c-pos" style="left:380px;top:28px;width:124px;height:36px;" data-group="q3-pool" data-accept="diff" data-hint="金鑰關係？"><span class="hint">金鑰關係？</span></div>
-                    <div class="d-slot c-pos" style="left:208px;top:86px;width:152px;height:42px;" data-group="q3-pool" data-accept="b_pub" data-hint="哪一把加密金鑰？"><span class="hint">哪一把加密金鑰？</span></div>
-                    <div class="d-slot c-pos" style="left:592px;top:86px;width:152px;height:42px;" data-group="q3-pool" data-accept="b_priv" data-hint="哪一把解密金鑰？"><span class="hint">哪一把解密金鑰？</span></div>
-                    <div class="cnode cn-pink c-pos" style="left:80px;top:150px;width:90px;height:42px;">明文</div>
-                    <div class="cnode cn-teal c-pos" style="left:295px;top:150px;width:90px;height:42px;">密文</div>
-                    <div class="cnode cn-teal c-pos" style="left:465px;top:150px;width:90px;height:42px;">密文</div>
-                    <div class="cnode cn-pink c-pos" style="left:680px;top:150px;width:90px;height:42px;">明文</div>
+                    <div class="d-slot c-pos" style="left:390px;top:28px;width:122px;height:36px;" data-group="q3-pool" data-accept="diff" data-hint="關係 ?"><span class="hint">關係 ?</span></div>
+                    <div class="d-slot c-pos" style="left:204px;top:86px;width:120px;height:38px;" data-group="q3-pool" data-accept="b_pub" data-hint="金鑰 ?"><span class="hint">金鑰 ?</span></div>
+                    <div class="d-slot c-pos" style="left:584px;top:86px;width:120px;height:38px;" data-group="q3-pool" data-accept="b_priv" data-hint="金鑰 ?"><span class="hint">金鑰 ?</span></div>
+                    <div class="d-slot c-pos" style="left:72px;top:154px;width:84px;height:42px;" data-group="q3-pool" data-accept="plain" data-hint="資料 ?"><span class="hint">資料 ?</span></div>
+                    <div class="d-slot compact c-pos" style="left:180px;top:154px;width:78px;height:32px;" data-group="q3-pool" data-accept="enc" data-hint="動作 ?"><span class="hint">動作 ?</span></div>
+                    <div class="d-slot c-pos" style="left:300px;top:154px;width:84px;height:42px;" data-group="q3-pool" data-accept="cipher" data-hint="資料 ?"><span class="hint">資料 ?</span></div>
+                    <div class="d-slot c-pos" style="left:480px;top:154px;width:84px;height:42px;" data-group="q3-pool" data-accept="cipher" data-hint="資料 ?"><span class="hint">資料 ?</span></div>
+                    <div class="d-slot compact c-pos" style="left:584px;top:154px;width:78px;height:32px;" data-group="q3-pool" data-accept="dec" data-hint="動作 ?"><span class="hint">動作 ?</span></div>
+                    <div class="d-slot c-pos" style="left:708px;top:154px;width:84px;height:42px;" data-group="q3-pool" data-accept="plain" data-hint="資料 ?"><span class="hint">資料 ?</span></div>
                 </div>
                 <div class="scroll-hint">← 左右滑動查看完整流程圖 →</div>
             </div>
-            <div class="dnd-pool" id="q3-pool"><span class="dnd-pool-label">方塊庫（共 6 塊，含 3 個常見混淆干擾項；拖曳或點擊後再點空格）</span></div>
+            <div class="dnd-pool" id="q3-pool"><span class="dnd-pool-label">方塊庫</span></div>
         </div>
 
         <div class="calc-box">
@@ -847,13 +849,13 @@ body.sidebar-collapsed .collapse-btn svg { transform: rotate(180deg); }
             </div>
             <p style="font-size:.86rem;">若有 <span class="calc-n" id="q3-n">12</span> 位使用者，每人保有公鑰與私鑰各一把，公開金鑰系統總共需要幾把金鑰？</p>
             <div class="calc-input-row">
-                <input type="number" class="fill-input" id="q3-calc" placeholder="輸入金鑰總數" min="0" inputmode="numeric">
+                <input type="number" class="fill-input" id="q3-calc" placeholder="請輸入答案" min="0" inputmode="numeric">
                 <span style="font-size:.85rem;font-weight:600;">把金鑰</span>
                 <span class="calc-res" id="q3-calc-res"></span>
             </div>
         </div>
 
-        <div class="sub-title"><span class="sub-pill">Part C · 4 分</span>勾選「公開金鑰系統」正確的優缺點與運作特性（複選）</div>
+        <div class="sub-title"><span class="sub-pill">Part C · 3 分</span>勾選「公開金鑰系統」正確的優缺點與運作特性（複選）</div>
         <div class="check-grid" id="q3-checks">
             <label class="check-opt" data-ans="1"><input type="checkbox"><span>公鑰本來就要公開，傳送沒有安全顧慮</span></label>
             <label class="check-opt" data-ans="1"><input type="checkbox"><span>n 人只需 2n 把金鑰，金鑰管理負擔減輕很多</span></label>
@@ -878,7 +880,7 @@ body.sidebar-collapsed .collapse-btn svg { transform: rotate(180deg); }
     <!-- ==================== Q4 ==================== -->
     <section class="card qcard" id="q4">
         <h3>第 4 題｜雜湊函數 Hash Function 運作流程（10 分）<span class="tag tag-p">流程圖拼裝</span><span class="q-badge" id="q4-badge"></span></h3>
-        <p class="q-desc">依序補齊傳送端 A（<code>M → Hash → H</code>）與接收端 B（<code>M' → Hash → H''</code>、<code>H' = H'' ?</code> 菱形比對與 <code>Yes / No</code> 結果），共 10 格（每格 1 分）。</p>
+        <p class="q-desc">依序補齊傳送端與接收端的雜湊運作及完整性驗證流程圖（共 10 格，每格 1 分）。</p>
         <div class="q-tools">
             <button class="btn" onclick="checkQ(4)">檢查答案</button>
             <button class="btn btn-outline" onclick="resetQ(4)">重設本題</button>
@@ -931,20 +933,20 @@ body.sidebar-collapsed .collapse-btn svg { transform: rotate(180deg); }
                         <path d="M394,258 Q394,274 440,274 L466,274 Q484,274 484,288 Q484,274 502,274 L548,274" fill="none" stroke="#64748b" stroke-width="1.6"/>
                         <text x="484" y="314" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">B（接收端）</text>
                     </svg>
-                    <div class="d-slot c-pos" style="left:82px;top:46px;width:120px;height:40px;" data-group="q4-pool" data-accept="m" data-hint="傳送端訊息"><span class="hint">傳送端訊息</span></div>
-                    <div class="d-slot c-pos" style="left:82px;top:148px;width:82px;height:36px;" data-group="q4-pool" data-accept="hash" data-hint="函數？"><span class="hint">函數？</span></div>
-                    <div class="d-slot c-pos" style="left:238px;top:46px;width:120px;height:40px;" data-group="q4-pool" data-accept="h" data-hint="產出值"><span class="hint">產出值</span></div>
-                    <div class="d-slot c-pos" style="left:456px;top:46px;width:120px;height:40px;" data-group="q4-pool" data-accept="mp" data-hint="收到訊息"><span class="hint">收到訊息</span></div>
-                    <div class="d-slot c-pos" style="left:620px;top:46px;width:120px;height:40px;" data-group="q4-pool" data-accept="hp" data-hint="收到雜湊值"><span class="hint">收到雜湊值</span></div>
-                    <div class="d-slot c-pos" style="left:456px;top:148px;width:82px;height:36px;" data-group="q4-pool" data-accept="hash" data-hint="相同函數？"><span class="hint">相同函數？</span></div>
-                    <div class="d-slot c-pos" style="left:456px;top:228px;width:120px;height:40px;" data-group="q4-pool" data-accept="hpp" data-hint="重算雜湊值"><span class="hint">重算雜湊值</span></div>
-                    <div class="d-slot c-pos" style="left:620px;top:228px;width:104px;height:38px;" data-group="q4-pool" data-accept="cmp" data-hint="比對條件？"><span class="hint">比對條件？</span></div>
-                    <div class="d-slot c-pos" style="left:766px;top:228px;width:80px;height:40px;" data-group="q4-pool" data-accept="drop" data-hint="No 結果"><span class="hint">No 結果</span></div>
-                    <div class="d-slot c-pos" style="left:620px;top:322px;width:88px;height:38px;" data-group="q4-pool" data-accept="ok" data-hint="Yes 結果"><span class="hint">Yes 結果</span></div>
+                    <div class="d-slot c-pos" style="left:82px;top:46px;width:120px;height:40px;" data-group="q4-pool" data-accept="m" data-hint="空格"><span class="hint">空格</span></div>
+                    <div class="d-slot c-pos" style="left:82px;top:148px;width:82px;height:36px;" data-group="q4-pool" data-accept="hash" data-hint="元件 ?"><span class="hint">元件 ?</span></div>
+                    <div class="d-slot c-pos" style="left:238px;top:46px;width:120px;height:40px;" data-group="q4-pool" data-accept="h" data-hint="空格"><span class="hint">空格</span></div>
+                    <div class="d-slot c-pos" style="left:456px;top:46px;width:120px;height:40px;" data-group="q4-pool" data-accept="mp" data-hint="空格"><span class="hint">空格</span></div>
+                    <div class="d-slot c-pos" style="left:620px;top:46px;width:120px;height:40px;" data-group="q4-pool" data-accept="hp" data-hint="空格"><span class="hint">空格</span></div>
+                    <div class="d-slot c-pos" style="left:456px;top:148px;width:82px;height:36px;" data-group="q4-pool" data-accept="hash" data-hint="元件 ?"><span class="hint">元件 ?</span></div>
+                    <div class="d-slot c-pos" style="left:456px;top:228px;width:120px;height:40px;" data-group="q4-pool" data-accept="hpp" data-hint="空格"><span class="hint">空格</span></div>
+                    <div class="d-slot c-pos" style="left:620px;top:228px;width:104px;height:38px;" data-group="q4-pool" data-accept="cmp" data-hint="條件 ?"><span class="hint">條件 ?</span></div>
+                    <div class="d-slot c-pos" style="left:766px;top:228px;width:80px;height:40px;" data-group="q4-pool" data-accept="drop" data-hint="結果 ?"><span class="hint">結果 ?</span></div>
+                    <div class="d-slot c-pos" style="left:620px;top:322px;width:88px;height:38px;" data-group="q4-pool" data-accept="ok" data-hint="結果 ?"><span class="hint">結果 ?</span></div>
                 </div>
                 <div class="scroll-hint">← 左右滑動查看完整流程圖 →</div>
             </div>
-            <div class="dnd-pool" id="q4-pool"><span class="dnd-pool-label">方塊庫（共 10 塊；注意區分 H、H' 與 H''）</span></div>
+            <div class="dnd-pool" id="q4-pool"><span class="dnd-pool-label">方塊庫</span></div>
         </div>
 
         <div class="q-feedback" id="q4-fb"></div>
@@ -961,8 +963,8 @@ body.sidebar-collapsed .collapse-btn svg { transform: rotate(180deg); }
 
     <!-- ==================== Q5 ==================== -->
     <section class="card qcard" id="q5">
-        <h3>第 5 題｜(c) 同時達到私密性與不可否認性：雙重加解密（10 分）<span class="tag tag-d">手繪必考</span><span class="tag tag-p">四把鑰匙排序</span><span class="q-badge" id="q5-badge"></span></h3>
-        <p class="q-desc">發送端 A 要同時確保「私密性」與「不可否認性」傳送訊息給接收端 B，請將 4 把鑰匙依正確順序填入流程圖（每把鑰匙無顏色提示，避免破題）。</p>
+        <h3>第 5 題｜(c) 同時達到私密性與不可否認性：雙重加解密（10 分）<span class="tag tag-d">手繪必考</span><span class="tag tag-p">完整流程拼裝</span><span class="q-badge" id="q5-badge"></span></h3>
+        <p class="q-desc">發送端 A 要同時確保「私密性」與「不可否認性」傳送訊息給接收端 B，請將 4 把金鑰、4 個動作與 4 個中間密文全部填入流程圖（共 12 格）。</p>
         <div class="q-tools">
             <button class="btn" onclick="checkQ(5)">檢查答案</button>
             <button class="btn btn-outline" onclick="resetQ(5)">重設本題</button>
@@ -970,8 +972,8 @@ body.sidebar-collapsed .collapse-btn svg { transform: rotate(180deg); }
 
         <div id="q5-dnd">
             <div class="diag-wrap">
-                <div class="canvas-stage" style="width:840px;height:242px;">
-                    <svg class="canvas-bg" viewBox="0 0 840 242" xmlns="http://www.w3.org/2000/svg">
+                <div class="canvas-stage" style="width:880px;height:262px;">
+                    <svg class="canvas-bg" viewBox="0 0 880 262" xmlns="http://www.w3.org/2000/svg">
                         <defs>
                             <marker id="q5-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                                 <path d="M0,1 L10,5 L0,9 z" fill="#ef4444"/>
@@ -980,57 +982,66 @@ body.sidebar-collapsed .collapse-btn svg { transform: rotate(180deg); }
                                 <path d="M0,1 L10,5 L0,9 z" fill="#475569"/>
                             </marker>
                         </defs>
-                        <!-- 上方小標籤與連接線 -->
-                        <text x="128" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4263eb">① 先鎖（內層）</text>
-                        <line x1="128" y1="74" x2="128" y2="104" stroke="#475569" stroke-width="1.7" marker-end="url(#q5-arr-k)"/>
-                        <text x="278" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7048e8">② 後鎖（外層）</text>
-                        <line x1="278" y1="74" x2="278" y2="104" stroke="#475569" stroke-width="1.7" marker-end="url(#q5-arr-k)"/>
-                        <text x="562" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7048e8">③ 先解（外層）</text>
-                        <line x1="562" y1="74" x2="562" y2="104" stroke="#475569" stroke-width="1.7" marker-end="url(#q5-arr-k)"/>
-                        <text x="712" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4263eb">④ 後解（內層）</text>
-                        <line x1="712" y1="74" x2="712" y2="104" stroke="#475569" stroke-width="1.7" marker-end="url(#q5-arr-k)"/>
+                        <!-- 上方中性標籤 + 批改後才顯示的順序提示 -->
+                        <text x="112" y="16" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">🔑 金鑰 ①</text>
+                        <text class="post-grade-svg" x="112" y="31" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4263eb">先鎖（內層・私密性）</text>
+                        <line x1="112" y1="76" x2="112" y2="116" stroke="#475569" stroke-width="1.7" marker-end="url(#q5-arr-k)"/>
 
-                        <!-- 加密／解密箭頭 -->
-                        <polygon points="84,119 148,119 148,109 168,129 148,149 148,139 84,139" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
-                        <text x="120" y="133" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">加密 ①</text>
-                        <polygon points="234,119 298,119 298,109 318,129 298,149 298,139 234,139" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
-                        <text x="270" y="133" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">加密 ②</text>
+                        <text x="278" y="16" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">🔑 金鑰 ②</text>
+                        <text class="post-grade-svg" x="278" y="31" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7048e8">後鎖（外層・不可否認）</text>
+                        <line x1="278" y1="76" x2="278" y2="116" stroke="#475569" stroke-width="1.7" marker-end="url(#q5-arr-k)"/>
 
-                        <!-- 雙重密文六角形 -->
-                        <polygon points="336,110 374,110 386,129 374,148 336,148 324,129" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
-                        <text x="355" y="134" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0369a1">密文</text>
+                        <text x="592" y="16" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">🔑 金鑰 ③</text>
+                        <text class="post-grade-svg" x="592" y="31" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7048e8">先解（外層・驗身分）</text>
+                        <line x1="592" y1="76" x2="592" y2="116" stroke="#475569" stroke-width="1.7" marker-end="url(#q5-arr-k)"/>
+
+                        <text x="758" y="16" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">🔑 金鑰 ④</text>
+                        <text class="post-grade-svg" x="758" y="31" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4263eb">後解（內層・讀明文）</text>
+                        <line x1="758" y1="76" x2="758" y2="116" stroke="#475569" stroke-width="1.7" marker-end="url(#q5-arr-k)"/>
+
+                        <!-- 4 個中性動作箭頭（挖空動作） -->
+                        <polygon points="74,120 146,120 146,110 166,138 146,166 146,156 74,156" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>
+                        <polygon points="240,120 312,120 312,110 332,138 312,166 312,156 240,156" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>
+
+                        <!-- 雙重密文六角形外框（發送） -->
+                        <polygon points="344,114 396,114 410,138 396,162 344,162 330,138" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
 
                         <!-- 傳送 -->
-                        <text x="420" y="114" text-anchor="middle" font-size="12.5" font-weight="700" fill="#dc2626">傳送</text>
-                        <polyline points="392,129 412,129 406,138 432,123 426,133 448,133" fill="none" stroke="#ef4444" stroke-width="2.2" marker-end="url(#q5-arr)"/>
+                        <text x="440" y="120" text-anchor="middle" font-size="12.5" font-weight="700" fill="#dc2626">傳送</text>
+                        <polyline points="414,138 432,138 426,147 450,132 444,142 466,142" fill="none" stroke="#ef4444" stroke-width="2.2" marker-end="url(#q5-arr)"/>
 
-                        <!-- 雙重密文六角形（收） -->
-                        <polygon points="466,110 504,110 516,129 504,148 466,148 454,129" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
-                        <text x="485" y="134" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0369a1">密文</text>
+                        <!-- 雙重密文六角形外框（接收） -->
+                        <polygon points="484,114 536,114 550,138 536,162 484,162 470,138" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
 
-                        <polygon points="522,119 586,119 586,109 606,129 586,149 586,139 522,139" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
-                        <text x="558" y="133" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c2410c">解密 ③</text>
-                        <polygon points="672,119 736,119 736,109 756,129 736,149 736,139 672,139" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
-                        <text x="708" y="133" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c2410c">解密 ④</text>
+                        <polygon points="554,120 626,120 626,110 646,138 626,166 626,156 554,156" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>
+                        <polygon points="720,120 792,120 792,110 812,138 792,166 792,156 720,156" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>
 
                         <!-- 底部括號 -->
-                        <path d="M22,168 Q22,184 96,184 L178,184 Q202,184 202,198 Q202,184 226,184 L308,184 Q382,184 382,168" fill="none" stroke="#64748b" stroke-width="1.5"/>
-                        <text x="202" y="222" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">A（發送端）</text>
-                        <path d="M458,168 Q458,184 532,184 L614,184 Q638,184 638,198 Q638,184 662,184 L744,184 Q818,184 818,168" fill="none" stroke="#64748b" stroke-width="1.5"/>
-                        <text x="638" y="222" text-anchor="middle" font-size="15" font-weight="700" fill="#b91c1c">B（接收端）</text>
+                        <path d="M16,182 Q16,198 96,198 L186,198 Q210,198 210,212 Q210,198 234,198 L324,198 Q404,198 404,182" fill="none" stroke="#64748b" stroke-width="1.5"/>
+                        <text x="210" y="238" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">A（發送端）</text>
+                        <path d="M476,182 Q476,198 556,198 L646,198 Q670,198 670,212 Q670,198 694,198 L784,198 Q864,198 864,182" fill="none" stroke="#64748b" stroke-width="1.5"/>
+                        <text x="670" y="238" text-anchor="middle" font-size="15" font-weight="700" fill="#b91c1c">B（接收端）</text>
                     </svg>
-                    <div class="d-slot c-pos" style="left:128px;top:52px;width:124px;height:40px;" data-group="q5-pool" data-accept="b_pub" data-hint="第 1 把鑰匙"><span class="hint">第 1 把鑰匙</span></div>
-                    <div class="d-slot c-pos" style="left:278px;top:52px;width:124px;height:40px;" data-group="q5-pool" data-accept="a_priv" data-hint="第 2 把鑰匙"><span class="hint">第 2 把鑰匙</span></div>
-                    <div class="d-slot c-pos" style="left:562px;top:52px;width:124px;height:40px;" data-group="q5-pool" data-accept="a_pub" data-hint="第 3 把鑰匙"><span class="hint">第 3 把鑰匙</span></div>
-                    <div class="d-slot c-pos" style="left:712px;top:52px;width:124px;height:40px;" data-group="q5-pool" data-accept="b_priv" data-hint="第 4 把鑰匙"><span class="hint">第 4 把鑰匙</span></div>
-                    <div class="cnode cn-pink c-pos" style="left:46px;top:129px;width:62px;height:38px;">明文</div>
-                    <div class="cnode cn-teal c-pos" style="left:201px;top:129px;width:54px;height:38px;">密文</div>
-                    <div class="cnode cn-teal c-pos" style="left:639px;top:129px;width:54px;height:38px;">密文</div>
-                    <div class="cnode cn-pink c-pos" style="left:794px;top:129px;width:62px;height:38px;">明文</div>
+                    <div class="d-slot c-pos" style="left:112px;top:58px;width:108px;height:36px;" data-group="q5-pool" data-role="key" data-accept="b_pub" data-hint="金鑰 ?"><span class="hint">金鑰 ?</span></div>
+                    <div class="d-slot c-pos" style="left:278px;top:58px;width:108px;height:36px;" data-group="q5-pool" data-role="key" data-accept="a_priv" data-hint="金鑰 ?"><span class="hint">金鑰 ?</span></div>
+                    <div class="d-slot c-pos" style="left:592px;top:58px;width:108px;height:36px;" data-group="q5-pool" data-role="key" data-accept="a_pub" data-hint="金鑰 ?"><span class="hint">金鑰 ?</span></div>
+                    <div class="d-slot c-pos" style="left:758px;top:58px;width:108px;height:36px;" data-group="q5-pool" data-role="key" data-accept="b_priv" data-hint="金鑰 ?"><span class="hint">金鑰 ?</span></div>
+
+                    <div class="cnode cn-pink c-pos" style="left:38px;top:138px;width:56px;height:38px;">明文</div>
+                    <div class="d-slot compact c-pos" style="left:112px;top:138px;width:64px;height:30px;" data-group="q5-pool" data-accept="enc" data-hint="動作 ?"><span class="hint">動作 ?</span></div>
+                    <div class="d-slot c-pos" style="left:202px;top:138px;width:62px;height:36px;" data-group="q5-pool" data-accept="cipher" data-hint="資料 ?"><span class="hint">資料 ?</span></div>
+                    <div class="d-slot compact c-pos" style="left:278px;top:138px;width:64px;height:30px;" data-group="q5-pool" data-accept="enc" data-hint="動作 ?"><span class="hint">動作 ?</span></div>
+                    <div class="d-slot compact c-pos" style="left:370px;top:138px;width:60px;height:32px;" data-group="q5-pool" data-accept="cipher" data-hint="資料 ?"><span class="hint">資料 ?</span></div>
+
+                    <div class="d-slot compact c-pos" style="left:510px;top:138px;width:60px;height:32px;" data-group="q5-pool" data-accept="cipher" data-hint="資料 ?"><span class="hint">資料 ?</span></div>
+                    <div class="d-slot compact c-pos" style="left:592px;top:138px;width:64px;height:30px;" data-group="q5-pool" data-accept="dec" data-hint="動作 ?"><span class="hint">動作 ?</span></div>
+                    <div class="d-slot c-pos" style="left:682px;top:138px;width:62px;height:36px;" data-group="q5-pool" data-accept="cipher" data-hint="資料 ?"><span class="hint">資料 ?</span></div>
+                    <div class="d-slot compact c-pos" style="left:758px;top:138px;width:64px;height:30px;" data-group="q5-pool" data-accept="dec" data-hint="動作 ?"><span class="hint">動作 ?</span></div>
+                    <div class="cnode cn-pink c-pos" style="left:846px;top:138px;width:56px;height:38px;">明文</div>
                 </div>
                 <div class="scroll-hint">← 左右滑動查看完整流程圖 →</div>
             </div>
-            <div class="dnd-pool" id="q5-pool"><span class="dnd-pool-label">鑰匙方塊庫（共 4 把；拖曳或點擊後再點空格）</span></div>
+            <div class="dnd-pool" id="q5-pool"><span class="dnd-pool-label">方塊庫</span></div>
         </div>
 
         <div class="warn-box" id="q5-hint">
@@ -1057,7 +1068,7 @@ body.sidebar-collapsed .collapse-btn svg { transform: rotate(180deg); }
     <!-- ==================== Q6 ==================== -->
     <section class="card qcard" id="q6">
         <h3>第 6 題｜數位簽章 Digital Signature（10 分）<span class="tag tag-d">必考陷阱</span><span class="tag tag-p">流程圖 + 多選</span><span class="q-badge" id="q6-badge"></span></h3>
-        <p class="q-desc">將正確元件填入數位簽章流程圖（7 格，每格 1 分），並回答下方必考觀念判斷題（3 分）。</p>
+        <p class="q-desc">將正確元件填入完整數位簽章運作流程圖（共 14 格，佔 7 分），並回答下方必考觀念判斷題（3 分）。</p>
         <div class="q-tools">
             <button class="btn" onclick="checkQ(6)">檢查答案</button>
             <button class="btn btn-outline" onclick="resetQ(6)">重設本題</button>
@@ -1066,8 +1077,8 @@ body.sidebar-collapsed .collapse-btn svg { transform: rotate(180deg); }
         <div class="sub-title"><span class="sub-pill">Part A · 7 分</span>數位簽章運作流程圖</div>
         <div id="q6-dnd">
             <div class="diag-wrap">
-                <div class="canvas-stage" style="width:840px;height:368px;">
-                    <svg class="canvas-bg" viewBox="0 0 840 368" xmlns="http://www.w3.org/2000/svg">
+                <div class="canvas-stage" style="width:900px;height:400px;">
+                    <svg class="canvas-bg" viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg">
                         <defs>
                             <marker id="q6-arr-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                                 <path d="M0,1 L10,5 L0,9 z" fill="#334155"/>
@@ -1080,77 +1091,75 @@ body.sidebar-collapsed .collapse-btn svg { transform: rotate(180deg); }
                             </marker>
                         </defs>
                         <!-- 發送端 A -->
-                        <text x="150" y="52" text-anchor="middle" font-size="22" font-weight="700" fill="#dc2626">+</text>
-                        <line x1="76" y1="64" x2="76" y2="108" stroke="#334155" stroke-width="1.8" marker-end="url(#q6-arr-d)"/>
-                        <!-- 左漏斗輪廓 -->
-                        <polygon points="24,114 128,114 104,174 48,174" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
-                        <line x1="76" y1="174" x2="76" y2="208" stroke="#334155" stroke-width="1.8" marker-end="url(#q6-arr-d)"/>
-                        <!-- L 型加密粗箭頭 -->
-                        <polygon points="136,220 218,220 218,90 206,90 230,68 254,90 242,90 242,240 136,240" fill="#fed7aa" stroke="#ea580c" stroke-width="1.4"/>
-                        <text x="230" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">加</text>
-                        <text x="230" y="166" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">密</text>
-                        <!-- 加密金鑰連接線 -->
-                        <line x1="258" y1="156" x2="245" y2="156" stroke="#c2410c" stroke-width="2"/>
-                        <text x="322" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="#9a3412">🔑 加密用金鑰</text>
+                        <text x="148" y="52" text-anchor="middle" font-size="22" font-weight="700" fill="#dc2626">+</text>
+                        <line x1="76" y1="63" x2="76" y2="108" stroke="#334155" stroke-width="1.8" marker-end="url(#q6-arr-d)"/>
+                        <!-- A 端漏斗輪廓（挖空） -->
+                        <polygon points="24,112 128,112 104,174 48,174" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+                        <line x1="76" y1="174" x2="76" y2="212" stroke="#334155" stroke-width="1.8" marker-end="url(#q6-arr-d)"/>
+                        <!-- L 型大橘箭頭（動作挖空） -->
+                        <polygon points="134,226 212,226 212,92 198,92 230,68 262,92 248,92 248,246 134,246" fill="#fed7aa" stroke="#ea580c" stroke-width="1.4"/>
+                        <!-- A 端金鑰連接線與中性標籤 -->
+                        <line x1="282" y1="158" x2="265" y2="158" stroke="#c2410c" stroke-width="2"/>
+                        <text x="338" y="126" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">🔑 金鑰 ?</text>
 
-                        <path d="M22,272 Q22,288 100,288 L156,288 Q180,288 180,302 Q180,288 204,288 L260,288 Q338,288 338,272" fill="none" stroke="#64748b" stroke-width="1.6"/>
-                        <text x="180" y="328" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">A（發送端）</text>
+                        <path d="M22,282 Q22,298 104,298 L175,298 Q199,298 199,312 Q199,298 223,298 L294,298 Q376,298 376,282" fill="none" stroke="#64748b" stroke-width="1.6"/>
+                        <text x="199" y="338" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">A（發送端）</text>
 
                         <!-- 中間傳送 -->
-                        <text x="358" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">傳送</text>
-                        <polyline points="300,44 342,44 335,54 374,38 367,48 416,48" fill="none" stroke="#ef4444" stroke-width="2.2" marker-end="url(#q6-arr-r)"/>
+                        <text x="364" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">傳送</text>
+                        <polyline points="296,44 346,44 339,54 382,38 375,48 430,48" fill="none" stroke="#ef4444" stroke-width="2.2" marker-end="url(#q6-arr-r)"/>
 
                         <!-- 接收端 B -->
-                        <text x="556" y="52" text-anchor="middle" font-size="22" font-weight="700" fill="#dc2626">+</text>
-                        <!-- 左支：M' -> Hash -> H'' -->
-                        <line x1="482" y1="64" x2="482" y2="106" stroke="#334155" stroke-width="1.8" marker-end="url(#q6-arr-d)"/>
-                        <g transform="translate(450,112)">
-                            <polygon points="0,8 64,8 45,58 19,58" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5"/>
-                            <ellipse cx="32" cy="8" rx="32" ry="7" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5"/>
-                            <text x="32" y="39" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Hash</text>
-                        </g>
-                        <line x1="482" y1="170" x2="482" y2="206" stroke="#334155" stroke-width="1.8" marker-end="url(#q6-arr-d)"/>
+                        <text x="562" y="52" text-anchor="middle" font-size="22" font-weight="700" fill="#dc2626">+</text>
+                        <!-- B 端左支：M' -> 漏斗（挖空） -> H'' -->
+                        <line x1="488" y1="63" x2="488" y2="108" stroke="#334155" stroke-width="1.8" marker-end="url(#q6-arr-d)"/>
+                        <polygon points="436,112 540,112 516,174 460,174" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+                        <line x1="488" y1="174" x2="488" y2="224" stroke="#334155" stroke-width="1.8" marker-end="url(#q6-arr-d)"/>
 
-                        <!-- 右支：S' -> 解密 -> H' -->
-                        <polygon points="622,68 646,68 646,112 658,112 634,132 610,112 622,112" fill="#fed7aa" stroke="#ea580c" stroke-width="1.4"/>
-                        <text x="634" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c2410c">解</text>
-                        <text x="634" y="104" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c2410c">密</text>
-                        <line x1="686" y1="98" x2="650" y2="98" stroke="#c2410c" stroke-width="2"/>
-                        <text x="752" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#9a3412">🔑 解密用金鑰</text>
+                        <!-- B 端右支：S' -> 大橘箭頭（動作挖空） -> H' -->
+                        <polygon points="628,68 664,68 664,126 678,126 646,146 614,126 628,126" fill="#fed7aa" stroke="#ea580c" stroke-width="1.4"/>
+                        <line x1="706" y1="102" x2="681" y2="102" stroke="#c2410c" stroke-width="2"/>
+                        <text x="766" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">🔑 金鑰 ?</text>
 
                         <!-- H' -> 菱形 & H'' -> 菱形 -->
-                        <line x1="634" y1="174" x2="634" y2="190" stroke="#334155" stroke-width="1.8" marker-end="url(#q6-arr-d)"/>
-                        <line x1="544" y1="234" x2="562" y2="234" stroke="#334155" stroke-width="1.8" marker-end="url(#q6-arr-d)"/>
-                        <!-- 菱形 -->
-                        <polygon points="634,192 708,234 634,276 560,234" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
-                        <!-- No -> 捨棄 -->
-                        <line x1="708" y1="234" x2="748" y2="234" stroke="#334155" stroke-width="1.8" marker-end="url(#q6-arr-d)"/>
-                        <text x="726" y="224" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">No</text>
-                        <!-- Yes -> 正確 -->
-                        <line x1="634" y1="276" x2="634" y2="306" stroke="#15803d" stroke-width="1.8" marker-end="url(#q6-arr-g)"/>
-                        <text x="654" y="295" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">Yes</text>
+                        <line x1="646" y1="188" x2="646" y2="204" stroke="#334155" stroke-width="1.8" marker-end="url(#q6-arr-d)"/>
+                        <line x1="542" y1="248" x2="566" y2="248" stroke="#334155" stroke-width="1.8" marker-end="url(#q6-arr-d)"/>
+                        <!-- 菱形底框 -->
+                        <polygon points="646,206 724,248 646,290 568,248" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+                        <!-- No 分支 -->
+                        <line x1="724" y1="248" x2="768" y2="248" stroke="#334155" stroke-width="1.8" marker-end="url(#q6-arr-d)"/>
+                        <text x="746" y="238" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">No</text>
+                        <!-- Yes 分支 -->
+                        <line x1="646" y1="290" x2="646" y2="326" stroke="#15803d" stroke-width="1.8" marker-end="url(#q6-arr-g)"/>
+                        <text x="666" y="312" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">Yes</text>
 
-                        <path d="M418,272 Q418,288 468,288 L496,288 Q514,288 514,302 Q514,288 532,288 L566,288" fill="none" stroke="#64748b" stroke-width="1.6"/>
-                        <text x="514" y="328" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">B（接收端）</text>
+                        <path d="M434,282 Q434,298 474,298 L490,298 Q508,298 508,312 Q508,298 526,298 L572,298" fill="none" stroke="#64748b" stroke-width="1.6"/>
+                        <text x="508" y="338" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">B（接收端）</text>
                     </svg>
-                    <div class="cnode cn-pink c-pos" style="left:76px;top:44px;width:104px;height:38px;">訊息 M</div>
-                    <div class="d-slot c-pos" style="left:230px;top:44px;width:128px;height:40px;" data-group="q6-pool" data-accept="sig_s" data-hint="加密產出？"><span class="hint">加密產出？</span></div>
-                    <div class="d-slot c-pos" style="left:76px;top:144px;width:96px;height:36px;" data-group="q6-pool" data-accept="funnel" data-hint="漏斗元件？"><span class="hint">漏斗元件？</span></div>
-                    <div class="cnode cn-pink c-pos" style="left:76px;top:230px;width:108px;height:38px;">雜湊值 H</div>
-                    <div class="d-slot c-pos" style="left:322px;top:156px;width:128px;height:44px;" data-group="q6-pool" data-accept="a_priv" data-hint="哪一把鑰匙？"><span class="hint">哪一把鑰匙？</span></div>
 
-                    <div class="cnode cn-pink c-pos" style="left:482px;top:44px;width:108px;height:38px;">訊息 M'</div>
-                    <div class="cnode cn-yellow c-pos" style="left:634px;top:44px;width:124px;height:38px;">數位簽章 S'</div>
-                    <div class="d-slot c-pos" style="left:752px;top:98px;width:128px;height:44px;" data-group="q6-pool" data-accept="a_pub" data-hint="哪一把鑰匙？"><span class="hint">哪一把鑰匙？</span></div>
-                    <div class="d-slot c-pos" style="left:634px;top:154px;width:118px;height:38px;" data-group="q6-pool" data-accept="hp" data-hint="解密還原？"><span class="hint">解密還原？</span></div>
-                    <div class="d-slot c-pos" style="left:482px;top:232px;width:118px;height:40px;" data-group="q6-pool" data-accept="hpp" data-hint="重算得到？"><span class="hint">重算得到？</span></div>
-                    <div class="d-slot c-pos" style="left:634px;top:234px;width:102px;height:38px;" data-group="q6-pool" data-accept="cmp" data-hint="比對條件？"><span class="hint">比對條件？</span></div>
-                    <div class="cnode cn-red c-pos" style="left:784px;top:234px;width:62px;height:36px;">捨棄</div>
-                    <div class="cnode cn-green c-pos" style="left:634px;top:330px;width:68px;height:34px;">正確</div>
+                    <!-- A 端起點（保留定位）與空格 -->
+                    <div class="cnode cn-pink c-pos" style="left:76px;top:44px;width:100px;height:38px;">訊息 M</div>
+                    <div class="d-slot c-pos" style="left:230px;top:44px;width:118px;height:38px;" data-group="q6-pool" data-accept="sig_s" data-hint="空格"><span class="hint">空格</span></div>
+                    <div class="d-slot compact c-pos" style="left:76px;top:144px;width:82px;height:34px;" data-group="q6-pool" data-accept="hash" data-hint="元件 ?"><span class="hint">元件 ?</span></div>
+                    <div class="d-slot c-pos" style="left:76px;top:236px;width:108px;height:38px;" data-group="q6-pool" data-accept="h" data-hint="空格"><span class="hint">空格</span></div>
+                    <div class="d-slot compact c-pos" style="left:230px;top:158px;width:66px;height:34px;" data-group="q6-pool" data-accept="enc" data-hint="動作 ?"><span class="hint">動作 ?</span></div>
+                    <div class="d-slot c-pos" style="left:338px;top:158px;width:108px;height:38px;" data-group="q6-pool" data-accept="a_priv" data-hint="金鑰 ?"><span class="hint">金鑰 ?</span></div>
+
+                    <!-- B 端起點（保留定位）與空格 -->
+                    <div class="cnode cn-pink c-pos" style="left:488px;top:44px;width:100px;height:38px;">訊息 M'</div>
+                    <div class="d-slot c-pos" style="left:646px;top:44px;width:120px;height:38px;" data-group="q6-pool" data-accept="sig_sp" data-hint="空格"><span class="hint">空格</span></div>
+                    <div class="d-slot compact c-pos" style="left:488px;top:144px;width:82px;height:34px;" data-group="q6-pool" data-accept="hash" data-hint="元件 ?"><span class="hint">元件 ?</span></div>
+                    <div class="d-slot compact c-pos" style="left:646px;top:102px;width:66px;height:34px;" data-group="q6-pool" data-accept="dec" data-hint="動作 ?"><span class="hint">動作 ?</span></div>
+                    <div class="d-slot c-pos" style="left:766px;top:102px;width:112px;height:38px;" data-group="q6-pool" data-accept="a_pub" data-hint="金鑰 ?"><span class="hint">金鑰 ?</span></div>
+                    <div class="d-slot c-pos" style="left:646px;top:170px;width:110px;height:36px;" data-group="q6-pool" data-accept="hp" data-hint="空格"><span class="hint">空格</span></div>
+                    <div class="d-slot c-pos" style="left:488px;top:248px;width:108px;height:38px;" data-group="q6-pool" data-accept="hpp" data-hint="空格"><span class="hint">空格</span></div>
+                    <div class="d-slot c-pos" style="left:646px;top:248px;width:102px;height:36px;" data-group="q6-pool" data-accept="cmp" data-hint="條件 ?"><span class="hint">條件 ?</span></div>
+                    <div class="d-slot c-pos" style="left:816px;top:248px;width:84px;height:36px;" data-group="q6-pool" data-accept="drop" data-hint="結果 ?"><span class="hint">結果 ?</span></div>
+                    <div class="d-slot c-pos" style="left:646px;top:350px;width:88px;height:36px;" data-group="q6-pool" data-accept="ok" data-hint="結果 ?"><span class="hint">結果 ?</span></div>
                 </div>
                 <div class="scroll-hint">← 左右滑動查看完整流程圖 →</div>
             </div>
-            <div class="dnd-pool" id="q6-pool"><span class="dnd-pool-label">方塊庫（共 9 塊，含 2 個干擾項：B 的公鑰／B 的私鑰）</span></div>
+            <div class="dnd-pool" id="q6-pool"><span class="dnd-pool-label">方塊庫</span></div>
         </div>
 
         <div class="sub-title"><span class="sub-pill">Part B · 3 分</span>必考觀念判斷：數位簽章能達成哪些資訊安全目標？（複選）</div>
@@ -1166,7 +1175,7 @@ body.sidebar-collapsed .collapse-btn svg { transform: rotate(180deg); }
             <strong>第 6 題｜詳解：</strong>
             <ul>
                 <li><strong>簽章產生（A）</strong>：<code>M → Hash 漏斗 → 雜湊值 H</code> → 用 <strong>A 的私鑰</strong>加密 <code>H</code>（只加密固定長度雜湊值，運算快）→ 產生 <code>數位簽章 S</code>，與明文 <code>M</code> 一併送出。</li>
-                <li><strong>簽章驗證（B）</strong>：<code>S'</code> 用 <strong>A 的公鑰</strong>解密還原 <code>H'</code>；<code>M'</code> 經相同 <code>Hash</code> 重算得 <code>H''</code>；比對 <code>H' = H'' ?</code>。</li>
+                <li><strong>簽章驗證（B）</strong>：<code>S'</code> 用 <strong>A 的公鑰</strong>解密還原 <code>H'</code>；<code>M'</code> 經相同 <code>Hash</code> 重算得 <code>H''</code>；比對 <code>H' = H'' ?</code>（<code>Yes → 正確</code>、<code>No → 捨棄</code>）。</li>
                 <li><strong>目標陷阱</strong>：✅ <strong>完整性</strong>、✅ <strong>不可否認性</strong>；❌ <strong>不達私密性</strong>（<code>M</code> 仍為明文）。</li>
             </ul>
         </div>
@@ -1175,7 +1184,7 @@ body.sidebar-collapsed .collapse-btn svg { transform: rotate(180deg); }
     <!-- ==================== Q7 ==================== -->
     <section class="card qcard" id="q7">
         <h3>第 7 題｜TCP Three-way Handshake 三向交握（10 分）<span class="tag tag-p">時序圖拼裝</span><span class="q-badge" id="q7-badge"></span></h3>
-        <p class="q-desc">依序填入三次交握的<strong>旗標</strong>（<code>SYN → SYN+ACK → ACK</code>）與對應的 <strong>Seq / Ack 序號邏輯</strong>（共 6 格）。</p>
+        <p class="q-desc">依序填入三次交握的<strong>旗標</strong>、<strong>Seq / Ack 序號邏輯</strong>，以及 Client／Server 兩側的<strong>連線狀態變化</strong>（共 10 格，每格 1 分）。</p>
         <div class="q-tools">
             <button class="btn" onclick="checkQ(7)">檢查答案</button>
             <button class="btn btn-outline" onclick="resetQ(7)">重設本題</button>
@@ -1196,7 +1205,10 @@ body.sidebar-collapsed .collapse-btn svg { transform: rotate(180deg); }
                             <div class="seq-state-cell"><span class="state-pill sp-gray">LISTEN</span></div>
                         </div>
                         <div class="seq-row">
-                            <div class="seq-state-cell"><span class="state-pill sp-blue">SYN-SENT</span><span class="state-note">Send SYN</span></div>
+                            <div class="seq-state-cell">
+                                <div class="d-slot" data-group="q7-st" data-accept="syn_sent" data-hint="Client 狀態 ?"><span class="hint">Client 狀態 ?</span></div>
+                                <span class="state-note post-grade-note">Send SYN</span>
+                            </div>
                             <div class="seq-mid">
                                 <div class="seq-slots-pair">
                                     <span class="seq-step-num">①</span>
@@ -1207,10 +1219,13 @@ body.sidebar-collapsed .collapse-btn svg { transform: rotate(180deg); }
                                     <svg viewBox="0 0 360 14" preserveAspectRatio="none"><line x1="0" y1="7" x2="346" y2="7" stroke="#2563eb" stroke-width="3"/><polygon points="344,1 360,7 344,13" fill="#2563eb"/></svg>
                                 </div>
                             </div>
-                            <div class="seq-state-cell"><span class="state-pill sp-amber">SYN-RECEIVED</span><span class="state-note">收到 SYN</span></div>
+                            <div class="seq-state-cell">
+                                <div class="d-slot" data-group="q7-st" data-accept="syn_rcvd" data-hint="Server 狀態 ?"><span class="hint">Server 狀態 ?</span></div>
+                                <span class="state-note post-grade-note">收到 SYN</span>
+                            </div>
                         </div>
                         <div class="seq-row">
-                            <div class="seq-state-cell"><span class="state-note">收到後確認回覆</span></div>
+                            <div class="seq-state-cell"><span class="state-note post-grade-note">收到後確認回覆</span></div>
                             <div class="seq-mid">
                                 <div class="seq-slots-pair">
                                     <span class="seq-step-num" style="color:#c92a2a;">②</span>
@@ -1221,10 +1236,12 @@ body.sidebar-collapsed .collapse-btn svg { transform: rotate(180deg); }
                                     <svg viewBox="0 0 360 14" preserveAspectRatio="none"><line x1="14" y1="7" x2="360" y2="7" stroke="#c92a2a" stroke-width="3"/><polygon points="16,1 0,7 16,13" fill="#c92a2a"/></svg>
                                 </div>
                             </div>
-                            <div class="seq-state-cell"><span class="state-note">Send SYN, ACK</span></div>
+                            <div class="seq-state-cell"><span class="state-note post-grade-note">Send SYN, ACK</span></div>
                         </div>
                         <div class="seq-row">
-                            <div class="seq-state-cell"><span class="state-pill sp-green">ESTABLISHED</span></div>
+                            <div class="seq-state-cell">
+                                <div class="d-slot" data-group="q7-st" data-accept="established" data-hint="Client 狀態 ?"><span class="hint">Client 狀態 ?</span></div>
+                            </div>
                             <div class="seq-mid">
                                 <div class="seq-slots-pair">
                                     <span class="seq-step-num">③</span>
@@ -1235,14 +1252,17 @@ body.sidebar-collapsed .collapse-btn svg { transform: rotate(180deg); }
                                     <svg viewBox="0 0 360 14" preserveAspectRatio="none"><line x1="0" y1="7" x2="346" y2="7" stroke="#2563eb" stroke-width="3"/><polygon points="344,1 360,7 344,13" fill="#2563eb"/></svg>
                                 </div>
                             </div>
-                            <div class="seq-state-cell"><span class="state-pill sp-green">ESTABLISHED</span></div>
+                            <div class="seq-state-cell">
+                                <div class="d-slot" data-group="q7-st" data-accept="established" data-hint="Server 狀態 ?"><span class="hint">Server 狀態 ?</span></div>
+                            </div>
                         </div>
                     </div>
                 </div>
                 <div class="scroll-hint">← 左右滑動查看完整時序圖 →</div>
             </div>
-            <div class="dnd-pool" id="q7-flag-pool"><span class="dnd-pool-label">旗標方塊庫（填入左側「旗標」空格，含 1 個干擾項）</span></div>
-            <div class="dnd-pool" id="q7-seq-pool"><span class="dnd-pool-label">序號邏輯方塊庫（填入右側「Seq / Ack」空格，含 1 個干擾項）</span></div>
+            <div class="dnd-pool" id="q7-flag-pool"><span class="dnd-pool-label">旗標方塊庫</span></div>
+            <div class="dnd-pool" id="q7-seq-pool"><span class="dnd-pool-label">序號邏輯方塊庫</span></div>
+            <div class="dnd-pool" id="q7-st-pool"><span class="dnd-pool-label">狀態方塊庫</span></div>
         </div>
 
         <div class="q-feedback" id="q7-fb"></div>
@@ -1259,7 +1279,7 @@ body.sidebar-collapsed .collapse-btn svg { transform: rotate(180deg); }
     <!-- ==================== Q8 ==================== -->
     <section class="card qcard" id="q8">
         <h3>第 8 題｜TCP Half Close 半關閉與四向揮手（10 分）<span class="tag tag-d">手繪必考</span><span class="tag tag-p">時序圖 + 狀態</span><span class="q-badge" id="q8-badge"></span></h3>
-        <p class="q-desc">依序拼裝四向揮手封包與中間的 <strong>Half-Close 半關閉區間</strong>（5 格），並將三個關鍵狀態（<code>FIN_WAIT_2</code>、<code>CLOSE_WAIT</code>、<code>TIME_WAIT</code>）配對到左右時間軸（3 格），共 8 格。</p>
+        <p class="q-desc">依序拼裝四向揮手封包、中間區間說明，以及左右兩側的連線狀態變化（共 10 格，每格 1 分）。</p>
         <div class="q-tools">
             <button class="btn" onclick="checkQ(8)">檢查答案</button>
             <button class="btn btn-outline" onclick="resetQ(8)">重設本題</button>
@@ -1280,56 +1300,60 @@ body.sidebar-collapsed .collapse-btn svg { transform: rotate(180deg); }
                             <div class="seq-state-cell"><span class="state-pill sp-green">ESTABLISHED</span></div>
                         </div>
                         <div class="seq-row">
-                            <div class="seq-state-cell"><span class="state-pill sp-blue">FIN_WAIT_1</span></div>
+                            <div class="seq-state-cell">
+                                <div class="d-slot" data-group="q8-st" data-accept="fin_wait_1" data-hint="Client 狀態 ?"><span class="hint">Client 狀態 ?</span></div>
+                            </div>
                             <div class="seq-mid">
-                                <div class="d-slot" style="width:100%;max-width:290px;" data-group="q8-pkt" data-accept="p1" data-hint="拖入第 ① 步封包"><span class="hint">拖入第 ① 步封包</span></div>
+                                <div class="d-slot" style="width:100%;max-width:290px;" data-group="q8-pkt" data-accept="p1" data-hint="第 ① 步封包"><span class="hint">第 ① 步封包</span></div>
                                 <div class="seq-arrow-line">
                                     <svg viewBox="0 0 360 14" preserveAspectRatio="none"><line x1="0" y1="7" x2="346" y2="7" stroke="#2563eb" stroke-width="3"/><polygon points="344,1 360,7 344,13" fill="#2563eb"/></svg>
                                 </div>
                             </div>
                             <div class="seq-state-cell">
-                                <div class="d-slot" data-group="q8-st" data-accept="close_wait" data-hint="Server 狀態？"><span class="hint">Server 狀態？</span></div>
+                                <div class="d-slot" data-group="q8-st" data-accept="close_wait" data-hint="Server 狀態 ?"><span class="hint">Server 狀態 ?</span></div>
                             </div>
                         </div>
                         <div class="seq-row">
                             <div class="seq-state-cell">
-                                <div class="d-slot" data-group="q8-st" data-accept="fin_wait_2" data-hint="Client 狀態？"><span class="hint">Client 狀態？</span></div>
+                                <div class="d-slot" data-group="q8-st" data-accept="fin_wait_2" data-hint="Client 狀態 ?"><span class="hint">Client 狀態 ?</span></div>
                             </div>
                             <div class="seq-mid">
-                                <div class="d-slot" style="width:100%;max-width:290px;" data-group="q8-pkt" data-accept="p2" data-hint="拖入第 ② 步封包"><span class="hint">拖入第 ② 步封包</span></div>
+                                <div class="d-slot" style="width:100%;max-width:290px;" data-group="q8-pkt" data-accept="p2" data-hint="第 ② 步封包"><span class="hint">第 ② 步封包</span></div>
                                 <div class="seq-arrow-line">
                                     <svg viewBox="0 0 360 14" preserveAspectRatio="none"><line x1="14" y1="7" x2="360" y2="7" stroke="#7c3aed" stroke-width="3"/><polygon points="16,1 0,7 16,13" fill="#7c3aed"/></svg>
                                 </div>
                             </div>
-                            <div class="seq-state-cell"><span class="state-note">維持上方狀態</span></div>
+                            <div class="seq-state-cell"><span class="state-note post-grade-note">維持上方狀態</span></div>
                         </div>
                         <div class="seq-row">
-                            <div class="seq-state-cell"><span class="state-note">不再送資料<br>僅接收</span></div>
+                            <div class="seq-state-cell"><span class="state-note post-grade-note">不再送資料<br>僅接收</span></div>
                             <div class="seq-mid">
                                 <div class="seq-hc-band">
-                                    <div class="d-slot" data-group="q8-pkt" data-accept="p_hc" data-hint="拖入中間區間說明"><span class="hint">拖入中間區間說明</span></div>
-                                    <span class="seq-hc-sub">←── DATA 封包 ／ 剩餘 DATA … ───</span>
+                                    <div class="d-slot" data-group="q8-pkt" data-accept="p_hc" data-hint="中間區間說明"><span class="hint">中間區間說明</span></div>
+                                    <span class="seq-hc-sub post-grade-note">←── DATA 封包 ／ 剩餘 DATA … ───</span>
                                 </div>
                             </div>
-                            <div class="seq-state-cell"><span class="state-note">把剩餘資料<br>繼續送完</span></div>
+                            <div class="seq-state-cell"><span class="state-note post-grade-note">把剩餘資料<br>繼續送完</span></div>
                         </div>
                         <div class="seq-row">
                             <div class="seq-state-cell">
-                                <div class="d-slot" data-group="q8-st" data-accept="time_wait" data-hint="Client 狀態？"><span class="hint">Client 狀態？</span></div>
-                                <span class="state-note">（等待 2MSL）</span>
+                                <div class="d-slot" data-group="q8-st" data-accept="time_wait" data-hint="Client 狀態 ?"><span class="hint">Client 狀態 ?</span></div>
+                                <span class="state-note post-grade-note">（等待 2MSL）</span>
                             </div>
                             <div class="seq-mid">
-                                <div class="d-slot" style="width:100%;max-width:290px;" data-group="q8-pkt" data-accept="p3" data-hint="拖入第 ③ 步封包"><span class="hint">拖入第 ③ 步封包</span></div>
+                                <div class="d-slot" style="width:100%;max-width:290px;" data-group="q8-pkt" data-accept="p3" data-hint="第 ③ 步封包"><span class="hint">第 ③ 步封包</span></div>
                                 <div class="seq-arrow-line">
                                     <svg viewBox="0 0 360 14" preserveAspectRatio="none"><line x1="14" y1="7" x2="360" y2="7" stroke="#dc2626" stroke-width="3"/><polygon points="16,1 0,7 16,13" fill="#dc2626"/></svg>
                                 </div>
                             </div>
-                            <div class="seq-state-cell"><span class="state-pill sp-red">LAST_ACK</span></div>
+                            <div class="seq-state-cell">
+                                <div class="d-slot" data-group="q8-st" data-accept="last_ack" data-hint="Server 狀態 ?"><span class="hint">Server 狀態 ?</span></div>
+                            </div>
                         </div>
                         <div class="seq-row">
-                            <div class="seq-state-cell"><span class="state-pill sp-gray">CLOSED</span><span class="state-note">2MSL 後</span></div>
+                            <div class="seq-state-cell"><span class="state-pill sp-gray">CLOSED</span><span class="state-note post-grade-note">2MSL 後</span></div>
                             <div class="seq-mid">
-                                <div class="d-slot" style="width:100%;max-width:290px;" data-group="q8-pkt" data-accept="p4" data-hint="拖入第 ④ 步封包"><span class="hint">拖入第 ④ 步封包</span></div>
+                                <div class="d-slot" style="width:100%;max-width:290px;" data-group="q8-pkt" data-accept="p4" data-hint="第 ④ 步封包"><span class="hint">第 ④ 步封包</span></div>
                                 <div class="seq-arrow-line">
                                     <svg viewBox="0 0 360 14" preserveAspectRatio="none"><line x1="0" y1="7" x2="346" y2="7" stroke="#2563eb" stroke-width="3"/><polygon points="344,1 360,7 344,13" fill="#2563eb"/></svg>
                                 </div>
@@ -1340,8 +1364,8 @@ body.sidebar-collapsed .collapse-btn svg { transform: rotate(180deg); }
                 </div>
                 <div class="scroll-hint">← 左右滑動查看完整時序圖 →</div>
             </div>
-            <div class="dnd-pool" id="q8-pkt-pool"><span class="dnd-pool-label">封包與區間方塊庫（共 5 塊，填入中間時序箭頭與虛線框）</span></div>
-            <div class="dnd-pool" id="q8-st-pool"><span class="dnd-pool-label">關鍵狀態方塊庫（共 3 塊，填入左右兩側時間軸）</span></div>
+            <div class="dnd-pool" id="q8-pkt-pool"><span class="dnd-pool-label">封包與區間方塊庫</span></div>
+            <div class="dnd-pool" id="q8-st-pool"><span class="dnd-pool-label">狀態方塊庫</span></div>
         </div>
 
         <div class="q-feedback" id="q8-fb"></div>
@@ -1372,8 +1396,8 @@ body.sidebar-collapsed .collapse-btn svg { transform: rotate(180deg); }
                 <h4>1. Public Key System</h4>
                 <div class="ag-sub">公開金鑰系統（填 2 個不重複）</div>
                 <div class="algo-inputs">
-                    <input type="text" class="fill-input" id="q9-pub-1" placeholder="演算法 1" autocomplete="off">
-                    <input type="text" class="fill-input" id="q9-pub-2" placeholder="演算法 2" autocomplete="off">
+                    <input type="text" class="fill-input" id="q9-pub-1" placeholder="請輸入答案" autocomplete="off">
+                    <input type="text" class="fill-input" id="q9-pub-2" placeholder="請輸入答案" autocomplete="off">
                 </div>
                 <div class="algo-msg" id="q9-pub-msg"></div>
             </div>
@@ -1381,8 +1405,8 @@ body.sidebar-collapsed .collapse-btn svg { transform: rotate(180deg); }
                 <h4>2. Private Key System</h4>
                 <div class="ag-sub">秘密金鑰系統（填 2 個不重複）</div>
                 <div class="algo-inputs">
-                    <input type="text" class="fill-input" id="q9-priv-1" placeholder="演算法 1" autocomplete="off">
-                    <input type="text" class="fill-input" id="q9-priv-2" placeholder="演算法 2" autocomplete="off">
+                    <input type="text" class="fill-input" id="q9-priv-1" placeholder="請輸入答案" autocomplete="off">
+                    <input type="text" class="fill-input" id="q9-priv-2" placeholder="請輸入答案" autocomplete="off">
                 </div>
                 <div class="algo-msg" id="q9-priv-msg"></div>
             </div>
@@ -1390,8 +1414,8 @@ body.sidebar-collapsed .collapse-btn svg { transform: rotate(180deg); }
                 <h4>3. Hash Function</h4>
                 <div class="ag-sub">雜湊函數（填 2 個不重複）</div>
                 <div class="algo-inputs">
-                    <input type="text" class="fill-input" id="q9-hash-1" placeholder="演算法 1" autocomplete="off">
-                    <input type="text" class="fill-input" id="q9-hash-2" placeholder="演算法 2" autocomplete="off">
+                    <input type="text" class="fill-input" id="q9-hash-1" placeholder="請輸入答案" autocomplete="off">
+                    <input type="text" class="fill-input" id="q9-hash-2" placeholder="請輸入答案" autocomplete="off">
                 </div>
                 <div class="algo-msg" id="q9-hash-msg"></div>
             </div>
@@ -2600,8 +2624,10 @@ function checkQ2() {
     document.getElementById('q2-calc-res').innerHTML =
         (calcOk ? '✅ 正確！' : '❌ 應為 <strong>' + ans + '</strong> 把。') +
         '驗算：' + q2N + ' × (' + q2N + ' − 1) ÷ 2 = ' + ans;
-    const pts = a.ok + (calcOk ? 3 : 0);
-    setResult(2, pts, '流程圖答對 ' + a.ok + ' / ' + a.total + ' 格，計算題' + (calcOk ? '正確（+3 分）' : '錯誤（+0 分）') + '，共得 ' + pts + ' / 10 分。');
+    const aPts = Math.round(a.ok / a.total * 7);
+    const pts = aPts + (calcOk ? 3 : 0);
+    document.getElementById('q2').classList.add('is-graded');
+    setResult(2, pts, '流程圖答對 ' + a.ok + ' / ' + a.total + ' 格（' + aPts + '/7 分），計算題' + (calcOk ? '正確（+3 分）' : '錯誤（+0 分）') + '，共得 ' + pts + ' / 10 分。');
     document.getElementById('q2-exp').classList.add('show');
 }
 
@@ -2618,15 +2644,18 @@ function checkQ3() {
         (calcOk ? '✅ 正確！' : '❌ 應為 <strong>' + ans + '</strong> 把。') +
         '驗算：2 × ' + q3N + ' = ' + ans + '（對照秘密金鑰需 ' + sym + ' 把）';
     const c = gradeCheckboxGroup('q3-checks');
-    const cPts = Math.round(c.right / c.total * 4);
-    const pts = a.ok + (calcOk ? 3 : 0) + cPts;
-    setResult(3, pts, '流程圖 ' + a.ok + '/3 格，計算題' + (calcOk ? '正確' : '錯誤') + '，優缺點多選 ' + cPts + '/4 分' + (c.anyChecked ? '' : '（未勾選）') + '，共得 ' + pts + ' / 10 分。');
+    const aPts = Math.round(a.ok / a.total * 4);
+    const cPts = Math.round(c.right / c.total * 3);
+    const pts = aPts + (calcOk ? 3 : 0) + cPts;
+    document.getElementById('q3').classList.add('is-graded');
+    setResult(3, pts, '流程圖 ' + a.ok + '/' + a.total + ' 格（' + aPts + '/4 分），計算題' + (calcOk ? '正確' : '錯誤') + '，優缺點多選 ' + cPts + '/3 分' + (c.anyChecked ? '' : '（未勾選）') + '，共得 ' + pts + ' / 10 分。');
     document.getElementById('q3-exp').classList.add('show');
 }
 
 function checkQ4() {
     const a = gradeSlots('#q4-dnd');
-    const pts = a.ok;
+    const pts = Math.round(a.ok / a.total * 10);
+    document.getElementById('q4').classList.add('is-graded');
     setResult(4, pts, '雜湊流程圖答對 ' + a.ok + ' / ' + a.total + ' 格（得 ' + pts + ' / 10 分）。');
     document.getElementById('q4-exp').classList.add('show');
 }
@@ -2637,7 +2666,7 @@ function checkQ5() {
     const hintBox = document.getElementById('q5-hint');
     const diagEl = document.getElementById('q5-diag');
     if (a.ok < a.total) {
-        const vals = Array.from(document.querySelectorAll('#q5-dnd .d-slot')).map(s => {
+        const vals = Array.from(document.querySelectorAll('#q5-dnd .d-slot[data-role="key"]')).map(s => {
             const it = s.querySelector('.d-item');
             return it ? it.dataset.val : '';
         });
@@ -2652,7 +2681,8 @@ function checkQ5() {
     } else {
         hintBox.classList.remove('show');
     }
-    setResult(5, pts, '四把鑰匙答對 ' + a.ok + ' / ' + a.total + ' 把（得 ' + pts + ' / 10 分）。');
+    document.getElementById('q5').classList.add('is-graded');
+    setResult(5, pts, '雙重加解密流程圖答對 ' + a.ok + ' / ' + a.total + ' 格（得 ' + pts + ' / 10 分）。');
     document.getElementById('q5-exp').classList.add('show');
 }
 
@@ -2661,14 +2691,17 @@ function checkQ6() {
     const b = gradeCheckboxGroup('q6-checks');
     const confChecked = document.querySelector('#q6-conf-opt input').checked;
     document.getElementById('q6-trap').classList.toggle('show', confChecked);
-    const pts = a.ok + b.right;
-    setResult(6, pts, '流程圖 ' + a.ok + '/7 格，目標判斷 ' + b.right + '/3 分' + (b.anyChecked ? '' : '（未勾選）') + '，共得 ' + pts + ' / 10 分。');
+    const aPts = Math.round(a.ok / a.total * 7);
+    const pts = aPts + b.right;
+    document.getElementById('q6').classList.add('is-graded');
+    setResult(6, pts, '流程圖 ' + a.ok + '/' + a.total + ' 格（' + aPts + '/7 分），目標判斷 ' + b.right + '/3 分' + (b.anyChecked ? '' : '（未勾選）') + '，共得 ' + pts + ' / 10 分。');
     document.getElementById('q6-exp').classList.add('show');
 }
 
 function checkQ7() {
     const a = gradeSlots('#q7-dnd');
     const pts = Math.round(a.ok / a.total * 10);
+    document.getElementById('q7').classList.add('is-graded');
     setResult(7, pts, '三向交握時序圖答對 ' + a.ok + ' / ' + a.total + ' 格（得 ' + pts + ' / 10 分）。');
     document.getElementById('q7-exp').classList.add('show');
 }
@@ -2676,6 +2709,7 @@ function checkQ7() {
 function checkQ8() {
     const a = gradeSlots('#q8-dnd');
     const pts = Math.round(a.ok / a.total * 10);
+    document.getElementById('q8').classList.add('is-graded');
     setResult(8, pts, '半關閉時序圖與狀態答對 ' + a.ok + ' / ' + a.total + ' 格（得 ' + pts + ' / 10 分）。');
     document.getElementById('q8-exp').classList.add('show');
 }
@@ -2858,7 +2892,7 @@ function resetQ(n) {
         });
         document.getElementById('q6-trap').classList.remove('show');
     } else if (n === 7) {
-        resetSlotsAndPools(7, ['q7-flag-pool', 'q7-seq-pool']);
+        resetSlotsAndPools(7, ['q7-flag-pool', 'q7-seq-pool', 'q7-st-pool']);
     } else if (n === 8) {
         resetSlotsAndPools(8, ['q8-pkt-pool', 'q8-st-pool']);
     } else if (n === 9) {
@@ -2873,6 +2907,7 @@ function resetQ(n) {
         toggleAllRefs(false);
         syncQ10UI();
     }
+    sec.classList.remove('is-graded');
     document.getElementById('q' + n + '-exp').classList.remove('show');
     clearResult(n);
 }
@@ -2958,16 +2993,25 @@ buildPool('q2-pool', 'q2-pool', [
     { v: 'plain', l: '明文' },
     { v: 'plain', l: '明文' },
     { v: 'cipher', l: '密文' },
-    { v: 'cipher', l: '密文' }
+    { v: 'cipher', l: '密文' },
+    { v: 'enc', l: '加密' },
+    { v: 'dec', l: '解密' },
+    { v: 'hash_bad', l: '雜湊' }
 ]);
 
 buildPool('q3-pool', 'q3-pool', [
     { v: 'diff', l: '不同' },
     { v: 'same', l: '相同' },
-    { v: 'b_pub', l: '接收端公鑰（B 的公鑰）' },
-    { v: 'b_priv', l: '接收端私鑰（B 的私鑰）' },
-    { v: 'a_pub', l: '發送端公鑰（A 的公鑰）' },
-    { v: 'a_priv', l: '發送端私鑰（A 的私鑰）' }
+    { v: 'b_pub', l: 'B 的公鑰' },
+    { v: 'b_priv', l: 'B 的私鑰' },
+    { v: 'a_pub', l: 'A 的公鑰' },
+    { v: 'a_priv', l: 'A 的私鑰' },
+    { v: 'plain', l: '明文' },
+    { v: 'plain', l: '明文' },
+    { v: 'cipher', l: '密文' },
+    { v: 'cipher', l: '密文' },
+    { v: 'enc', l: '加密' },
+    { v: 'dec', l: '解密' }
 ]);
 
 buildPool('q4-pool', 'q4-pool', [
@@ -2979,41 +3023,73 @@ buildPool('q4-pool', 'q4-pool', [
     { v: 'hash', l: 'Hash' },
     { v: 'hpp', l: "雜湊值 H''" },
     { v: 'cmp', l: "H' = H'' ?" },
+    { v: 'cmp_bad', l: "H = H' ?" },
+    { v: 'cipher_bad', l: '密文' },
     { v: 'ok', l: '正確' },
     { v: 'drop', l: '捨棄' }
 ]);
 
 buildPool('q5-pool', 'q5-pool', [
-    { v: 'b_pub', l: '🔑 B 的公鑰' },
-    { v: 'a_priv', l: '🔑 A 的私鑰' },
-    { v: 'a_pub', l: '🔑 A 的公鑰' },
-    { v: 'b_priv', l: '🔑 B 的私鑰' }
+    { v: 'b_pub', l: 'B 的公鑰' },
+    { v: 'a_priv', l: 'A 的私鑰' },
+    { v: 'a_pub', l: 'A 的公鑰' },
+    { v: 'b_priv', l: 'B 的私鑰' },
+    { v: 'enc', l: '加密' },
+    { v: 'enc', l: '加密' },
+    { v: 'dec', l: '解密' },
+    { v: 'dec', l: '解密' },
+    { v: 'cipher', l: '密文' },
+    { v: 'cipher', l: '密文' },
+    { v: 'cipher', l: '密文' },
+    { v: 'cipher', l: '密文' },
+    { v: 'sec_bad', l: '秘密金鑰' },
+    { v: 'hash_bad', l: '雜湊' }
 ]);
 
 buildPool('q6-pool', 'q6-pool', [
-    { v: 'funnel', l: 'Hash 漏斗' },
-    { v: 'a_priv', l: 'A 的私鑰（加密）' },
+    { v: 'hash', l: 'Hash' },
+    { v: 'hash', l: 'Hash' },
+    { v: 'h', l: '雜湊值 H' },
     { v: 'sig_s', l: '數位簽章 S' },
-    { v: 'a_pub', l: 'A 的公鑰（解密）' },
+    { v: 'sig_sp', l: "數位簽章 S'" },
+    { v: 'enc', l: '加密' },
+    { v: 'dec', l: '解密' },
+    { v: 'a_priv', l: 'A 的私鑰' },
+    { v: 'a_pub', l: 'A 的公鑰' },
+    { v: 'b_pub', l: 'B 的公鑰' },
+    { v: 'b_priv', l: 'B 的私鑰' },
     { v: 'hp', l: "雜湊值 H'" },
     { v: 'hpp', l: "雜湊值 H''" },
     { v: 'cmp', l: "H' = H'' ?" },
-    { v: 'b_pub', l: 'B 的公鑰（加密）' },
-    { v: 'b_priv', l: 'B 的私鑰（解密）' }
+    { v: 'cmp_bad', l: "H = H' ?" },
+    { v: 'ok', l: '正確' },
+    { v: 'drop', l: '捨棄' }
 ]);
 
 buildPool('q7-flag-pool', 'q7-flag', [
     { v: 'syn', l: 'SYN' },
     { v: 'synack', l: 'SYN + ACK' },
     { v: 'ack', l: 'ACK' },
-    { v: 'fin', l: 'FIN' }
+    { v: 'fin', l: 'FIN' },
+    { v: 'rst', l: 'RST' }
 ]);
 
 buildPool('q7-seq-pool', 'q7-seq', [
     { v: 's1', l: 'Seq = x' },
     { v: 's2', l: 'Seq = y, Ack = x+1' },
     { v: 's3', l: 'Seq = x+1, Ack = y+1' },
-    { v: 'sw', l: 'Seq = x+1, Ack = y' }
+    { v: 'sw1', l: 'Seq = x+1, Ack = y' },
+    { v: 'sw2', l: 'Seq = x, Ack = x+1' }
+]);
+
+buildPool('q7-st-pool', 'q7-st', [
+    { v: 'syn_sent', l: 'SYN-SENT' },
+    { v: 'syn_rcvd', l: 'SYN-RECEIVED' },
+    { v: 'established', l: 'ESTABLISHED' },
+    { v: 'established', l: 'ESTABLISHED' },
+    { v: 'fin_wait_1', l: 'FIN_WAIT_1' },
+    { v: 'close_wait', l: 'CLOSE_WAIT' },
+    { v: 'time_wait', l: 'TIME_WAIT' }
 ]);
 
 buildPool('q8-pkt-pool', 'q8-pkt', [
@@ -3021,13 +3097,20 @@ buildPool('q8-pkt-pool', 'q8-pkt', [
     { v: 'p2', l: 'ACK (Ack = x+1)' },
     { v: 'p_hc', l: 'Half-Close 半關閉區間：Server 仍可持續傳送剩餘資料' },
     { v: 'p3', l: 'FIN (Seq = y, Ack = x+1)' },
-    { v: 'p4', l: 'ACK (Seq = x+1, Ack = y+1)' }
+    { v: 'p4', l: 'ACK (Seq = x+1, Ack = y+1)' },
+    { v: 'p_bad1', l: 'ACK (Ack = y+1)' },
+    { v: 'p_bad2', l: 'FIN (Seq = x+1, Ack = y)' },
+    { v: 'p_bad3', l: '全關閉區間：雙方立即停止傳送資料' }
 ]);
 
 buildPool('q8-st-pool', 'q8-st', [
+    { v: 'fin_wait_1', l: 'FIN_WAIT_1' },
     { v: 'fin_wait_2', l: 'FIN_WAIT_2' },
+    { v: 'time_wait', l: 'TIME_WAIT' },
     { v: 'close_wait', l: 'CLOSE_WAIT' },
-    { v: 'time_wait', l: 'TIME_WAIT' }
+    { v: 'last_ack', l: 'LAST_ACK' },
+    { v: 'syn_sent', l: 'SYN-SENT' },
+    { v: 'syn_rcvd', l: 'SYN-RECEIVED' }
 ]);
 
 wireAllSlots();

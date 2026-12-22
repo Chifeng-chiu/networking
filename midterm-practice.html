@@ -424,7 +424,7 @@ body.sidebar-collapsed .collapse-btn svg { transform: rotate(180deg); }
                     <div class="d-slot s32" data-accept="options|optionspadding" data-name="Options + Padding" data-hint="變動"><span class="hint">變動</span></div>
                 </div>
             </div>
-            <div class="dnd-pool" id="q1-pool"><span class="dnd-pool-label">方塊庫（拖曳或點擊後再點空格）</span></div>
+            <div class="dnd-pool" id="q1-pool"><span class="dnd-pool-label">方塊庫</span></div>
         </div>
         <div id="q1-fill" class="fill-list" style="display:none"></div>
         <div class="q-exp" id="q1-exp"><strong>第 1 題｜詳解（依列對照）：</strong>
@@ -454,11 +454,11 @@ body.sidebar-collapsed .collapse-btn svg { transform: rotate(180deg); }
             <div class="fill-item"><label>1c. Type = 08 00 裝載什麼封包？</label><input class="fill-input" id="q2-c" placeholder="請輸入答案"></div>
             <div class="fill-item"><label>2a. Source IP（十進位點分）</label><input class="fill-input" id="q2-d" placeholder="請輸入答案"></div>
             <div class="fill-item"><label>2b. Destination IP（十進位點分）</label><input class="fill-input" id="q2-e" placeholder="請輸入答案"></div>
-            <div class="fill-item"><label>3. 首 byte 45：Version = ?</label><input class="fill-input" id="q2-f" placeholder="數字"></div>
-            <div class="fill-item"><label>3. 首 byte 45：IHL = ?</label><input class="fill-input" id="q2-g" placeholder="數字"></div>
-            <div class="fill-item"><label>3. 標頭總長度（bytes）= ?</label><input class="fill-input" id="q2-h" placeholder="數字"></div>
+            <div class="fill-item"><label>3. 首 byte 45：Version = ?</label><input class="fill-input" id="q2-f" placeholder="請輸入答案"></div>
+            <div class="fill-item"><label>3. 首 byte 45：IHL = ?</label><input class="fill-input" id="q2-g" placeholder="請輸入答案"></div>
+            <div class="fill-item"><label>3. 標頭總長度（bytes）= ?</label><input class="fill-input" id="q2-h" placeholder="請輸入答案"></div>
             <div class="fill-item"><label>4. Payload 長度（bytes）= ?</label><input class="fill-input" id="q2-i" placeholder="請輸入答案"></div>
-            <div class="fill-item"><label>5. TTL（十進位）= ?</label><input class="fill-input" id="q2-j" placeholder="數字"></div>
+            <div class="fill-item"><label>5. TTL（十進位）= ?</label><input class="fill-input" id="q2-j" placeholder="請輸入答案"></div>
             <div class="fill-item"><label>6. Protocol = ?（下一層協定）</label><input class="fill-input" id="q2-k" placeholder="請輸入答案"></div>
         </div>
         <div class="q-exp" id="q2-exp"><strong>第 2 題｜詳解（依小題）：</strong>
@@ -506,7 +506,7 @@ body.sidebar-collapsed .collapse-btn svg { transform: rotate(180deg); }
                     <div class="d-slot s32" data-accept="destinationaddress|destaddress" data-name="Destination Address" data-hint="128b"><span class="hint">128b</span></div>
                 </div>
             </div>
-            <div class="dnd-pool" id="q3-pool"><span class="dnd-pool-label">方塊庫（拖曳或點擊後再點空格）</span></div>
+            <div class="dnd-pool" id="q3-pool"><span class="dnd-pool-label">方塊庫</span></div>
         </div>
         <div id="q3-fill" class="fill-list" style="display:none"></div>
         <div class="q-exp" id="q3-exp"><strong>第 3 題｜詳解（依列對照）：</strong>
@@ -626,7 +626,7 @@ body.sidebar-collapsed .collapse-btn svg { transform: rotate(180deg); }
                     <div class="leg leg-purple">🟣 紫圈（右半部）：英文 <div class="d-slot inline-slot" data-accept="iterativequery|iterative|反覆查詢|反覆" data-name="G（紫圈英文）" data-hint="空格 G"><span class="hint">空格 G</span></div> ／ 中文 <div class="d-slot inline-slot" data-accept="反覆查詢|iterativequery|反覆" data-name="H（紫圈中文）" data-hint="空格 H"><span class="hint">空格 H</span></div></div>
                 </div>
             </div>
-            <div class="dnd-pool" id="q7-pool"><span class="dnd-pool-label">方塊庫（共 9 塊：1 客戶端、4 伺服器、中英文各一組）</span></div>
+            <div class="dnd-pool" id="q7-pool"><span class="dnd-pool-label">方塊庫</span></div>
         </div>
         <div id="q7-fill" class="fill-list" style="display:none"></div>
         <div class="q-exp" id="q7-exp"><strong>第 7 題｜詳解（依空格）：</strong>
@@ -701,7 +701,7 @@ body.sidebar-collapsed .collapse-btn svg { transform: rotate(180deg); }
             <button class="btn" onclick="checkQ(10)">檢查答案</button>
             <button class="btn btn-outline" onclick="resetQ(10)">重設本題</button>
         </div>
-        <div class="fill-item"><label>完整 HTTPS 網址</label><input class="fill-input" id="q10-a" placeholder="請輸入完整網址" style="max-width:420px"></div>
+        <div class="fill-item"><label>完整 HTTPS 網址</label><input class="fill-input" id="q10-a" placeholder="請輸入答案" style="max-width:420px"></div>
         <div class="q-exp" id="q10-exp"><strong>第 10 題｜詳解：</strong>
             <ol>
                 <li><strong>正確寫法</strong>：<code>https://[2001:db8::1]</code>——IPv6 位址必須用中括號 [ ] 包住</li>
@@ -827,8 +827,9 @@ function buildFillFromSlots(qid) {
     document.querySelectorAll('#q' + qid + '-dnd .d-slot').forEach((slot, i) => {
         const div = document.createElement('div');
         div.className = 'fill-item';
-        div.innerHTML = '<label>' + (slot.dataset.name || '欄位 ' + (i + 1)) + '</label>' +
-            '<input class="fill-input" data-accept="' + slot.dataset.accept + '" placeholder="' + (slot.dataset.name || '') + '">';
+        const hintTxt = slot.dataset.hint ? '（' + slot.dataset.hint + '）' : '';
+        div.innerHTML = '<label>第 ' + (i + 1) + ' 格' + hintTxt + '</label>' +
+            '<input class="fill-input" data-accept="' + slot.dataset.accept + '" placeholder="請輸入答案">';
         wrap.appendChild(div);
     });
 }
@@ -967,7 +968,7 @@ function renderPorts(n) {
         row.className = 'port-row';
         row.innerHTML = '<span class="svc">' + p.svc + '</span><span>' + p.desc + '</span>' +
             '<span class="proto">' + p.proto + '</span>' +
-            '<input class="fill-input" id="q4-' + i + '" placeholder="Port">';
+            '<input class="fill-input" id="q4-' + i + '" placeholder="請輸入答案">';
         wrap.appendChild(row);
     });
     setResult(4, null);
