@@ -625,70 +625,75 @@ body.sidebar-collapsed .collapse-btn svg { transform: rotate(180deg); }
 
     <!-- ==================== Q1 ==================== -->
     <section class="card qcard" id="q1">
-        <h3>第 1 題｜資訊安全目標與資料加密三要件（10 分）<span class="tag tag-p">配對拖拉</span><span class="tag tag-v">觀念辨析</span><span class="q-badge" id="q1-badge"></span></h3>
-        <p class="q-desc">將正確的資安目標方塊拖入對應說明（或點方塊 → 點空格；點已放入的方塊可退回），再完成下方的 CIA 辨析小題。</p>
+        <h3>第 1 題｜資訊安全目標（CIA）＋ 資料加密要件（10 分）<span class="tag tag-p">配對拖拉</span><span class="tag tag-v">觀念辨析</span><span class="q-badge" id="q1-badge"></span></h3>
+        <p class="q-desc">將正確的目標方塊拖入對應說明（主軸 CIA 三要素＋補充資料加密要件，共 4 格，佔 6 分），再完成下方的必考辨析小題（4 分）。</p>
         <div class="q-tools">
             <button class="btn" onclick="checkQ(1)">檢查答案</button>
             <button class="btn btn-outline" onclick="resetQ(1)">重設本題</button>
         </div>
 
-        <div class="sub-title"><span class="sub-pill">Part A · 6 分</span>資料加密三要件配對</div>
+        <div class="sub-title"><span class="sub-pill">Part A · 6 分</span>資訊安全目標（CIA）＋ 補充加密要件（3＋1）配對</div>
         <div id="q1-dnd">
             <div class="match-list">
                 <div class="match-row">
                     <div class="d-slot" data-group="q1-pool" data-accept="conf" data-hint="拖入目標 1" data-name="目標 1"><span class="hint">拖入目標 1</span></div>
-                    <div class="m-desc">確保資料<strong>只有合法收件人看得懂</strong>，即使在網路傳輸中被攔截竊聽，未授權者看到的也只是一堆亂碼。</div>
+                    <div class="m-desc">確保資訊<strong>僅能由授權者讀取</strong>，防止資料在傳輸或儲存過程中被竊聽或外洩（實作對應：加密技術）。</div>
                 </div>
                 <div class="match-row">
                     <div class="d-slot" data-group="q1-pool" data-accept="integ" data-hint="拖入目標 2" data-name="目標 2"><span class="hint">拖入目標 2</span></div>
-                    <div class="m-desc">確保資料在傳輸過程中<strong>沒有被竄改、刪減或損毀</strong>，接收端收到的內容與傳送端寄出時完全一致。</div>
+                    <div class="m-desc">確保資料在傳輸或儲存過程中<strong>未被未授權地竄改、破壞或偽造</strong>（實作對應：雜湊函數 Hash）。</div>
                 </div>
                 <div class="match-row">
-                    <div class="d-slot" data-group="q1-pool" data-accept="nonrep" data-hint="拖入目標 3" data-name="目標 3"><span class="hint">拖入目標 3</span></div>
-                    <div class="m-desc">確保發送者事後<strong>無法賴帳否認</strong>「這不是我傳的」，實務上常搭配數位簽章驗證身分。</div>
+                    <div class="d-slot" data-group="q1-pool" data-accept="avail" data-hint="拖入目標 3" data-name="目標 3"><span class="hint">拖入目標 3</span></div>
+                    <div class="m-desc">確保合法授權使用者在需要時，<strong>隨時都能正常存取資料與系統服務</strong>，不會因故障或阻斷服務攻擊（DoS／DDoS）而中斷。</div>
+                </div>
+                <div class="match-row">
+                    <div class="d-slot" data-group="q1-pool" data-accept="nonrep" data-hint="拖入目標 4" data-name="目標 4"><span class="hint">拖入目標 4</span></div>
+                    <div class="m-desc">（補充：資料加密要件）確保發送端送出訊息或完成交易後，<strong>事後無法否認曾經發送</strong>（實作對應：發送端私鑰加密／數位簽章）。</div>
                 </div>
             </div>
             <div class="dnd-pool" id="q1-pool"><span class="dnd-pool-label">方塊庫</span></div>
         </div>
 
-        <div class="sub-title"><span class="sub-pill">Part B · 4 分</span>必考辨析：資料加密三要件 vs. CIA 三要素</div>
+        <div class="sub-title"><span class="sub-pill">Part B · 4 分</span>必考辨析：資訊安全目標（CIA）vs. 資料加密三要件</div>
         <div class="mini-q">
-            <p>1. 下列哪一項屬於「資訊安全 CIA 三要素」（Ch12 12.1），而非「資料加密三要件」（Ch12 12.4）？</p>
+            <p>1. 遇到「3 格填充題」詢問「資訊安全目標（課本 12.1／CIA）」時，除「機密性、完整性」外，第三項應填入何者？</p>
             <div class="chips" id="q1-b1" data-single="1">
-                <button type="button" class="chip" data-v="c">私密性 / 機密性（Confidentiality）</button>
-                <button type="button" class="chip" data-v="i">完整性（Integrity）</button>
-                <button type="button" class="chip" data-v="a">可用性（Availability）</button>
                 <button type="button" class="chip" data-v="n">不可否認性（Non-Repudiation）</button>
+                <button type="button" class="chip" data-v="r">可靠性（Reliability）</button>
+                <button type="button" class="chip" data-v="a">可用性（Availability）</button>
+                <button type="button" class="chip" data-v="c">私密性（Confidentiality）</button>
             </div>
         </div>
         <div class="mini-q">
-            <p>2. 關於「資料加密三要件」與「CIA 三要素」的差別，下列敘述何者正確？</p>
+            <p>2. 關於「資訊安全目標（CIA，12.1）」與「資料加密三要件（12.4）」的比較與作答策略，下列敘述何者正確？</p>
             <div class="chips" id="q1-b2" data-single="1">
-                <button type="button" class="chip" data-v="ok">資料加密三要件第三項為「不可否認性」（防發送者賴帳）；CIA 第三項為「可用性」（防資源中斷／DoS，系統隨時可用）</button>
-                <button type="button" class="chip" data-v="w1">兩者完全相同，只是中英文翻譯不同</button>
-                <button type="button" class="chip" data-v="w2">CIA 三要素不包含完整性，只有資料加密三要件包含</button>
-                <button type="button" class="chip" data-v="w3">不可否認性主要用來防禦伺服器因 DDoS 攻擊而停機</button>
+                <button type="button" class="chip" data-v="w1">兩者完全相同，資訊安全目標不包含可用性</button>
+                <button type="button" class="chip" data-v="ok">兩者前兩項相同（機密／私密性、完整性），差異在第三項（CIA 為「可用性」、加密要件為「不可否認性」）；10 分簡答建議採 3＋1 寫法並補定義與對應技術</button>
+                <button type="button" class="chip" data-v="w2">CIA 三要素包含不可否認性，但資料加密三要件才包含可用性</button>
+                <button type="button" class="chip" data-v="w3">不可否認性主要用來防禦伺服器因 DDoS 攻擊而中斷服務</button>
             </div>
         </div>
 
         <div class="q-feedback" id="q1-fb"></div>
         <div class="q-exp" id="q1-exp">
-            <strong>第 1 題｜詳解對照（Ch12 12.1 / 12.4）：</strong>
+            <strong>第 1 題｜詳解對照（Ch12 12.1 主軸 CIA ＋ 12.4 補充不可否認性）：</strong>
             <table class="cmp-table">
-                <thead><tr><th>概念分類</th><th>三項內容（中英文）</th><th>差異重點</th></tr></thead>
+                <thead><tr><th>概念分類</th><th>三項內容（中英文）</th><th>差異與考場提醒</th></tr></thead>
                 <tbody>
                     <tr>
-                        <td><strong>資料加密三要件</strong><br>（12.4 申論重點）</td>
-                        <td>私密性 <code>Confidentiality</code><br>完整性 <code>Integrity</code><br>不可否認性 <code>Non-Repudiation</code></td>
-                        <td>著重資料傳輸加密與身分認證；第三項是<strong>不可否認性</strong>（防賴帳）。</td>
+                        <td><strong>資訊安全目標 CIA</strong><br>（12.1／歷屆標準）</td>
+                        <td>機密性 <code>Confidentiality</code><br>完整性 <code>Integrity</code><br><strong>可用性</strong> <code>Availability</code></td>
+                        <td>前兩項與加密要件相同；第三項為<strong>可用性</strong>（防故障／DoS 中斷；填充題勿寫成「可靠性」）。</td>
                     </tr>
                     <tr>
-                        <td><strong>資訊安全三要素 CIA</strong><br>（12.1 紅字重點）</td>
-                        <td>機密性 <code>Confidentiality</code><br>完整性 <code>Integrity</code><br>可用性 <code>Availability</code></td>
-                        <td>著重整體資訊系統安全；第三項是<strong>可用性</strong>（防資源中斷／DoS）。</td>
+                        <td><strong>資料加密三要件</strong><br>（12.4 補充要件）</td>
+                        <td>私密性 <code>Confidentiality</code><br>完整性 <code>Integrity</code><br><strong>不可否認性</strong> <code>Non-Repudiation</code></td>
+                        <td>第三項為<strong>不可否認性</strong>（防發送者賴帳，以發送端私鑰加密／數位簽章實作）。</td>
                     </tr>
                 </tbody>
             </table>
+            <p style="margin-top:.45rem;"><strong>🏆 10 分簡答最穩寫法（3＋1）：</strong>先完整寫出 CIA 三要素（機密性、完整性、可用性）並附定義與對應技術，再補充資料加密要件（不可否認性），無論評分標準採 12.1 或 12.4 皆可拿滿分。</p>
         </div>
     </section>
 
@@ -2608,8 +2613,9 @@ function checkQ1() {
     const a = gradeSlots('#q1-dnd');
     const b1 = gradeSingleChip('q1-b1', 'a');
     const b2 = gradeSingleChip('q1-b2', 'ok');
-    const pts = a.ok * 2 + (b1 ? 2 : 0) + (b2 ? 2 : 0);
-    setResult(1, pts, '配對答對 ' + a.ok + ' / ' + a.total + ' 格，辨析小題答對 ' + ((b1?1:0)+(b2?1:0)) + ' / 2 題（得 ' + pts + ' / 10 分）。');
+    const aPts = Math.round(a.ok / a.total * 6);
+    const pts = aPts + (b1 ? 2 : 0) + (b2 ? 2 : 0);
+    setResult(1, pts, '配對答對 ' + a.ok + ' / ' + a.total + ' 格（' + aPts + '/6 分），辨析小題答對 ' + ((b1?1:0)+(b2?1:0)) + ' / 2 題（得 ' + pts + ' / 10 分）。');
     document.getElementById('q1-exp').classList.add('show');
 }
 
@@ -2979,10 +2985,11 @@ document.addEventListener('keydown', e => {
 
 /* ===== Init ===== */
 buildPool('q1-pool', 'q1-pool', [
-    { v: 'conf', l: '私密性 / Confidentiality' },
-    { v: 'integ', l: '完整性 / Integrity' },
-    { v: 'nonrep', l: '不可否認性 / Non-Repudiation' },
-    { v: 'avail', l: '可用性 / Availability' }
+    { v: 'conf', l: '機密性 / 私密性 (Confidentiality)' },
+    { v: 'integ', l: '完整性 (Integrity)' },
+    { v: 'avail', l: '可用性 (Availability)' },
+    { v: 'nonrep', l: '不可否認性 (Non-Repudiation)' },
+    { v: 'rel_bad', l: '可靠性 (Reliability)' }
 ]);
 
 buildPool('q2-pool', 'q2-pool', [

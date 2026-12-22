@@ -2965,6 +2965,101 @@
             font-size: 0.86rem;
             font-weight: 600;
         }
+
+        #final115 .f115-diff-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 10px;
+            margin: 12px 0 18px;
+        }
+
+        #final115 .f115-diff-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #4263eb;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 0.9rem;
+            color: #334155;
+        }
+
+        #final115 .f115-diff-item.diff {
+            border-left-color: #7048e8;
+            background: #faf8ff;
+        }
+
+        #final115 .f115-ans-box {
+            background: linear-gradient(135deg, #f5f7ff, #f8f5ff);
+            border: 1px solid #c5d3ff;
+            border-left: 4px solid #4263eb;
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin: 12px 0 18px;
+        }
+
+        #final115 .f115-ans-box ol {
+            margin: 8px 0 0;
+            padding-left: 20px;
+        }
+
+        #final115 .f115-ans-box li {
+            margin-bottom: 10px;
+            font-size: 0.94rem;
+            color: #1e293b;
+        }
+
+        #final115 .f115-ans-box li:last-child {
+            margin-bottom: 0;
+        }
+
+        #final115 .f115-pill-cia {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 999px;
+            background: #dbeafe;
+            color: #1d4ed8;
+            margin-left: 4px;
+            vertical-align: middle;
+        }
+
+        #final115 .f115-pill-ext {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 999px;
+            background: #ede9fe;
+            color: #6d28d9;
+            margin-left: 4px;
+            vertical-align: middle;
+        }
+
+        #final115 .f115-tip-box {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-left: 4px solid #f59f00;
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin-top: 10px;
+            font-size: 0.92rem;
+            color: #451a03;
+        }
+
+        #final115 .f115-tip-box ul {
+            margin: 6px 0 0;
+            padding-left: 20px;
+        }
+
+        #final115 .f115-tip-box li {
+            margin-bottom: 6px;
+            color: #451a03;
+        }
+
+        #final115 .f115-tip-box li:last-child {
+            margin-bottom: 0;
+        }
     </style>
 </head>
 <body class="has-sidebar">
@@ -8330,7 +8425,7 @@ http://[::1]/                       ← 瀏覽本機 IPv6 網站</div>
                 <div class="scope-panel">
                     <h4>一、申論／手繪流程圖題（7 題）<span class="scope-jump-hint">點擊題目快速跳轉 ↓</span></h4>
                     <ol>
-                        <li><a class="scope-jump" href="#final115-q1" onclick="event.preventDefault();document.getElementById('final115-q1')?.scrollIntoView({behavior:'smooth',block:'start'})"><strong>資訊安全目標</strong>（私密性 Confidentiality、完整性 Integrity、不可否認性 Non-Repudiation；區分 CIA）</a></li>
+                        <li><a class="scope-jump" href="#final115-q1" onclick="event.preventDefault();document.getElementById('final115-q1')?.scrollIntoView({behavior:'smooth',block:'start'})"><strong>資訊安全目標（10 分）</strong>（主軸 CIA：機密性、完整性、可用性；並補充資料加密要件：不可否認性）</a></li>
                         <li><a class="scope-jump" href="#final115-q2" onclick="event.preventDefault();document.getElementById('final115-q2')?.scrollIntoView({behavior:'smooth',block:'start'})"><strong>Public Key System</strong>（公開金鑰系統：公鑰加密／私鑰解密、<code>2n</code>、優缺點與流程圖）</a></li>
                         <li><a class="scope-jump" href="#final115-q3" onclick="event.preventDefault();document.getElementById('final115-q3')?.scrollIntoView({behavior:'smooth',block:'start'})"><strong>Private Key System</strong>（秘密／對稱金鑰系統：同金鑰、<code>n(n-1)/2</code> 與流程圖）</a></li>
                         <li><a class="scope-jump" href="#final115-q4" onclick="event.preventDefault();document.getElementById('final115-q4')?.scrollIntoView({behavior:'smooth',block:'start'})"><strong>Hash Function</strong>（雜湊函數：<code>M + H</code> 傳送、接收端比對 <code>H' = H''</code> 流程圖）</a></li>
@@ -8351,69 +8446,80 @@ http://[::1]/                       ← 瀏覽本機 IPv6 網站</div>
         </div>
 
         <div class="crypto-card" id="final115-q1">
-            <h3 class="crypto-card-title f115-card-title"><span>1. 資訊安全目標（私密性、完整性、不可否認性）</span><span class="f115-ch-tag">Ch12</span></h3>
+            <h3 class="crypto-card-title f115-card-title"><span>1. 資訊安全目標（10 分）— CIA ＋ 不可否認性</span><span class="f115-ch-tag">Ch12 12.1 / 12.4</span></h3>
 
-            <ul class="crypto-list">
-                <li>
-                    <strong>私密性（<code>Confidentiality</code>）</strong>：確保資料只有合法收件人看得懂，即使在網路傳輸中被攔截竊聽，未授權者看到的也只是一堆亂碼。
-                </li>
-                <li>
-                    <strong>完整性（<code>Integrity</code>）</strong>：確保資料在傳輸過程中<strong>沒有被竄改、刪減或損毀</strong>，接收端收到的內容與傳送端寄出時完全一致。
-                </li>
-                <li>
-                    <strong>不可否認性（<code>Non-Repudiation</code>）</strong>：確保發送者事後無法賴帳否認「這不是我傳的」，實務上常搭配數位簽章驗證身分。
-                </li>
-            </ul>
-
-            <h4 class="crypto-subtitle">圖解：明文、密文與加解密流程</h4>
-            <div class="crypto-diagram-box">
-                <div class="crypto-flow-nodes">
-                    <span class="node">明文 (Plaintext)</span>
-                    <span class="arrow">→</span>
-                    <span class="node crypto-blue">加密 (Encryption)</span>
-                    <span class="arrow">→</span>
-                    <span class="node crypto-cipher">密文 (Ciphertext)</span>
-                    <span class="arrow">→</span>
-                    <span class="node crypto-purple">解密 (Decryption)</span>
-                    <span class="arrow">→</span>
-                    <span class="node">明文 (Plaintext)</span>
-                </div>
-            </div>
-            <p class="crypto-caption">
-                圖：傳送端將原始可讀的「明文」加密成亂碼「密文」傳輸，接收端收到後再解密還原回明文。
-            </p>
-
-            <h4 class="crypto-subtitle">必考辨析：資料加密三要件 vs. 資訊安全 CIA 三要素</h4>
+            <!-- 區塊 A：名詞快速區分 -->
+            <h4 class="crypto-subtitle" style="margin-top:4px;">區塊 A｜名詞快速區分：資訊安全目標（CIA）vs. 資料加密三要件</h4>
             <div class="crypto-table-wrap">
                 <table class="crypto-table">
                     <thead>
                         <tr>
                             <th>概念分類</th>
                             <th>三項內容（中英文）</th>
-                            <th>差異與考試重點</th>
+                            <th>核心焦點</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td><strong>資料加密三要件</strong><br>（Ch12 12.4，本次申論重點）</td>
-                            <td>
-                                <strong>私密性</strong>（<code>Confidentiality</code>）<br>
-                                <strong>完整性</strong>（<code>Integrity</code>）<br>
-                                <strong>不可否認性</strong>（<code>Non-Repudiation</code>）
-                            </td>
-                            <td>著重於<strong>資料傳輸加密與身分認證</strong>；第三項是「<strong>不可否認性</strong>」（防發送者賴帳）。</td>
-                        </tr>
-                        <tr>
-                            <td><strong>資訊安全三要素 CIA</strong><br>（Ch12 12.1 紅字重點）</td>
+                            <td><strong>資訊安全目標（CIA）</strong><br>（課本 12.1／歷屆標準）</td>
                             <td>
                                 <strong>機密性</strong>（<code>Confidentiality</code>）<br>
                                 <strong>完整性</strong>（<code>Integrity</code>）<br>
-                                <strong>可用性</strong>（<code>Availability</code>）
+                                <strong style="color:#1d4ed8;">可用性（<code>Availability</code>）</strong>
                             </td>
-                            <td>著重於<strong>整體資訊系統安全目標</strong>；第三項是「<strong>可用性</strong>」（防資源中斷／DoS，系統隨時可用）。</td>
+                            <td>著重整體系統與資料安全；第三項為「<strong>可用性</strong>」，防止故障或 DoS／DDoS 導致服務中斷。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>資料加密三要件</strong><br>（課本 12.4）</td>
+                            <td>
+                                <strong>私密性</strong>（<code>Confidentiality</code>）<br>
+                                <strong>完整性</strong>（<code>Integrity</code>）<br>
+                                <strong style="color:#6d28d9;">不可否認性（<code>Non-Repudiation</code>）</strong>
+                            </td>
+                            <td>著重資料加密傳輸與來源認證；第三項為「<strong>不可否認性</strong>」，防止發送端事後賴帳。</td>
                         </tr>
                     </tbody>
                 </table>
+            </div>
+            <div class="f115-diff-strip">
+                <div class="f115-diff-item">
+                    <strong>✅ 共同點（前兩項相同）：</strong>兩者皆包含 <strong>機密性／私密性（Confidentiality）</strong> 與 <strong>完整性（Integrity）</strong>。
+                </div>
+                <div class="f115-diff-item diff">
+                    <strong>🔀 差異點（第三項不同）：</strong>資訊安全目標 CIA 為 <strong>可用性（Availability）</strong>；資料加密三要件為 <strong>不可否認性（Non-Repudiation）</strong>。
+                </div>
+            </div>
+
+            <!-- 區塊 B：10 分簡答題最穩作答範本（3＋1 寫法） -->
+            <h4 class="crypto-subtitle">區塊 B｜🏆 10 分簡答題最穩作答範本（3＋1 寫法）</h4>
+            <div class="f115-ans-box">
+                <ol>
+                    <li>
+                        <strong>機密性／私密性（<code>Confidentiality</code>）</strong><span class="f115-pill-cia">CIA 主軸</span>：確保資訊僅能由授權者讀取，防止資料在傳輸或儲存過程中被竊聽或外洩（實作對應：<strong>加密技術</strong>）。
+                    </li>
+                    <li>
+                        <strong>完整性（<code>Integrity</code>）</strong><span class="f115-pill-cia">CIA 主軸</span>：確保資料在傳輸或儲存過程中未被未授權地竄改、破壞或偽造（實作對應：<strong>雜湊函數 <code>Hash</code></strong>）。
+                    </li>
+                    <li>
+                        <strong>可用性（<code>Availability</code>）</strong><span class="f115-pill-cia">CIA 主軸</span>：確保合法授權使用者在需要時，隨時都能正常存取資料與系統服務，不會因故障或阻斷服務攻擊（<code>DoS</code>／<code>DDoS</code>）而中斷。
+                    </li>
+                    <li>
+                        <strong>不可否認性（<code>Non-Repudiation</code>）</strong><span class="f115-pill-ext">補充：資料加密要件</span>：確保發送端送出訊息或完成交易後，事後無法否認曾經發送（實作對應：<strong>發送端私鑰加密／數位簽章</strong>）。
+                    </li>
+                </ol>
+            </div>
+
+            <!-- 區塊 C：考場題型防呆提醒框 -->
+            <h4 class="crypto-subtitle">區塊 C｜⚠️ 考場題型防呆提醒</h4>
+            <div class="f115-tip-box">
+                <ul>
+                    <li>
+                        <strong>遇到「3 格填充題」</strong>：問「資訊安全目標」填 <strong>機密性、完整性、可用性</strong>（注意要寫「<strong>可用性</strong>」，不要寫成「可靠性」）；問「資料加密要件」填 <strong>私密性、完整性、不可否認性</strong>。
+                    </li>
+                    <li>
+                        <strong>遇到「10 分簡答題」</strong>：不要只寫名詞，直接寫出上述 <strong>3＋1 點＋各補 1～2 句定義與對應技術</strong>，無論老師對照 <code>12.1</code> 或 <code>12.4</code> 評分都能拿滿分。
+                    </li>
+                </ul>
             </div>
         </div>
 
