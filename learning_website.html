@@ -3010,6 +3010,7 @@
         <button onclick="showSec('exampaper')" style="color: #e03131; font-weight: bold;">🎯 考試練習（四份考卷）</button>
         <button onclick="location.href='midterm-practice.html'" style="color: #e03131; font-weight: bold;">🏆 期中考十大題模擬</button>
         <button onclick="location.href='final-practice.html'" style="color: #e03131; font-weight: bold;">🏆 期末十大題模擬</button>
+        <button onclick="location.href='past-final-tcpip.html'" style="color: #4263eb; font-weight: bold;">📝 歷屆期末考實戰（TCPIP）</button>
         <div class="nav-group">筆記</div>
         <button onclick="showSec('notes')">📝 隨堂筆記</button>
     </div>
@@ -3082,6 +3083,10 @@
                         </button>
                         <a class="topo-exam-cta" href="final-practice.html" style="text-decoration:none;background:linear-gradient(135deg,#4263eb 0%,#7048e8 100%);box-shadow:0 6px 16px -4px rgba(66,99,235,.42);">
                             <span>🏆 期末十大題模擬</span>
+                            <span aria-hidden="true">→</span>
+                        </a>
+                        <a class="topo-exam-cta" href="past-final-tcpip.html" style="text-decoration:none;background:linear-gradient(135deg,#7048e8 0%,#4263eb 100%);box-shadow:0 6px 16px -4px rgba(112,72,232,.42);">
+                            <span>📝 歷屆期末考（TCPIP）</span>
                             <span aria-hidden="true">→</span>
                         </a>
                     </div>
@@ -3227,6 +3232,10 @@
                 <div class="card link-card" onclick="location.href='final-practice.html'" tabindex="0" role="button" aria-label="前往 115 期末十大題模擬" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();location.href='final-practice.html';}" style="border: 2px solid var(--primary); background: #f3f6ff;">
                     <h3 style="color: var(--primary-dark);">🏆 期末十大題模擬</h3>
                     <p>資安目標、加解密與數位簽章流程圖、TCP 三向交握／半關閉、演算法默寫與 6 張手繪盲測（另開頁面）</p>
+                </div>
+                <div class="card link-card" onclick="location.href='past-final-tcpip.html'" tabindex="0" role="button" aria-label="前往 TCPIP 協定期末考（歷屆試題）" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();location.href='past-final-tcpip.html';}" style="border: 2px solid #7048e8; background: #f8f5ff;">
+                    <h3 style="color: #5f3dc4;">📝 TCPIP 協定期末考（歷屆試題）</h3>
+                    <p>100 分歷屆實戰考卷：填充題 15 格自動批改（45 分）＋ 尋徑比較與加解密／簽章／雜湊手繪詳解自評（55 分，另開頁面）</p>
                 </div>
                 <div class="card link-card" data-sec="ch09" tabindex="0" role="button" aria-label="前往 Ch9 傳輸層協定">
                     <h3>Ch9 傳輸層協定</h3>
@@ -8305,6 +8314,14 @@ http://[::1]/                       ← 瀏覽本機 IPv6 網站</div>
                 <p style="margin:0;color:#495057;">拖拉流程圖拼裝、金鑰動態計算、必背演算法默寫，以及 6 張必考手繪 SVG 掀牌盲測（即時批改、每題 10 分）。</p>
             </div>
             <a class="btn" href="final-practice.html" style="text-decoration:none;padding:.6rem 1.15rem;font-size:.9rem;font-weight:700;background:linear-gradient(135deg,#4263eb,#7048e8);white-space:nowrap;">開始模擬測驗 →</a>
+        </div>
+
+        <div class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.9rem;background:linear-gradient(135deg,#f3f0ff,#eef2ff);border:1.5px solid #d0bfff;border-left:5px solid #7048e8;">
+            <div>
+                <h3 style="border-bottom:none;padding-bottom:0;margin-bottom:.25rem;color:#5f3dc4;">📝 TCPIP 協定期末考（歷屆試題・100 分實戰）</h3>
+                <p style="margin:0;color:#495057;">第一大題填充題 15 格（45 分・自動批改＋去重檢查）＋ 第二大題簡答與手繪流程圖 5 題（55 分・標準詳解、SVG 參考圖與自評計分）。</p>
+            </div>
+            <a class="btn" href="past-final-tcpip.html" style="text-decoration:none;padding:.6rem 1.15rem;font-size:.9rem;font-weight:700;background:linear-gradient(135deg,#7048e8,#4263eb);white-space:nowrap;">開始歷屆實戰 →</a>
         </div>
 
         <div class="card">

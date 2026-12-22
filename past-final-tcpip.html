@@ -1,0 +1,2185 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TCPIP 協定期末考（歷屆試題）｜網路概論</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+    --bg: #f0f2f5;
+    --surface: #fff;
+    --surface2: #f8f9fa;
+    --border: #dee2e6;
+    --text: #212529;
+    --text2: #495057;
+    --text3: #868e96;
+    --primary: #4263eb;
+    --primary-light: #dbe4ff;
+    --primary-dark: #3b5bdb;
+    --purple: #7048e8;
+    --purple-light: #f3f0ff;
+    --accent: #f59f00;
+    --accent-light: #fff3bf;
+    --success: #2f9e44;
+    --success-light: #d3f9d8;
+    --danger: #e03131;
+    --danger-light: #ffe0e0;
+    --radius: 10px;
+    --shadow: 0 1px 3px rgba(0,0,0,.1);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,.12);
+}
+html { scroll-behavior: smooth; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+}
+
+/* ===== Header ===== */
+header {
+    background: linear-gradient(135deg, #1c7ed6, #4263eb, #7048e8);
+    color: #fff;
+    padding: 2.4rem 1.5rem 1.6rem;
+    position: relative;
+    overflow: hidden;
+}
+header::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(255,255,255,.13) 0%, transparent 60%);
+    pointer-events: none;
+}
+header > * { position: relative; z-index: 1; }
+header h1 { font-size: 1.95rem; font-weight: 800; letter-spacing: -.03em; margin-bottom: .35rem; }
+header p { font-size: .96rem; opacity: .9; max-width: 740px; }
+.home-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .85rem; }
+.home-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+    padding: .38rem .88rem;
+    border-radius: 999px;
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.35);
+    color: #fff;
+    text-decoration: none;
+    font-size: .84rem;
+    font-weight: 600;
+    backdrop-filter: blur(4px);
+    transition: background .15s;
+}
+.home-link:hover { background: rgba(255,255,255,.3); }
+
+/* ===== Layout & Sidebar ===== */
+body.has-sidebar { padding-left: 280px; }
+main {
+    min-width: 0;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 1.4rem 1rem 3.5rem;
+}
+
+nav {
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    width: 280px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    z-index: 200;
+    transition: transform .25s ease;
+}
+nav::-webkit-scrollbar { width: 6px; }
+nav::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+nav .inner { display: flex; flex-direction: column; gap: 2px; padding: 1rem .75rem 2rem; }
+nav .nav-title {
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+    color: var(--text3);
+    padding: .65rem .6rem .3rem;
+    text-transform: uppercase;
+}
+nav a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .35rem;
+    text-align: left;
+    padding: .46rem .68rem;
+    font-size: .84rem;
+    font-weight: 500;
+    color: var(--text2);
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all .15s;
+}
+nav a .nav-txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+nav a .nav-st { font-size: .76rem; font-weight: 700; flex-shrink: 0; }
+nav a:hover { background: var(--surface2); color: var(--text); }
+nav a.accent-link { color: var(--primary-dark); font-weight: 600; }
+nav a.accent-link:hover { background: var(--primary-light); }
+nav a.hot { color: var(--danger); font-weight: 700; }
+nav a.hot:hover { background: var(--danger-light); }
+
+.collapse-btn {
+    position: fixed;
+    top: 50%; left: 280px;
+    transform: translateY(-50%);
+    z-index: 300;
+    width: 22px; height: 56px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--surface);
+    color: var(--text2);
+    border: 1px solid var(--border);
+    border-left: none;
+    border-radius: 0 8px 8px 0;
+    cursor: pointer;
+    padding: 0;
+    transition: left .25s ease, color .15s, background .15s;
+}
+.collapse-btn:hover { background: var(--primary); color: #fff; }
+.collapse-btn svg { width: 14px; height: 14px; transition: transform .25s ease; }
+body.sidebar-collapsed { padding-left: 0; }
+body.sidebar-collapsed nav { transform: translateX(-100%); }
+body.sidebar-collapsed .collapse-btn { left: 0; border-left: 1px solid var(--border); border-radius: 8px; }
+body.sidebar-collapsed .collapse-btn svg { transform: rotate(180deg); }
+
+.hamburger {
+    display: none;
+    position: fixed;
+    top: .75rem; left: .75rem;
+    z-index: 1200;
+    width: 42px; height: 42px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 8px;
+    background: rgba(28,126,214,.78);
+    backdrop-filter: blur(6px);
+    cursor: pointer;
+    padding: 0;
+}
+.hamburger span {
+    display: block;
+    width: 20px; height: 2px;
+    margin: 4px auto;
+    background: #fff;
+    border-radius: 1px;
+    transition: all .2s;
+}
+.hamburger.active span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+.backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 150; }
+.backdrop.show { display: block; }
+
+/* ===== Sticky Score Bar ===== */
+.score-bar-sticky {
+    position: sticky;
+    top: .5rem;
+    z-index: 100;
+    background: rgba(255,255,255,.97);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    padding: .9rem 1.2rem;
+    margin-bottom: 1.25rem;
+}
+.score-bar-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .65rem;
+}
+.score-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .45rem;
+    font-size: .88rem;
+    font-weight: 700;
+    color: var(--text2);
+}
+.score-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .28rem;
+    padding: .24rem .62rem;
+    border-radius: 999px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    font-size: .83rem;
+}
+.score-pill.fill-pill { background: var(--primary-light); border-color: #bac8ff; color: var(--primary-dark); }
+.score-pill.short-pill { background: var(--purple-light); border-color: #d0bfff; color: #5f3dc4; }
+.score-pill.total-pill {
+    background: linear-gradient(135deg, #4263eb, #7048e8);
+    border-color: transparent;
+    color: #fff;
+    font-size: .92rem;
+    padding: .28rem .82rem;
+}
+.score-op { color: var(--text3); font-weight: 800; }
+.score-actions { display: flex; flex-wrap: wrap; gap: .45rem; }
+.prog-row {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    margin-top: .65rem;
+    font-size: .78rem;
+    color: var(--text3);
+    font-weight: 600;
+}
+.bar-wrap { flex: 1; height: 8px; background: #e9ecef; border-radius: 99px; overflow: hidden; }
+.bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), var(--purple), var(--success));
+    border-radius: 99px;
+    transition: width .35s ease;
+}
+
+/* ===== Buttons & Tags ===== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .3rem;
+    padding: .44rem .9rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: .83rem;
+    font-weight: 600;
+    background: var(--primary);
+    color: #fff;
+    transition: all .15s;
+    font-family: inherit;
+    text-decoration: none;
+}
+.btn:hover { background: var(--primary-dark); }
+.btn-purple { background: var(--purple); }
+.btn-purple:hover { background: #5f3dc4; }
+.btn-success { background: var(--success); }
+.btn-success:hover { background: #2b8a3e; }
+.btn-outline { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); }
+.btn-outline:hover { background: var(--primary-light); }
+.btn-ghost { background: var(--surface2); color: var(--text2); border: 1.5px solid var(--border); }
+.btn-ghost:hover { background: #e9ecef; color: var(--text); }
+.btn-danger-outline { background: transparent; color: var(--danger); border: 1.5px solid #ffa8a8; }
+.btn-danger-outline:hover { background: var(--danger-light); border-color: var(--danger); }
+
+.tag {
+    display: inline-block;
+    padding: .12rem .54rem;
+    border-radius: 4px;
+    font-size: .73rem;
+    font-weight: 700;
+}
+.tag-p { background: var(--primary-light); color: var(--primary-dark); }
+.tag-v { background: var(--purple-light); color: var(--purple); }
+.tag-a { background: var(--accent-light); color: #9c6f00; }
+.tag-d { background: var(--danger-light); color: var(--danger); }
+.tag-s { background: var(--success-light); color: #1b6e2d; }
+
+/* ===== Section Banners & Cards ===== */
+.part-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    background: linear-gradient(135deg, #eef2ff, #f3f0ff);
+    border: 1px solid #c5d3ff;
+    border-left: 5px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 1rem 1.3rem;
+    margin: 1.4rem 0 1rem;
+    scroll-margin-top: 6.5rem;
+}
+.part-banner.part2 {
+    border-left-color: var(--purple);
+    background: linear-gradient(135deg, #f3f0ff, #edf2ff);
+}
+.part-banner h2 { font-size: 1.22rem; font-weight: 800; color: #1e293b; margin-bottom: .15rem; }
+.part-banner p { font-size: .86rem; color: var(--text2); margin: 0; }
+.part-score-tag {
+    font-size: .92rem;
+    font-weight: 800;
+    padding: .34rem .8rem;
+    border-radius: 999px;
+    background: #fff;
+    border: 1.5px solid #bac8ff;
+    color: var(--primary-dark);
+    white-space: nowrap;
+}
+.part-banner.part2 .part-score-tag {
+    border-color: #d0bfff;
+    color: #5f3dc4;
+}
+
+.card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.25rem 1.45rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border);
+    scroll-margin-top: 6.5rem;
+}
+.card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    padding-bottom: .55rem;
+    margin-bottom: .8rem;
+    border-bottom: 2px solid var(--primary-light);
+}
+.card-head h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+    flex: 1;
+    min-width: 220px;
+}
+.q-pts-badge {
+    font-size: .8rem;
+    font-weight: 700;
+    padding: .16rem .6rem;
+    border-radius: 999px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text2);
+    white-space: nowrap;
+}
+.q-pts-badge.ok { background: var(--success-light); border-color: #8ce99a; color: #1a5e2a; }
+.q-pts-badge.part { background: var(--accent-light); border-color: #ffd43b; color: #8c6200; }
+.q-pts-badge.bad { background: var(--danger-light); border-color: #ffa8a8; color: #a52525; }
+
+code {
+    background: #eef2ff;
+    color: var(--primary-dark);
+    padding: .08rem .35rem;
+    border-radius: 4px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: .88em;
+}
+
+/* ===== Part 1: Fill-in-the-Blanks ===== */
+.fill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: .65rem;
+    margin: .5rem 0 .25rem;
+}
+.fill-inline-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .55rem;
+    margin: .5rem 0 .25rem;
+    font-size: .95rem;
+    color: var(--text);
+    font-weight: 500;
+}
+.fill-inline-row .blank-box {
+    min-width: 220px;
+    flex: 1 1 220px;
+    max-width: 310px;
+}
+.blank-box {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+}
+.blank-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+}
+.blank-num {
+    font-size: .75rem;
+    font-weight: 700;
+    color: var(--text3);
+    min-width: 24px;
+}
+.fill-input {
+    width: 100%;
+    padding: .5rem .72rem;
+    border: 2px solid var(--border);
+    border-radius: 7px;
+    font-size: .9rem;
+    font-family: inherit;
+    background: #fff;
+    color: var(--text);
+    transition: border-color .15s, background .15s, box-shadow .15s;
+}
+.fill-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(66,99,235,.14);
+}
+.fill-input.in-ok {
+    border-color: var(--success);
+    background: #f0fff4;
+    color: #14532d;
+    font-weight: 600;
+}
+.fill-input.in-bad {
+    border-color: var(--danger);
+    background: #fff5f5;
+    color: #991b1b;
+}
+.fill-input.in-warn {
+    border-color: #f08c00;
+    background: #fff9db;
+    color: #5c3c00;
+    font-weight: 600;
+}
+.blank-mark {
+    font-size: 1.05rem;
+    min-width: 22px;
+    text-align: center;
+    user-select: none;
+}
+.blank-hint {
+    font-size: .76rem;
+    min-height: 1em;
+    padding-left: 28px;
+    color: var(--text3);
+}
+.blank-hint.is-ok { color: var(--success); font-weight: 600; }
+.blank-hint.is-bad { color: var(--danger); font-weight: 600; }
+.blank-hint.is-warn { color: #b45309; font-weight: 700; }
+
+.sha-warn-banner {
+    display: none;
+    margin-top: .65rem;
+    padding: .68rem .92rem;
+    border-radius: 8px;
+    background: #fff9db;
+    border: 1px solid #fcc419;
+    border-left: 4px solid #f08c00;
+    font-size: .85rem;
+    color: #5c3c00;
+    font-weight: 600;
+}
+.sha-warn-banner.show { display: block; }
+
+.fill-exp {
+    display: none;
+    margin-top: .75rem;
+    padding: .75rem .95rem;
+    background: var(--surface2);
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--primary);
+    border-radius: 0 8px 8px 0;
+    font-size: .85rem;
+    color: var(--text2);
+}
+.fill-exp.show { display: block; }
+.fill-exp strong { color: var(--text); }
+.fill-exp p + p { margin-top: .35rem; }
+.fill-exp .tip-highlight {
+    display: block;
+    margin-top: .45rem;
+    padding: .48rem .7rem;
+    border-radius: 6px;
+    background: #fff9db;
+    border: 1px solid #ffe066;
+    color: #5c3c00;
+    font-size: .82rem;
+}
+
+.part1-footer-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .8rem;
+    background: #fff;
+    border: 1.5px solid #bac8ff;
+    border-radius: var(--radius);
+    padding: .95rem 1.3rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+}
+.part1-result-text {
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--text);
+}
+.part1-result-text span { color: var(--primary); font-size: 1.1rem; }
+
+/* ===== Part 2: Short Answer & Hand-Drawing ===== */
+.answer-textarea {
+    width: 100%;
+    min-height: 88px;
+    resize: vertical;
+    padding: .68rem .85rem;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: .88rem;
+    line-height: 1.6;
+    color: var(--text);
+    background: #fcfcfd;
+    transition: border-color .15s, background .15s, box-shadow .15s;
+}
+.answer-textarea:focus {
+    outline: none;
+    border-color: var(--purple);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(112,72,232,.13);
+}
+.short-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .7rem;
+    margin-top: .75rem;
+}
+.self-grade-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem;
+}
+.self-grade-label {
+    font-size: .8rem;
+    font-weight: 700;
+    color: var(--text3);
+    margin-right: .15rem;
+}
+.sg-btn {
+    padding: .36rem .78rem;
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--text2);
+    font-size: .8rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all .14s;
+}
+.sg-btn:hover { border-color: var(--primary); color: var(--primary-dark); background: #edf2ff; }
+.sg-btn.active-zero {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(224,49,49,.28);
+}
+.sg-btn.active-half {
+    background: #f08c00;
+    border-color: #f08c00;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(240,140,0,.28);
+}
+.sg-btn.active-full {
+    background: var(--success);
+    border-color: var(--success);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(47,158,68,.28);
+}
+
+.short-answer-box {
+    display: none;
+    margin-top: .95rem;
+    padding: 1rem 1.15rem;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid var(--purple);
+    border-radius: 0 10px 10px 0;
+}
+.short-answer-box.show { display: block; animation: fadeIn .2s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+.short-answer-box h4 {
+    font-size: .95rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: .1rem 0 .55rem;
+}
+.short-answer-box h4:not(:first-child) { margin-top: 1rem; }
+.short-answer-box ul, .short-answer-box ol {
+    padding-left: 1.25rem;
+    margin: .35rem 0 .65rem;
+}
+.short-answer-box li {
+    font-size: .87rem;
+    color: #334155;
+    margin-bottom: .32rem;
+}
+
+.checklist-box {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: .75rem .95rem;
+    margin: .45rem 0 .85rem;
+}
+.checklist-title {
+    font-size: .84rem;
+    font-weight: 700;
+    color: #4c1d95;
+    margin-bottom: .45rem;
+}
+.checklist-box ul { margin: 0; padding-left: 1.15rem; }
+.checklist-box li { font-size: .85rem; color: #334155; margin-bottom: .28rem; }
+
+.mnemonic-box {
+    background: linear-gradient(135deg, #eef2ff, #f3f0ff);
+    border: 1px solid #c5d3ff;
+    border-radius: 8px;
+    padding: .75rem .95rem;
+    margin: .45rem 0 .85rem;
+    font-size: .86rem;
+    color: #1e293b;
+}
+.mnemonic-box strong { color: #364fc7; }
+
+.trap-note {
+    margin-top: .75rem;
+    padding: .68rem .9rem;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 4px solid #dc2626;
+    border-radius: 8px;
+    font-size: .85rem;
+    color: #1e293b;
+}
+.trap-badge {
+    display: inline-block;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-size: .76rem;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 4px;
+    margin-right: 4px;
+}
+
+/* ===== Comparison Table ===== */
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #fff;
+    margin: .5rem 0 .75rem;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .86rem;
+}
+th {
+    background: #eef2ff;
+    color: #1e293b;
+    font-weight: 700;
+    padding: .6rem .75rem;
+    text-align: left;
+    border-bottom: 2px solid #cbd5e1;
+}
+td {
+    padding: .55rem .75rem;
+    border-bottom: 1px solid #e2e8f0;
+    color: #334155;
+    vertical-align: top;
+}
+tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: #f8fafc; }
+
+/* ===== Reused SVG Container ===== */
+.svg-ref-wrap {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px 12px;
+    background: #ffffff;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+.svg-ref-wrap svg {
+    display: block;
+    min-width: 640px;
+    max-width: 820px;
+    margin: 0 auto;
+    font-family: "Microsoft JhengHei", "PingFang TC", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.svg-cap {
+    margin: .45rem 0 0;
+    font-size: .82rem;
+    color: #64748b;
+}
+
+/* ===== Summary Card ===== */
+.summary-card {
+    background: linear-gradient(135deg, #eef2ff, #f3f0ff, #ebfbee);
+    border: 1.5px solid #bac8ff;
+    border-radius: var(--radius);
+    padding: 1.4rem 1.5rem;
+    text-align: center;
+    margin-top: 1.5rem;
+    box-shadow: var(--shadow);
+}
+.summary-total {
+    font-size: 2.35rem;
+    font-weight: 900;
+    color: var(--primary);
+    line-height: 1.15;
+    margin-bottom: .3rem;
+}
+.summary-sub {
+    font-size: .88rem;
+    color: var(--text2);
+    margin-bottom: .85rem;
+}
+.summary-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .55rem;
+}
+
+footer {
+    background: #1e1e2e;
+    color: #94a3b8;
+    text-align: center;
+    padding: 1.35rem;
+    font-size: .8rem;
+    margin-top: 2rem;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 960px) {
+    body.has-sidebar { padding-left: 0; }
+    main { max-width: none; padding: 1rem .65rem 3rem; }
+    .collapse-btn { display: none; }
+    nav {
+        width: 268px;
+        max-width: 84vw;
+        transform: translateX(-100%);
+        box-shadow: var(--shadow-lg);
+    }
+    nav.open { transform: translateX(0); }
+    .hamburger { display: block; }
+    header { padding: 4.3rem 1.2rem 1.5rem; }
+}
+@media (max-width: 640px) {
+    header h1 { font-size: 1.42rem; }
+    .card { padding: 1rem; }
+    .score-bar-sticky { padding: .75rem .85rem; }
+    .fill-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body class="has-sidebar">
+
+<button class="collapse-btn" id="collapse-btn" onclick="toggleCollapse()" aria-label="收合側邊欄" title="收合側邊欄">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+</button>
+<button class="hamburger" id="hamburger" onclick="toggleSidebar()" aria-label="開啟目錄" aria-expanded="false">
+    <span></span><span></span><span></span>
+</button>
+<div class="backdrop" id="backdrop" onclick="closeSidebar()"></div>
+
+<nav id="sidebar">
+    <div class="inner">
+        <a href="learning_website.html#final115" class="accent-link"><span class="nav-txt">📖 回 115 期末考重點</span></a>
+        <a href="learning_website.html"><span class="nav-txt">🌐 回網路概論學習站</span></a>
+        <a href="final-practice.html"><span class="nav-txt">🏆 115 期末十大題模擬</span></a>
+        <a href="index.html"><span class="nav-txt">🏠 回首頁</span></a>
+
+        <div class="nav-title">第一大題・填充（45 分）</div>
+        <a href="#p1-q1"><span class="nav-txt">1. 秘密金鑰系統 (6分)</span><span class="nav-st" id="nav-p1-1"></span></a>
+        <a href="#p1-q2"><span class="nav-txt">2. 公開金鑰系統 (6分)</span><span class="nav-st" id="nav-p1-2"></span></a>
+        <a href="#p1-q3"><span class="nav-txt">3. 雜湊函數演算法 (6分)</span><span class="nav-st" id="nav-p1-3"></span></a>
+        <a href="#p1-q4"><span class="nav-txt">4. 駭客入侵方式 (9分)</span><span class="nav-st" id="nav-p1-4"></span></a>
+        <a href="#p1-q5"><span class="nav-txt">5. 資訊安全目標 (9分)</span><span class="nav-st" id="nav-p1-5"></span></a>
+        <a href="#p1-q6"><span class="nav-txt">6. 防火牆種類 (6分)</span><span class="nav-st" id="nav-p1-6"></span></a>
+        <a href="#p1-q7"><span class="nav-txt">7. 有生命週期惡意程式 (3分)</span><span class="nav-st" id="nav-p1-7"></span></a>
+
+        <div class="nav-title">第二大題・簡答手繪（55 分）</div>
+        <a href="#p2-q1"><span class="nav-txt">1. 距離向量 vs 連線狀態 (10分)</span><span class="nav-st" id="nav-p2-1"></span></a>
+        <a href="#p2-q2"><span class="nav-txt">2. 雙重加解密 (15分)</span><span class="nav-st" id="nav-p2-2"></span></a>
+        <a href="#p2-q3"><span class="nav-txt">3. 秘密金鑰運作圖 (10分)</span><span class="nav-st" id="nav-p2-3"></span></a>
+        <a href="#p2-q4"><span class="nav-txt">4. 數位簽章運作圖 (10分)</span><span class="nav-st" id="nav-p2-4"></span></a>
+        <a href="#p2-q5"><span class="nav-txt">5. 雜湊函數運作圖 (10分)</span><span class="nav-st" id="nav-p2-5"></span></a>
+
+        <div class="nav-title">快捷操作</div>
+        <a href="#score-bar" class="hot"><span class="nav-txt">⬆ 回到頂部得分條</span></a>
+    </div>
+</nav>
+
+<header>
+    <div class="home-links">
+        <a class="home-link" href="learning_website.html#final115">← 回 115 期末考重點</a>
+        <a class="home-link" href="learning_website.html">🌐 回網路概論學習站</a>
+        <a class="home-link" href="final-practice.html">🏆 115 期末十大題模擬</a>
+    </div>
+    <h1>📝 TCPIP 協定期末考（歷屆試題）</h1>
+    <p>100 分完整歷屆實戰考卷：第一大題填充題 15 格（45 分・自動批改＋去重檢查）＋ 第二大題簡答與手繪流程圖 5 題（55 分・隱藏標準詳解與 SVG 參考圖＋自評計分）。</p>
+</header>
+
+<main>
+    <!-- ===== 即時得分條 ===== -->
+    <div class="score-bar-sticky" id="score-bar">
+        <div class="score-bar-top">
+            <div class="score-pills" aria-live="polite">
+                <span class="score-pill fill-pill">填充 <strong id="top-fill-score">0</strong> / 45</span>
+                <span class="score-op">+</span>
+                <span class="score-pill short-pill">簡答自評 <strong id="top-short-score">0</strong> / 55</span>
+                <span class="score-op">=</span>
+                <span class="score-pill total-pill">總分：<strong id="top-total-score">0</strong> / 100 分</span>
+            </div>
+            <div class="score-actions">
+                <button type="button" class="btn" onclick="gradeFillAll()">✅ 批改填充題</button>
+                <button type="button" class="btn btn-purple" id="btn-expand-all" onclick="toggleAllDetails()">👁️ 全部展開詳解</button>
+                <button type="button" class="btn btn-danger-outline" onclick="resetExam()">↻ 清空重做</button>
+            </div>
+        </div>
+        <div class="prog-row">
+            <span>總分進度</span>
+            <div class="bar-wrap"><div class="bar-fill" id="top-score-bar"></div></div>
+            <span id="top-score-pct">0%</span>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         第一大題：填充題（共 15 格，每格 3 分，共 45 分）
+         ============================================================ -->
+    <div class="part-banner" id="part1">
+        <div>
+            <h2>第一大題：填充題（共 15 格，每格 3 分）</h2>
+            <p>不分英文大小寫、自動去除前後空白；同一題內填寫重複答案只計一格分數。</p>
+        </div>
+        <div class="part-score-tag">填充得分：<span id="p1-score-badge">尚未批改</span> / 45 分</div>
+    </div>
+
+    <!-- P1 Q1 -->
+    <section class="card" id="p1-q1">
+        <div class="card-head">
+            <h3>1. 寫出兩種秘密金鑰系統</h3>
+            <span class="tag tag-p">2 格・6 分</span>
+            <span class="q-pts-badge" id="p1-q1-pts">0 / 6 分</span>
+        </div>
+        <div class="fill-grid">
+            <div class="blank-box">
+                <div class="blank-input-wrap">
+                    <span class="blank-num">(1)</span>
+                    <input type="text" class="fill-input" id="f-q1-0" placeholder="例如：DES" autocomplete="off" spellcheck="false">
+                    <span class="blank-mark" id="m-q1-0"></span>
+                </div>
+                <div class="blank-hint" id="h-q1-0"></div>
+            </div>
+            <div class="blank-box">
+                <div class="blank-input-wrap">
+                    <span class="blank-num">(2)</span>
+                    <input type="text" class="fill-input" id="f-q1-1" placeholder="例如：IDEA" autocomplete="off" spellcheck="false">
+                    <span class="blank-mark" id="m-q1-1"></span>
+                </div>
+                <div class="blank-hint" id="h-q1-1"></div>
+            </div>
+        </div>
+        <div class="fill-exp" id="exp-p1-1">
+            <p><strong>標準參考答案（任二不重複）：</strong><code>DES</code>、<code>FEAL</code>、<code>IDEA</code>、<code>SKIPJACK</code>（亦接受 <code>AES</code>、<code>3DES</code>）。</p>
+            <span class="tip-highlight">💡 <strong>考場提醒：</strong>對稱式（秘密金鑰）系統在課本講義重點列出 <code>DES</code>、<code>FEAL</code>、<code>IDEA</code>、<code>SKIPJACK</code> 四個，實務雖常用 <code>AES</code>／<code>3DES</code>，但考場建議優先默寫課本前四個最穩當！</span>
+        </div>
+    </section>
+
+    <!-- P1 Q2 -->
+    <section class="card" id="p1-q2">
+        <div class="card-head">
+            <h3>2. 寫出兩種公開金鑰系統</h3>
+            <span class="tag tag-p">2 格・6 分</span>
+            <span class="q-pts-badge" id="p1-q2-pts">0 / 6 分</span>
+        </div>
+        <div class="fill-grid">
+            <div class="blank-box">
+                <div class="blank-input-wrap">
+                    <span class="blank-num">(1)</span>
+                    <input type="text" class="fill-input" id="f-q2-0" placeholder="例如：RSA" autocomplete="off" spellcheck="false">
+                    <span class="blank-mark" id="m-q2-0"></span>
+                </div>
+                <div class="blank-hint" id="h-q2-0"></div>
+            </div>
+            <div class="blank-box">
+                <div class="blank-input-wrap">
+                    <span class="blank-num">(2)</span>
+                    <input type="text" class="fill-input" id="f-q2-1" placeholder="例如：DSA" autocomplete="off" spellcheck="false">
+                    <span class="blank-mark" id="m-q2-1"></span>
+                </div>
+                <div class="blank-hint" id="h-q2-1"></div>
+            </div>
+        </div>
+        <div class="sha-warn-banner" id="q2-sha-warn">
+            ⚠️ 提醒：課本講義雖曾將 <code>SHA</code> 列於此，但實務屬雜湊函數，考場優先填 <strong>RSA、DSA</strong>。
+        </div>
+        <div class="fill-exp" id="exp-p1-2">
+            <p><strong>標準參考答案（任二不重複）：</strong><code>RSA</code>、<code>DSA</code>（亦接受 <code>ECC</code>、<code>ElGamal</code>、<code>Diffie-Hellman</code>）。</p>
+            <span class="tip-highlight">⚠️ <strong>考場陷阱：</strong>課本講義雖曾將 <code>SHA</code> 列於公開金鑰名單，但實務上 <code>SHA</code> 屬於雜湊函數（Hash Function），作答公開金鑰系統時請優先填寫 <strong>RSA、DSA</strong>。</span>
+        </div>
+    </section>
+
+    <!-- P1 Q3 -->
+    <section class="card" id="p1-q3">
+        <div class="card-head">
+            <h3>3. 寫出兩種雜湊函數演算法</h3>
+            <span class="tag tag-p">2 格・6 分</span>
+            <span class="q-pts-badge" id="p1-q3-pts">0 / 6 分</span>
+        </div>
+        <div class="fill-grid">
+            <div class="blank-box">
+                <div class="blank-input-wrap">
+                    <span class="blank-num">(1)</span>
+                    <input type="text" class="fill-input" id="f-q3-0" placeholder="例如：MD5" autocomplete="off" spellcheck="false">
+                    <span class="blank-mark" id="m-q3-0"></span>
+                </div>
+                <div class="blank-hint" id="h-q3-0"></div>
+            </div>
+            <div class="blank-box">
+                <div class="blank-input-wrap">
+                    <span class="blank-num">(2)</span>
+                    <input type="text" class="fill-input" id="f-q3-1" placeholder="例如：SHA" autocomplete="off" spellcheck="false">
+                    <span class="blank-mark" id="m-q3-1"></span>
+                </div>
+                <div class="blank-hint" id="h-q3-1"></div>
+            </div>
+        </div>
+        <div class="fill-exp" id="exp-p1-3">
+            <p><strong>標準參考答案（任二不重複）：</strong><code>MD4</code>、<code>MD5</code>、<code>SHA</code>（亦接受 <code>SHA-1</code>、<code>SHA-256</code>、<code>SHA-512</code>）。</p>
+            <span class="tip-highlight">💡 <strong>考場提醒：</strong>課本投影片紅筆必背為 <code>MD4</code>、<code>MD5</code>、<code>SHA</code>；特徵是將任意長度訊息轉為固定長度摘要、不可逆（單向），位元數愈多碰撞機率愈低。</span>
+        </div>
+    </section>
+
+    <!-- P1 Q4 -->
+    <section class="card" id="p1-q4">
+        <div class="card-head">
+            <h3>4. 寫出三種駭客入侵方式</h3>
+            <span class="tag tag-p">3 格・9 分</span>
+            <span class="q-pts-badge" id="p1-q4-pts">0 / 9 分</span>
+        </div>
+        <div class="fill-grid">
+            <div class="blank-box">
+                <div class="blank-input-wrap">
+                    <span class="blank-num">(1)</span>
+                    <input type="text" class="fill-input" id="f-q4-0" placeholder="例如：特洛伊木馬" autocomplete="off" spellcheck="false">
+                    <span class="blank-mark" id="m-q4-0"></span>
+                </div>
+                <div class="blank-hint" id="h-q4-0"></div>
+            </div>
+            <div class="blank-box">
+                <div class="blank-input-wrap">
+                    <span class="blank-num">(2)</span>
+                    <input type="text" class="fill-input" id="f-q4-1" placeholder="例如：阻斷服務 (DoS)" autocomplete="off" spellcheck="false">
+                    <span class="blank-mark" id="m-q4-1"></span>
+                </div>
+                <div class="blank-hint" id="h-q4-1"></div>
+            </div>
+            <div class="blank-box">
+                <div class="blank-input-wrap">
+                    <span class="blank-num">(3)</span>
+                    <input type="text" class="fill-input" id="f-q4-2" placeholder="例如：網路釣魚" autocomplete="off" spellcheck="false">
+                    <span class="blank-mark" id="m-q4-2"></span>
+                </div>
+                <div class="blank-hint" id="h-q4-2"></div>
+            </div>
+        </div>
+        <div class="fill-exp" id="exp-p1-4">
+            <p><strong>課本常見清單（Ch12 12.8，任三不重複）：</strong></p>
+            <p>① <strong>惡意程式</strong>（病毒、蠕蟲 Worm、特洛伊木馬、間諜軟體 Spyware）② <strong>密碼破解</strong>（字典攻擊、鍵盤側錄）③ <strong>封包監聽</strong>（Sniffer / 竊聽）④ <strong>阻斷服務</strong>（DoS / DDoS、SYN Flood、Ping of Death）⑤ <strong>網路釣魚</strong>（Phishing）⑥ <strong>網址嫁接</strong>（Pharming）⑦ <strong>ARP 欺騙</strong> ⑧ <strong>連線劫持</strong>（Session Hijacking）。</p>
+            <p>亦常見接受：社交工程、後門、IP 偽造、緩衝區溢位、勒索軟體、中間人攻擊（MITM）、SQL 注入（SQLi）、XSS 等。</p>
+            <span class="tip-highlight">💡 <strong>考場提醒：</strong>同一概念不同寫法（如「木馬」與「特洛伊木馬」、或「DoS」與「阻斷服務」）視為同一種，請寫三個不同類型的入侵手法。</span>
+        </div>
+    </section>
+
+    <!-- P1 Q5 -->
+    <section class="card" id="p1-q5">
+        <div class="card-head">
+            <h3>5. 資訊安全的目標</h3>
+            <span class="tag tag-p">3 格・9 分</span>
+            <span class="q-pts-badge" id="p1-q5-pts">0 / 9 分</span>
+        </div>
+        <div class="fill-grid">
+            <div class="blank-box">
+                <div class="blank-input-wrap">
+                    <span class="blank-num">(1)</span>
+                    <input type="text" class="fill-input" id="f-q5-0" placeholder="例如：機密性" autocomplete="off" spellcheck="false">
+                    <span class="blank-mark" id="m-q5-0"></span>
+                </div>
+                <div class="blank-hint" id="h-q5-0"></div>
+            </div>
+            <div class="blank-box">
+                <div class="blank-input-wrap">
+                    <span class="blank-num">(2)</span>
+                    <input type="text" class="fill-input" id="f-q5-1" placeholder="例如：完整性" autocomplete="off" spellcheck="false">
+                    <span class="blank-mark" id="m-q5-1"></span>
+                </div>
+                <div class="blank-hint" id="h-q5-1"></div>
+            </div>
+            <div class="blank-box">
+                <div class="blank-input-wrap">
+                    <span class="blank-num">(3)</span>
+                    <input type="text" class="fill-input" id="f-q5-2" placeholder="例如：可用性" autocomplete="off" spellcheck="false">
+                    <span class="blank-mark" id="m-q5-2"></span>
+                </div>
+                <div class="blank-hint" id="h-q5-2"></div>
+            </div>
+        </div>
+        <div class="fill-exp" id="exp-p1-5">
+            <p><strong>標準參考答案（任三不重複）：</strong><code>機密性 / 私密性（Confidentiality）</code>、<code>完整性（Integrity）</code>、<code>可用性（Availability）</code>（亦接受 <code>不可否認性 / Non-Repudiation</code>、<code>可靠性</code>）。</p>
+            <span class="tip-highlight">⚠️ <strong>考場必分區別：</strong><br>
+            • <strong>標準資訊安全目標（CIA，Ch12 12.1）</strong>：<strong>機密性</strong>（Confidentiality）、<strong>完整性</strong>（Integrity）、<strong>可用性</strong>（Availability）。<br>
+            • <strong>資料加密三要件（Ch12 12.4）</strong>：<strong>私密性</strong>（Confidentiality）、<strong>完整性</strong>（Integrity）、<strong>不可否認性</strong>（Non-Repudiation）。</span>
+        </div>
+    </section>
+
+    <!-- P1 Q6 -->
+    <section class="card" id="p1-q6">
+        <div class="card-head">
+            <h3>6. 防火牆的種類</h3>
+            <span class="tag tag-p">2 格・6 分</span>
+            <span class="q-pts-badge" id="p1-q6-pts">0 / 6 分</span>
+        </div>
+        <div class="fill-inline-row">
+            <span>防火牆的種類有</span>
+            <div class="blank-box">
+                <div class="blank-input-wrap">
+                    <span class="blank-num">(1)</span>
+                    <input type="text" class="fill-input" id="f-q6-0" placeholder="例如：封包過濾型" autocomplete="off" spellcheck="false">
+                    <span class="blank-mark" id="m-q6-0"></span>
+                </div>
+                <div class="blank-hint" id="h-q6-0"></div>
+            </div>
+            <span>和</span>
+            <div class="blank-box">
+                <div class="blank-input-wrap">
+                    <span class="blank-num">(2)</span>
+                    <input type="text" class="fill-input" id="f-q6-1" placeholder="例如：應用層閘道型" autocomplete="off" spellcheck="false">
+                    <span class="blank-mark" id="m-q6-1"></span>
+                </div>
+                <div class="blank-hint" id="h-q6-1"></div>
+            </div>
+            <span>。</span>
+        </div>
+        <div class="fill-exp" id="exp-p1-6">
+            <p><strong>課本兩大分類（Ch12 12.3）：</strong><strong>封包過濾型防火牆（封包攔截 / Packet Filtering）</strong> 與 <strong>應用層閘道型防火牆（代理伺服器 / Proxy / Application Gateway）</strong>（亦接受 <code>狀態檢測 / Stateful Inspection</code>、<code>WAF</code>）。</p>
+            <span class="tip-highlight">💡 <strong>考場提醒：</strong>封包過濾式運作在網路層／傳輸層（檢查 IP、Port、協定）；應用閘道器運作在應用層（又稱代理伺服器 Proxy，切斷內外網直接連線）。</span>
+        </div>
+    </section>
+
+    <!-- P1 Q7 -->
+    <section class="card" id="p1-q7">
+        <div class="card-head">
+            <h3>7. 具生命週期的惡意程式</h3>
+            <span class="tag tag-p">1 格・3 分</span>
+            <span class="q-pts-badge" id="p1-q7-pts">0 / 3 分</span>
+        </div>
+        <div class="fill-inline-row">
+            <span>通常有生命週期（潛伏期、發作期）的惡意程式為</span>
+            <div class="blank-box">
+                <div class="blank-input-wrap">
+                    <span class="blank-num">(1)</span>
+                    <input type="text" class="fill-input" id="f-q7-0" placeholder="例如：電腦病毒" autocomplete="off" spellcheck="false">
+                    <span class="blank-mark" id="m-q7-0"></span>
+                </div>
+                <div class="blank-hint" id="h-q7-0"></div>
+            </div>
+            <span>。</span>
+        </div>
+        <div class="fill-exp" id="exp-p1-7">
+            <p><strong>標準參考答案：</strong><code>病毒</code> / <code>電腦病毒</code> / <code>Virus</code>。</p>
+            <span class="tip-highlight">💡 <strong>考場辨析（Ch12 12.8）：</strong><strong>病毒（Virus）</strong>寄生附檔複製、有潛伏期與發作期；<strong>蠕蟲（Worm）</strong>不需寄生宿主、獨立自我複製並經網路快速散播；<strong>特洛伊木馬（Trojan）</strong>偽裝正常程式、不自我複製。</span>
+        </div>
+    </section>
+
+    <!-- Part 1 Submit Bar -->
+    <div class="part1-footer-bar">
+        <div class="part1-result-text">第一大題填充得分：<span id="p1-footer-score">尚未批改</span> / 45 分 <small id="p1-footer-detail" style="color:var(--text3);font-weight:500;"></small></div>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+            <button type="button" class="btn" onclick="gradeFillAll()">✅ 批改填充題</button>
+            <button type="button" class="btn btn-outline" onclick="resetPart1()">↻ 重設填充題</button>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         第二大題：簡答與手繪題（共 5 題，共 55 分）
+         ============================================================ -->
+    <div class="part-banner part2" id="part2">
+        <div>
+            <h2>第二大題：簡答與手繪題（共 5 題，共 55 分）</h2>
+            <p>先在筆記框打草稿或在白紙手繪，再按「顯示標準詳解與參考圖」核對要點，並點選自評給分按鈕自動加總至總分。</p>
+        </div>
+        <div class="part-score-tag">簡答自評：<span id="p2-score-badge">0</span> / 55 分</div>
+    </div>
+
+    <!-- P2 Q1 (10分) -->
+    <section class="card" id="p2-q1">
+        <div class="card-head">
+            <h3>1. 請比較距離向量法和連線狀態法的優缺點</h3>
+            <span class="tag tag-v">Ch11 尋徑協定</span>
+            <span class="tag tag-a">10 分</span>
+            <span class="q-pts-badge" id="p2-q1-pts">尚未自評 / 10 分</span>
+        </div>
+        <textarea class="answer-textarea" id="ta-p2-1" placeholder="（選填）在此練習條列回答要點：例如交換方式、使用演算法（Bellman-Ford vs Dijkstra）、優缺點與代表協定（RIP vs OSPF）..."></textarea>
+        <div class="short-controls">
+            <button type="button" class="btn btn-purple" id="btn-toggle-p2-1" onclick="toggleShort(1)">👁️ 顯示標準詳解與參考圖</button>
+            <div class="self-grade-group" role="group" aria-label="第二大題第1題自評">
+                <span class="self-grade-label">自評給分：</span>
+                <button type="button" class="sg-btn" data-q="1" data-tier="zero" data-score="0" onclick="setSelfScore(1, 0, 'zero')">0 分</button>
+                <button type="button" class="sg-btn" data-q="1" data-tier="half" data-score="5" onclick="setSelfScore(1, 5, 'half')">半對 (5 分)</button>
+                <button type="button" class="sg-btn" data-q="1" data-tier="full" data-score="10" onclick="setSelfScore(1, 10, 'full')">滿分 (10 分)</button>
+            </div>
+        </div>
+        <div class="short-answer-box" id="ans-p2-1">
+            <h4>標準詳解：距離向量法 vs. 連線狀態法完整比較表（對應 Ch11 11.3 / 11.4 / 11.6）</h4>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width:16%;">比較項目</th>
+                            <th style="width:42%;">距離向量法（Distance Vector）</th>
+                            <th style="width:42%;">連線狀態法（Link State）</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>代表協定</strong></td>
+                            <td><code>RIP</code>（Routing Information Protocol）</td>
+                            <td><code>OSPF</code>（Open Shortest Path First）</td>
+                        </tr>
+                        <tr>
+                            <td><strong>資訊交換方式</strong></td>
+                            <td><strong>週期性</strong>（如 RIP 每 30 秒）只與<strong>相鄰路由器</strong>交換<strong>整個尋徑表</strong>（Routing Table）。</td>
+                            <td>以 <strong>LSA（Link State Advertisement）泛播（Flooding）</strong>傳送全網拓撲資訊，且<strong>僅在網路狀態變動時才更新</strong>。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>演算法與度量</strong></td>
+                            <td><strong>Bellman-Ford</strong> 演算法；主要以<strong>跳數（Hop Count）</strong>衡量距離（最大 15 跳，16 = 不可達）。</td>
+                            <td><strong>Dijkstra（SPF，最短路徑優先）</strong>演算法；綜合考量<strong>頻寬、延遲、可靠度</strong>等度量。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>網路視野</strong></td>
+                            <td>只掌握各方向「距離」（透過鄰居轉述），無法得知完整網路拓撲。</td>
+                            <td>每個路由器皆建立並掌握<strong>完整網路拓撲圖</strong>，各自計算最佳路徑樹。</td>
+                        </tr>
+                        <tr>
+                            <td><strong>優點</strong></td>
+                            <td>
+                                • 實作與設定簡單<br>
+                                • 運算與記憶體資源消耗低
+                            </td>
+                            <td>
+                                • <strong>收斂速度快</strong>，不易發生尋徑迴圈與無窮計數<br>
+                                • 僅在拓撲變動時更新，平時不浪費頻寬<br>
+                                • 具區域（Area）概念，區域內變化只在區域內吸收
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>缺點</strong></td>
+                            <td>
+                                • <strong>收斂速度慢</strong>，易產生<strong>尋徑迴圈</strong>與<strong>無窮計數（Counting to Infinity）</strong>問題<br>
+                                • 週期性交換整張路由表，較佔頻寬<br>
+                                • 僅看跳數不嚴謹（未考慮頻寬與負載）
+                            </td>
+                            <td>
+                                • 初期 LSA 泛播與執行 SPF 演算法，<strong>CPU 運算與記憶體負擔較大</strong><br>
+                                • 架構與設定管理較複雜
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>適用網路規模</strong></td>
+                            <td><strong>小型</strong>、結構單純的網路</td>
+                            <td><strong>中大型</strong>、結構複雜的網路</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="checklist-box">
+                <div class="checklist-title">📝 考場拿滿分補充關鍵字</div>
+                <ul>
+                    <li>距離向量法的無窮計數解決方法（Ch11 11.4）：定義最大數值（RIP = 15）、分離界線（Split Horizon）、計時裝置（Timers）、觸發更新（Triggered Update）。</li>
+                    <li>若題目多問「混合式尋徑」：結合距離向量建立路徑表＋連線狀態變動才更新（代表協定：<code>EIGRP</code>、<code>IS-IS</code>）。</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- P2 Q2 (15分) -->
+    <section class="card" id="p2-q2">
+        <div class="card-head">
+            <h3>2. 如何透過公鑰私鑰，達到資料的私密性，又可同時達到不可否認性</h3>
+            <span class="tag tag-v">Ch12 12.6-1 雙重加解密</span>
+            <span class="tag tag-a">15 分</span>
+            <span class="q-pts-badge" id="p2-q2-pts">尚未自評 / 15 分</span>
+        </div>
+        <textarea class="answer-textarea" id="ta-p2-2" placeholder="（選填）在此練習寫出 A 發送端兩次加密順序、B 接收端兩次解密順序，以及各自達成的資安目標..."></textarea>
+        <div class="short-controls">
+            <button type="button" class="btn btn-purple" id="btn-toggle-p2-2" onclick="toggleShort(2)">👁️ 顯示標準詳解與參考圖</button>
+            <div class="self-grade-group" role="group" aria-label="第二大題第2題自評">
+                <span class="self-grade-label">自評給分：</span>
+                <button type="button" class="sg-btn" data-q="2" data-tier="zero" data-score="0" onclick="setSelfScore(2, 0, 'zero')">0 分</button>
+                <button type="button" class="sg-btn" data-q="2" data-tier="half" data-score="7.5" onclick="setSelfScore(2, 7.5, 'half')">半對 (7.5 分)</button>
+                <button type="button" class="sg-btn" data-q="2" data-tier="full" data-score="15" onclick="setSelfScore(2, 15, 'full')">滿分 (15 分)</button>
+            </div>
+        </div>
+        <div class="short-answer-box" id="ans-p2-2">
+            <h4>標準詳解：雙重加解密步驟與「剝洋蔥口訣」</h4>
+            <div class="mnemonic-box">
+                <strong>🧅 剝洋蔥口訣（先鎖的最後解、後鎖的最先解）：</strong><br>
+                發送端 A：先用 <code>B 的公鑰</code> 加密（保私密性）→ 再用 <code>A 的私鑰</code> 加密（保不可否認性）<br>
+                接收端 B：先用 <code>A 的公鑰</code> 解密（驗身分／不可否認）→ 再用 <code>B 的私鑰</code> 解密（讀明文／私密性）
+            </div>
+            <ol>
+                <li><strong>發送端 A 第一次加密（保私密性）</strong>：A 先使用接收者的 <strong>B 的公鑰</strong> 將明文加密為第一層密文 → 因只有 B 持有「B 的私鑰」能解開，確保傳輸內容不被第三方竊讀（達成<strong>私密性</strong>）。</li>
+                <li><strong>發送端 A 第二次加密（保不可否認性）</strong>：A 再使用自己的 <strong>A 的私鑰</strong> 對密文進行第二次加密，得到雙重密文並傳送給 B → 因只有 A 擁有「A 的私鑰」，確保 A 事後無法否認（達成<strong>不可否認性</strong>）。</li>
+                <li><strong>接收端 B 第一次解密（驗證身分）</strong>：B 收到後，先用 <strong>A 的公鑰</strong> 解開外層密文 → 若能成功解密，即可驗證此資料必定由 A 所發出（確認<strong>不可否認性</strong>）。</li>
+                <li><strong>接收端 B 第二次解密（還原明文）</strong>：B 再用自己的 <strong>B 的私鑰</strong> 解開內層密文，讀回原始明文（確認<strong>私密性</strong>）。</li>
+                <li><strong>補充缺點</strong>：整份資料需經過兩次非對稱加解密，<strong>計算複雜、系統與傳輸負擔重</strong>。</li>
+            </ol>
+
+            <h4>參考流程圖 (c)：雙重加解密運作流程</h4>
+            <div class="svg-ref-wrap">
+                <svg viewBox="0 0 820 225" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="雙重加解密金鑰系統運作流程圖">
+                    <defs>
+                        <marker id="past-tcpip-dual-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+                        </marker>
+                    </defs>
+
+                    <!-- 左側：發送端 A -->
+                    <g transform="translate(106, 22)">
+                        <circle cx="10" cy="10" r="8.5" fill="#a855f7" stroke="#6b21a8" stroke-width="1.4" />
+                        <circle cx="10" cy="8.5" r="2.5" fill="#ffffff" />
+                        <rect x="7.5" y="18.5" width="5" height="22" rx="1" fill="#a855f7" stroke="#6b21a8" stroke-width="1.1" />
+                        <rect x="12.5" y="28" width="4.5" height="2.6" fill="#a855f7" />
+                        <rect x="12.5" y="34" width="5.5" height="2.6" fill="#a855f7" />
+                    </g>
+                    <text x="130" y="46" font-size="12" font-weight="700" fill="#7e22ce">B 的公鑰</text>
+
+                    <g transform="translate(248, 22)">
+                        <circle cx="10" cy="10" r="8.5" fill="#facc15" stroke="#a16207" stroke-width="1.4" />
+                        <circle cx="10" cy="8.5" r="2.5" fill="#ffffff" />
+                        <rect x="7.5" y="18.5" width="5" height="22" rx="1" fill="#facc15" stroke="#a16207" stroke-width="1.1" />
+                        <rect x="12.5" y="28" width="4.5" height="2.6" fill="#facc15" />
+                        <rect x="12.5" y="34" width="5.5" height="2.6" fill="#facc15" />
+                    </g>
+                    <text x="272" y="46" font-size="12" font-weight="700" fill="#a16207">A 的私鑰</text>
+
+                    <rect x="15" y="82" width="60" height="36" rx="5" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="45" y="105" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9d174d">明文</text>
+
+                    <polygon points="82,91 132,91 132,83 150,100 132,117 132,109 82,109" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" />
+                    <text x="112" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">加密</text>
+
+                    <rect x="156" y="82" width="60" height="36" rx="5" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5" />
+                    <text x="186" y="105" text-anchor="middle" font-size="13.5" font-weight="700" fill="#115e59">密文</text>
+
+                    <polygon points="223,91 273,91 273,83 291,100 273,117 273,109 223,109" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4" />
+                    <text x="253" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">加密</text>
+
+                    <polygon points="308,82 350,82 362,100 350,118 308,118 296,100" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" />
+                    <text x="329" y="105" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0369a1">密文</text>
+
+                    <path d="M 20 138 Q 20 154 90 154 L 165 154 Q 188 154 188 168 Q 188 154 211 154 L 286 154 Q 356 154 356 138" fill="none" stroke="#64748b" stroke-width="1.5" />
+                    <text x="188" y="192" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">A（發送端）</text>
+
+                    <!-- 中間：傳送閃電箭頭 -->
+                    <text x="410" y="86" text-anchor="middle" font-size="12.5" font-weight="700" fill="#dc2626">傳送</text>
+                    <polyline points="370,100 398,100 392,110 424,94 418,104 446,104" fill="none" stroke="#ef4444" stroke-width="2.2" marker-end="url(#past-tcpip-dual-arrow-red)" />
+
+                    <!-- 右側：接收端 B -->
+                    <g transform="translate(550, 22)">
+                        <circle cx="10" cy="10" r="8.5" fill="#a855f7" stroke="#6b21a8" stroke-width="1.4" />
+                        <circle cx="10" cy="8.5" r="2.5" fill="#ffffff" />
+                        <rect x="7.5" y="18.5" width="5" height="22" rx="1" fill="#a855f7" stroke="#6b21a8" stroke-width="1.1" />
+                        <rect x="12.5" y="28" width="4.5" height="2.6" fill="#a855f7" />
+                        <rect x="12.5" y="34" width="5.5" height="2.6" fill="#a855f7" />
+                    </g>
+                    <text x="574" y="46" font-size="12" font-weight="700" fill="#7e22ce">A 的公鑰</text>
+
+                    <g transform="translate(692, 22)">
+                        <circle cx="10" cy="10" r="8.5" fill="#facc15" stroke="#a16207" stroke-width="1.4" />
+                        <circle cx="10" cy="8.5" r="2.5" fill="#ffffff" />
+                        <rect x="7.5" y="18.5" width="5" height="22" rx="1" fill="#facc15" stroke="#a16207" stroke-width="1.1" />
+                        <rect x="12.5" y="28" width="4.5" height="2.6" fill="#facc15" />
+                        <rect x="12.5" y="34" width="5.5" height="2.6" fill="#facc15" />
+                    </g>
+                    <text x="716" y="46" font-size="12" font-weight="700" fill="#a16207">B 的私鑰</text>
+
+                    <polygon points="468,82 510,82 522,100 510,118 468,118 456,100" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" />
+                    <text x="489" y="105" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0369a1">密文</text>
+
+                    <polygon points="529,91 579,91 579,83 597,100 579,117 579,109 529,109" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" />
+                    <text x="559" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#c2410c">解密</text>
+
+                    <rect x="603" y="82" width="60" height="36" rx="5" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5" />
+                    <text x="633" y="105" text-anchor="middle" font-size="13.5" font-weight="700" fill="#115e59">密文</text>
+
+                    <polygon points="670,91 720,91 720,83 738,100 720,117 720,109 670,109" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" />
+                    <text x="700" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#c2410c">解密</text>
+
+                    <rect x="744" y="82" width="60" height="36" rx="5" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="774" y="105" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9d174d">明文</text>
+
+                    <path d="M 462 138 Q 462 154 532 154 L 607 154 Q 630 154 630 168 Q 630 154 653 154 L 728 154 Q 798 154 798 138" fill="none" stroke="#64748b" stroke-width="1.5" />
+                    <text x="630" y="192" text-anchor="middle" font-size="15" font-weight="700" fill="#b91c1c">B（接收端）</text>
+                </svg>
+            </div>
+            <p class="svg-cap">圖：發送端 A 依序以「B 的公鑰 → A 的私鑰」雙重加密；接收端 B 依序以「A 的公鑰 → B 的私鑰」雙重解密。</p>
+        </div>
+    </section>
+
+    <!-- P2 Q3 (10分) -->
+    <section class="card" id="p2-q3">
+        <div class="card-head">
+            <h3>3. 請劃出秘密金鑰密碼系統運作方式</h3>
+            <span class="tag tag-v">Ch12 12.4-2 手繪必考</span>
+            <span class="tag tag-a">10 分</span>
+            <span class="q-pts-badge" id="p2-q3-pts">尚未自評 / 10 分</span>
+        </div>
+        <textarea class="answer-textarea" id="ta-p2-3" placeholder="（選填）建議先在白紙畫完，或在此記下你準備標註的要素：金鑰關係、明文/密文流程、發送端與接收端..."></textarea>
+        <div class="short-controls">
+            <button type="button" class="btn btn-purple" id="btn-toggle-p2-3" onclick="toggleShort(3)">👁️ 顯示標準詳解與參考圖</button>
+            <div class="self-grade-group" role="group" aria-label="第二大題第3題自評">
+                <span class="self-grade-label">自評給分：</span>
+                <button type="button" class="sg-btn" data-q="3" data-tier="zero" data-score="0" onclick="setSelfScore(3, 0, 'zero')">0 分</button>
+                <button type="button" class="sg-btn" data-q="3" data-tier="half" data-score="5" onclick="setSelfScore(3, 5, 'half')">半對 (5 分)</button>
+                <button type="button" class="sg-btn" data-q="3" data-tier="full" data-score="10" onclick="setSelfScore(3, 10, 'full')">滿分 (10 分)</button>
+            </div>
+        </div>
+        <div class="short-answer-box" id="ans-p2-3">
+            <div class="checklist-box">
+                <div class="checklist-title">✅ 手繪必畫檢查點（對照你的圖確認以下項目）</div>
+                <ul>
+                    <li><strong>加解密使用同一把金鑰</strong>：左右兩把鑰匙分別標註「<strong>加密金鑰</strong>」、「<strong>解密金鑰</strong>」，且以雙向箭頭相連。</li>
+                    <li><strong>上方標註關鍵字</strong>：寫出「<strong>相同（如何安全交付？）</strong>」點出對稱式加密的核心特性與難題。</li>
+                    <li><strong>主流程完整</strong>：<code>明文</code> → <code>加密</code> → <code>密文</code> → <code>傳送</code> → <code>密文</code> → <code>解密</code> → <code>明文</code>。</li>
+                    <li><strong>清楚區分兩端</strong>：底部大括號標示「<strong>發送端 (A)</strong>」與「<strong>接收端 (B)</strong>」。</li>
+                </ul>
+            </div>
+
+            <h4>參考流程圖：秘密金鑰密碼系統加解密流程</h4>
+            <div class="svg-ref-wrap">
+                <svg viewBox="0 0 760 245" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="秘密金鑰密碼系統加解密流程圖">
+                    <defs>
+                        <marker id="past-tcpip-secret-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+                        </marker>
+                    </defs>
+
+                    <!-- 上方金鑰關係連線：相同 -->
+                    <path d="M 190 52 L 190 22 L 305 22" fill="none" stroke="#ef4444" stroke-width="1.8" marker-start="url(#past-tcpip-secret-arrow-red)" />
+                    <path d="M 455 22 L 570 22 L 570 52" fill="none" stroke="#ef4444" stroke-width="1.8" marker-end="url(#past-tcpip-secret-arrow-red)" />
+                    <text x="380" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">相同</text>
+                    <text x="380" y="38" text-anchor="middle" font-size="12" fill="#64748b">（如何安全交付？）</text>
+
+                    <!-- 左側：加密金鑰（紫色） -->
+                    <g transform="translate(178, 58)">
+                        <circle cx="12" cy="12" r="10" fill="#a855f7" stroke="#6b21a8" stroke-width="1.5" />
+                        <circle cx="12" cy="10" r="3" fill="#ffffff" />
+                        <rect x="9" y="22" width="6" height="24" rx="1" fill="#a855f7" stroke="#6b21a8" stroke-width="1.2" />
+                        <rect x="15" y="32" width="5" height="3" fill="#a855f7" />
+                        <rect x="15" y="39" width="6" height="3" fill="#a855f7" />
+                    </g>
+                    <text x="208" y="82" font-size="13" font-weight="600" fill="#7e22ce">加密金鑰</text>
+
+                    <!-- 右側：解密金鑰（同為紫色，代表相同金鑰） -->
+                    <g transform="translate(558, 58)">
+                        <circle cx="12" cy="12" r="10" fill="#a855f7" stroke="#6b21a8" stroke-width="1.5" />
+                        <circle cx="12" cy="10" r="3" fill="#ffffff" />
+                        <rect x="9" y="22" width="6" height="24" rx="1" fill="#a855f7" stroke="#6b21a8" stroke-width="1.2" />
+                        <rect x="15" y="32" width="5" height="3" fill="#a855f7" />
+                        <rect x="15" y="39" width="6" height="3" fill="#a855f7" />
+                    </g>
+                    <text x="588" y="82" font-size="13" font-weight="600" fill="#7e22ce">解密金鑰</text>
+
+                    <!-- 發送端(A) 主流程 -->
+                    <rect x="35" y="115" width="90" height="44" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="80" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#9d174d">明文</text>
+
+                    <polygon points="135,127 215,127 215,117 240,137 215,157 215,147 135,147" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+                    <text x="182" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">加密</text>
+
+                    <rect x="250" y="115" width="90" height="44" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5" />
+                    <text x="295" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#115e59">密文</text>
+
+                    <!-- 中間：傳送閃電箭頭 -->
+                    <text x="380" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">傳送</text>
+                    <polyline points="348,137 372,137 366,147 394,132 388,142 410,142" fill="none" stroke="#ef4444" stroke-width="2.2" marker-end="url(#past-tcpip-secret-arrow-red)" />
+
+                    <!-- 接收端(B) 主流程 -->
+                    <rect x="420" y="115" width="90" height="44" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5" />
+                    <text x="465" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#115e59">密文</text>
+
+                    <polygon points="520,127 600,127 600,117 625,137 600,157 600,147 520,147" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5" />
+                    <text x="567" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#c2410c">解密</text>
+
+                    <rect x="635" y="115" width="90" height="44" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="680" y="142" text-anchor="middle" font-size="15" font-weight="700" fill="#9d174d">明文</text>
+
+                    <!-- 底部大括號 -->
+                    <path d="M 40 172 Q 40 188 115 188 L 165 188 Q 187 188 187 202 Q 187 188 210 188 L 260 188 Q 335 188 335 172" fill="none" stroke="#64748b" stroke-width="1.6" />
+                    <text x="187" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">發送端 (A)</text>
+
+                    <path d="M 425 172 Q 425 188 500 188 L 550 188 Q 572 188 572 202 Q 572 188 595 188 L 645 188 Q 720 188 720 172" fill="none" stroke="#64748b" stroke-width="1.6" />
+                    <text x="572" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="#0f766e">接收端 (B)</text>
+                </svg>
+            </div>
+            <p class="svg-cap">圖：兩把金鑰必須標註「相同（如何安全交付？）」，完整畫出發送端 (A) 明文 → 加密 → 密文 → 傳送 → 接收端 (B) 密文 → 解密 → 明文。</p>
+        </div>
+    </section>
+
+    <!-- P2 Q4 (10分) -->
+    <section class="card" id="p2-q4">
+        <div class="card-head">
+            <h3>4. 請劃出數位簽章的運作過程</h3>
+            <span class="tag tag-v">Ch12 12.6-2 手繪必考</span>
+            <span class="tag tag-a">10 分</span>
+            <span class="q-pts-badge" id="p2-q4-pts">尚未自評 / 10 分</span>
+        </div>
+        <textarea class="answer-textarea" id="ta-p2-4" placeholder="（選填）建議先在白紙畫完，或在此記下流程步驟：M → Hash → H → A私鑰加密 → S → 傳送 M+S → B端驗證..."></textarea>
+        <div class="short-controls">
+            <button type="button" class="btn btn-purple" id="btn-toggle-p2-4" onclick="toggleShort(4)">👁️ 顯示標準詳解與參考圖</button>
+            <div class="self-grade-group" role="group" aria-label="第二大題第4題自評">
+                <span class="self-grade-label">自評給分：</span>
+                <button type="button" class="sg-btn" data-q="4" data-tier="zero" data-score="0" onclick="setSelfScore(4, 0, 'zero')">0 分</button>
+                <button type="button" class="sg-btn" data-q="4" data-tier="half" data-score="5" onclick="setSelfScore(4, 5, 'half')">半對 (5 分)</button>
+                <button type="button" class="sg-btn" data-q="4" data-tier="full" data-score="10" onclick="setSelfScore(4, 10, 'full')">滿分 (10 分)</button>
+            </div>
+        </div>
+        <div class="short-answer-box" id="ans-p2-4">
+            <div class="checklist-box">
+                <div class="checklist-title">✅ 手繪必畫檢查點（對照你的圖確認以下項目）</div>
+                <ul>
+                    <li><strong>發送端 A 產生雜湊值</strong>：<code>訊息 M</code> 經 <code>Hash</code> 漏斗算出 <code>雜湊值 H</code>。</li>
+                    <li><strong>發送端 A 簽章</strong>：以 <strong>A 的私鑰</strong> 加密 <code>H</code>，產生 <code>數位簽章 S</code>。</li>
+                    <li><strong>傳送內容</strong>：將 <code>訊息 M + 數位簽章 S</code> 一併傳送給接收端 B。</li>
+                    <li><strong>接收端 B 雙路計算</strong>：收到 <code>訊息 M'</code> 與 <code>數位簽章 S'</code> 後，左路將 <code>M'</code> 經相同 <code>Hash</code> 得 <code>雜湊值 H''</code>；右路以 <strong>A 的公鑰</strong> 解密 <code>S'</code> 得 <code>雜湊值 H'</code>。</li>
+                    <li><strong>菱形比對與結果</strong>：畫出菱形判斷框 <code>H' = H'' ?</code> → <strong>Yes → 正確</strong>、<strong>No → 捨棄</strong>。</li>
+                </ul>
+            </div>
+
+            <h4>參考流程圖：數位簽章運作流程</h4>
+            <div class="svg-ref-wrap">
+                <svg viewBox="0 0 780 315" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="數位簽章運作流程圖">
+                    <defs>
+                        <marker id="past-tcpip-sig-arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+                        </marker>
+                        <marker id="past-tcpip-sig-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+                        </marker>
+                    </defs>
+
+                    <!-- 左側：發送端 A -->
+                    <rect x="24" y="20" width="88" height="38" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="68" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#9d174d">訊息 M</text>
+
+                    <text x="134" y="46" text-anchor="middle" font-size="22" font-weight="700" fill="#dc2626">+</text>
+
+                    <rect x="156" y="20" width="114" height="38" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
+                    <text x="213" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#854d0e">數位簽章 S</text>
+
+                    <line x1="68" y1="58" x2="68" y2="90" stroke="#334155" stroke-width="1.8" marker-end="url(#past-tcpip-sig-arrow-dark)" />
+
+                    <g transform="translate(38, 96)">
+                        <polygon points="0,8 60,8 42,58 18,58" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5" />
+                        <ellipse cx="30" cy="8" rx="30" ry="7" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5" />
+                        <text x="30" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Hash</text>
+                    </g>
+
+                    <line x1="68" y1="156" x2="68" y2="188" stroke="#334155" stroke-width="1.8" marker-end="url(#past-tcpip-sig-arrow-dark)" />
+                    <rect x="20" y="194" width="96" height="36" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="68" y="217" text-anchor="middle" font-size="14" font-weight="700" fill="#9d174d">雜湊值 H</text>
+
+                    <polygon points="124,202 200,202 200,82 188,82 213,62 238,82 226,82 226,222 124,222" fill="#fed7aa" stroke="#ea580c" stroke-width="1.4" />
+                    <text x="213" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">加</text>
+                    <text x="213" y="156" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">密</text>
+
+                    <g transform="translate(244, 120)">
+                        <circle cx="10" cy="10" r="8.5" fill="#facc15" stroke="#a16207" stroke-width="1.4" />
+                        <circle cx="10" cy="8.5" r="2.5" fill="#ffffff" />
+                        <rect x="7.5" y="18.5" width="5" height="22" rx="1" fill="#facc15" stroke="#a16207" stroke-width="1.1" />
+                        <rect x="12.5" y="28" width="4.5" height="2.6" fill="#facc15" />
+                        <rect x="12.5" y="34" width="5.5" height="2.6" fill="#facc15" />
+                    </g>
+                    <text x="268" y="144" font-size="12" font-weight="700" fill="#a16207">A 的私鑰</text>
+
+                    <path d="M 24 256 Q 24 270 90 270 L 130 270 Q 152 270 152 282 Q 152 270 174 270 L 214 270 Q 280 270 280 256" fill="none" stroke="#64748b" stroke-width="1.6" />
+                    <text x="152" y="304" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">A（發送端）</text>
+
+                    <!-- 中間：傳送閃電箭頭 -->
+                    <text x="330" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">傳送</text>
+                    <polyline points="282,42 316,42 309,52 346,36 339,46 372,46" fill="none" stroke="#ef4444" stroke-width="2.2" marker-end="url(#past-tcpip-sig-arrow-red)" />
+
+                    <!-- 右側：接收端 B -->
+                    <rect x="386" y="20" width="90" height="38" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="431" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#9d174d">訊息 M'</text>
+
+                    <text x="498" y="46" text-anchor="middle" font-size="22" font-weight="700" fill="#dc2626">+</text>
+
+                    <rect x="520" y="20" width="118" height="38" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
+                    <text x="579" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#854d0e">數位簽章 S'</text>
+
+                    <line x1="431" y1="58" x2="431" y2="90" stroke="#334155" stroke-width="1.8" marker-end="url(#past-tcpip-sig-arrow-dark)" />
+
+                    <g transform="translate(401, 96)">
+                        <polygon points="0,8 60,8 42,58 18,58" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5" />
+                        <ellipse cx="30" cy="8" rx="30" ry="7" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5" />
+                        <text x="30" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Hash</text>
+                    </g>
+
+                    <line x1="431" y1="156" x2="431" y2="188" stroke="#334155" stroke-width="1.8" marker-end="url(#past-tcpip-sig-arrow-dark)" />
+                    <rect x="380" y="194" width="102" height="36" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="431" y="217" text-anchor="middle" font-size="14" font-weight="700" fill="#9d174d">雜湊值 H''</text>
+
+                    <polygon points="566,64 592,64 592,106 604,106 579,124 554,106 566,106" fill="#fed7aa" stroke="#ea580c" stroke-width="1.4" />
+                    <text x="579" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c2410c">解</text>
+                    <text x="579" y="100" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c2410c">密</text>
+
+                    <g transform="translate(616, 68)">
+                        <circle cx="10" cy="10" r="8.5" fill="#a855f7" stroke="#6b21a8" stroke-width="1.4" />
+                        <circle cx="10" cy="8.5" r="2.5" fill="#ffffff" />
+                        <rect x="7.5" y="18.5" width="5" height="22" rx="1" fill="#a855f7" stroke="#6b21a8" stroke-width="1.1" />
+                        <rect x="12.5" y="28" width="4.5" height="2.6" fill="#a855f7" />
+                        <rect x="12.5" y="34" width="5.5" height="2.6" fill="#a855f7" />
+                    </g>
+                    <text x="640" y="92" font-size="12" font-weight="700" fill="#7e22ce">A 的公鑰</text>
+
+                    <rect x="526" y="128" width="106" height="34" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
+                    <text x="579" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#854d0e">雜湊值 H'</text>
+
+                    <line x1="579" y1="162" x2="579" y2="180" stroke="#334155" stroke-width="1.8" marker-end="url(#past-tcpip-sig-arrow-dark)" />
+                    <line x1="482" y1="212" x2="526" y2="212" stroke="#334155" stroke-width="1.8" marker-end="url(#past-tcpip-sig-arrow-dark)" />
+
+                    <polygon points="579,184 628,212 579,240 530,212" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+                    <text x="579" y="210" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">H' = H''</text>
+                    <text x="579" y="226" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">?</text>
+
+                    <line x1="628" y1="212" x2="676" y2="212" stroke="#334155" stroke-width="1.8" marker-end="url(#past-tcpip-sig-arrow-dark)" />
+                    <text x="650" y="204" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">No</text>
+                    <rect x="682" y="195" width="60" height="34" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" />
+                    <text x="712" y="217" text-anchor="middle" font-size="14" font-weight="700" fill="#991b1b">捨棄</text>
+
+                    <line x1="579" y1="240" x2="579" y2="262" stroke="#15803d" stroke-width="1.8" marker-end="url(#past-tcpip-sig-arrow-dark)" />
+                    <text x="598" y="255" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">Yes</text>
+                    <text x="579" y="284" text-anchor="middle" font-size="14.5" font-weight="700" fill="#15803d">正確</text>
+
+                    <path d="M 386 256 Q 386 270 446 270 L 486 270 Q 506 270 506 282 Q 506 270 526 270 L 548 270" fill="none" stroke="#64748b" stroke-width="1.6" />
+                    <text x="506" y="304" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">B（接收端）</text>
+                </svg>
+            </div>
+            <p class="svg-cap">圖：A 用「A 的私鑰」加密雜湊值 H 成為簽章 S；B 用「A 的公鑰」解密 S' 得 H'，並與 M' 重算出的 H'' 比對。</p>
+            <div class="trap-note">
+                <span class="trap-badge">考場必背陷阱</span>數位簽章可達到<strong>完整性（Integrity）</strong>與<strong>不可否認性（Non-Repudiation）</strong>，但<strong>不能達到私密性（Confidentiality）</strong>（原始訊息 M 仍以明文傳送）。
+            </div>
+        </div>
+    </section>
+
+    <!-- P2 Q5 (10分) -->
+    <section class="card" id="p2-q5">
+        <div class="card-head">
+            <h3>5. 請劃出雜湊函數的運作過程</h3>
+            <span class="tag tag-v">Ch12 12.5-1 手繪必考</span>
+            <span class="tag tag-a">10 分</span>
+            <span class="q-pts-badge" id="p2-q5-pts">尚未自評 / 10 分</span>
+        </div>
+        <textarea class="answer-textarea" id="ta-p2-5" placeholder="（選填）建議先在白紙畫完，或在此記下流程步驟：M → Hash → H → 傳送 M+H → B端重算 H'' → 比對 H'=H''?..."></textarea>
+        <div class="short-controls">
+            <button type="button" class="btn btn-purple" id="btn-toggle-p2-5" onclick="toggleShort(5)">👁️ 顯示標準詳解與參考圖</button>
+            <div class="self-grade-group" role="group" aria-label="第二大題第5題自評">
+                <span class="self-grade-label">自評給分：</span>
+                <button type="button" class="sg-btn" data-q="5" data-tier="zero" data-score="0" onclick="setSelfScore(5, 0, 'zero')">0 分</button>
+                <button type="button" class="sg-btn" data-q="5" data-tier="half" data-score="5" onclick="setSelfScore(5, 5, 'half')">半對 (5 分)</button>
+                <button type="button" class="sg-btn" data-q="5" data-tier="full" data-score="10" onclick="setSelfScore(5, 10, 'full')">滿分 (10 分)</button>
+            </div>
+        </div>
+        <div class="short-answer-box" id="ans-p2-5">
+            <div class="checklist-box">
+                <div class="checklist-title">✅ 手繪必畫檢查點（對照你的圖確認以下項目）</div>
+                <ul>
+                    <li><strong>傳送端 A 計算摘要</strong>：<code>訊息 M</code> 經 <code>Hash</code> 漏斗算出固定長度的 <code>雜湊值 H</code>。</li>
+                    <li><strong>一併傳送</strong>：將 <code>訊息 M + 雜湊值 H</code> 一起傳送至接收端 B。</li>
+                    <li><strong>接收端 B 重算</strong>：收到 <code>訊息 M'</code> 與 <code>雜湊值 H'</code> 後，將 <code>M'</code> 經相同 <code>Hash</code> 漏斗重算得到 <code>雜湊值 H''</code>。</li>
+                    <li><strong>比對驗證</strong>：畫出菱形判斷框比對 <code>H' = H'' ?</code>（<code>H'</code> 與 <code>H''</code> 皆指向菱形）。</li>
+                    <li><strong>輸出結果</strong>：標註 <strong>Yes → 正確</strong>（未被竄改）、<strong>No → 捨棄</strong>（資料遭干擾或篡改）。</li>
+                </ul>
+            </div>
+
+            <h4>參考流程圖：雜湊函數運作過程</h4>
+            <div class="svg-ref-wrap">
+                <svg viewBox="0 0 760 285" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="雜湊函數運作過程流程圖">
+                    <defs>
+                        <marker id="past-tcpip-hash-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+                        </marker>
+                    </defs>
+
+                    <!-- 左側：傳送端 A -->
+                    <rect x="25" y="25" width="88" height="38" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="69" y="49" text-anchor="middle" font-size="14" font-weight="700" fill="#9d174d">訊息 M</text>
+
+                    <text x="133" y="51" text-anchor="middle" font-size="22" font-weight="700" fill="#dc2626">+</text>
+
+                    <rect x="155" y="25" width="106" height="38" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
+                    <text x="208" y="49" text-anchor="middle" font-size="14" font-weight="700" fill="#854d0e">雜湊值 H</text>
+
+                    <line x1="69" y1="63" x2="69" y2="96" stroke="#ef4444" stroke-width="1.8" marker-end="url(#past-tcpip-hash-arrow-red)" />
+
+                    <g transform="translate(39, 102)">
+                        <polygon points="0,8 60,8 42,58 18,58" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5" />
+                        <ellipse cx="30" cy="8" rx="30" ry="7" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5" />
+                        <text x="30" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Hash</text>
+                    </g>
+
+                    <polyline points="69,162 69,185 208,185 208,68" fill="none" stroke="#ef4444" stroke-width="1.8" marker-end="url(#past-tcpip-hash-arrow-red)" />
+
+                    <path d="M 25 232 Q 25 246 90 246 L 122 246 Q 143 246 143 258 Q 143 246 164 246 L 196 246 Q 261 246 261 232" fill="none" stroke="#64748b" stroke-width="1.6" />
+                    <text x="143" y="278" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">A（傳送端）</text>
+
+                    <!-- 中間：傳送閃電箭頭 -->
+                    <text x="322" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">傳送</text>
+                    <polyline points="274,47 308,47 301,57 338,41 331,51 364,51" fill="none" stroke="#ef4444" stroke-width="2.2" marker-end="url(#past-tcpip-hash-arrow-red)" />
+
+                    <!-- 右側：接收端 B -->
+                    <rect x="378" y="25" width="90" height="38" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="423" y="49" text-anchor="middle" font-size="14" font-weight="700" fill="#9d174d">訊息 M'</text>
+
+                    <text x="490" y="51" text-anchor="middle" font-size="22" font-weight="700" fill="#dc2626">+</text>
+
+                    <rect x="514" y="25" width="110" height="38" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
+                    <text x="569" y="49" text-anchor="middle" font-size="14" font-weight="700" fill="#854d0e">雜湊值 H'</text>
+
+                    <line x1="423" y1="63" x2="423" y2="96" stroke="#ef4444" stroke-width="1.8" marker-end="url(#past-tcpip-hash-arrow-red)" />
+
+                    <g transform="translate(393, 102)">
+                        <polygon points="0,8 60,8 42,58 18,58" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5" />
+                        <ellipse cx="30" cy="8" rx="30" ry="7" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1.5" />
+                        <text x="30" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Hash</text>
+                    </g>
+
+                    <line x1="423" y1="160" x2="423" y2="182" stroke="#ef4444" stroke-width="1.8" marker-end="url(#past-tcpip-hash-arrow-red)" />
+
+                    <rect x="370" y="187" width="106" height="36" rx="6" fill="#fce7f3" stroke="#db2777" stroke-width="1.5" />
+                    <text x="423" y="210" text-anchor="middle" font-size="14" font-weight="700" fill="#9d174d">雜湊值 H''</text>
+
+                    <line x1="476" y1="205" x2="516" y2="205" stroke="#ef4444" stroke-width="1.8" marker-end="url(#past-tcpip-hash-arrow-red)" />
+                    <line x1="569" y1="63" x2="569" y2="171" stroke="#ef4444" stroke-width="1.8" marker-end="url(#past-tcpip-hash-arrow-red)" />
+
+                    <polygon points="569,176 618,205 569,234 520,205" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+                    <text x="569" y="203" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">H' = H''</text>
+                    <text x="569" y="220" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">?</text>
+
+                    <line x1="618" y1="205" x2="665" y2="205" stroke="#ef4444" stroke-width="1.8" marker-end="url(#past-tcpip-hash-arrow-red)" />
+                    <text x="640" y="197" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">No</text>
+                    <rect x="672" y="188" width="60" height="34" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" />
+                    <text x="702" y="210" text-anchor="middle" font-size="14" font-weight="700" fill="#991b1b">捨棄</text>
+
+                    <line x1="569" y1="234" x2="569" y2="252" stroke="#16a34a" stroke-width="1.8" marker-end="url(#past-tcpip-hash-arrow-red)" />
+                    <text x="588" y="246" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">Yes</text>
+                    <text x="569" y="274" text-anchor="middle" font-size="15" font-weight="700" fill="#15803d">正確</text>
+
+                    <path d="M 378 232 Q 378 246 438 246 L 478 246 Q 498 246 498 258 Q 498 246 518 246 L 540 246" fill="none" stroke="#64748b" stroke-width="1.6" />
+                    <text x="498" y="278" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">B（接收端）</text>
+                </svg>
+            </div>
+            <p class="svg-cap">圖：傳送端 A 將 M 經 Hash 算出 H 後一併送出；接收端 B 將 M' 重算得 H''，比對 H' = H'' 判斷完整性。</p>
+        </div>
+    </section>
+
+    <!-- ===== 底部總結卡 ===== -->
+    <div class="summary-card" id="summary-card">
+        <div class="summary-total" id="sum-total">總分：0 / 100 分</div>
+        <div class="summary-sub" id="sum-detail">填充題：0 / 45 分（尚未批改）　｜　簡答與手繪自評：0 / 55 分（已自評 0 / 5 題）</div>
+        <div class="summary-actions">
+            <button type="button" class="btn" onclick="gradeFillAll()">✅ 批改填充題</button>
+            <button type="button" class="btn btn-purple" onclick="expandAllDetails()">👁️ 全部展開詳解</button>
+            <button type="button" class="btn btn-outline" onclick="resetExam()">↻ 清空重做</button>
+            <a class="btn btn-ghost" href="learning_website.html#final115">📖 回 115 期末考重點複習</a>
+        </div>
+    </div>
+</main>
+
+<footer>網路概論 重點總複習 · TCPIP 協定期末考（歷屆試題實戰）</footer>
+
+<script>
+'use strict';
+
+/* ===== Sidebar Controls ===== */
+function toggleCollapse() {
+    document.body.classList.toggle('sidebar-collapsed');
+}
+function toggleSidebar() {
+    const nav = document.getElementById('sidebar');
+    const hb = document.getElementById('hamburger');
+    const bd = document.getElementById('backdrop');
+    const open = nav.classList.toggle('open');
+    hb.classList.toggle('active', open);
+    hb.setAttribute('aria-expanded', open ? 'true' : 'false');
+    bd.classList.toggle('show', open);
+}
+function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('hamburger').classList.remove('active');
+    document.getElementById('hamburger').setAttribute('aria-expanded', 'false');
+    document.getElementById('backdrop').classList.remove('show');
+}
+document.querySelectorAll('#sidebar a[href^="#"]').forEach(a => {
+    a.addEventListener('click', () => {
+        if (window.innerWidth <= 960) closeSidebar();
+    });
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSidebar(); });
+window.addEventListener('resize', () => { if (window.innerWidth > 960) closeSidebar(); });
+
+/* ===== Formatting & Normalization Helpers ===== */
+function fmtScore(n) {
+    return Number.isInteger(n) ? String(n) : Number(n.toFixed(1)).toString();
+}
+
+function normBase(raw) {
+    return String(raw || '')
+        .replace(/[\uFF01-\uFF5E]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+        .replace(/\u3000/g, ' ')
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, ' ');
+}
+
+function normCompact(raw) {
+    return normBase(raw).replace(/[\s\-_/.()（）]/g, '');
+}
+
+/* ===== Part 1 Matchers (Canonical Key -> Deduplicate Within Question) ===== */
+function matchSecretKey(raw) {
+    const c = normCompact(raw);
+    if (!c) return null;
+    if (c === 'des' || c === 'dataencryptionstandard') return { key: 'des', label: 'DES' };
+    if (c === 'feal') return { key: 'feal', label: 'FEAL' };
+    if (c === 'idea') return { key: 'idea', label: 'IDEA' };
+    if (c === 'skipjack') return { key: 'skipjack', label: 'SKIPJACK' };
+    if (c === 'aes' || c === 'rijndael') return { key: 'aes', label: 'AES（課本優先背前四個）', bonus: true };
+    if (c === '3des' || c === 'tripledes' || c === 'tdes' || c === 'desede') {
+        return { key: '3des', label: '3DES（課本優先背前四個）', bonus: true };
+    }
+    return null;
+}
+
+function matchPublicKey(raw) {
+    const c = normCompact(raw);
+    if (!c) return null;
+    if (c === 'rsa') return { key: 'rsa', label: 'RSA' };
+    if (c === 'dsa') return { key: 'dsa', label: 'DSA' };
+    if (c === 'ecc' || c === 'ecdsa' || c.includes('橢圓曲線')) return { key: 'ecc', label: 'ECC' };
+    if (c === 'elgamal') return { key: 'elgamal', label: 'ElGamal' };
+    if (c === 'diffiehellman' || c === 'dh') return { key: 'dh', label: 'Diffie-Hellman' };
+    if (c === 'sha' || c === 'sha1' || c === 'sha2' || c === 'sha256' || c === 'sha512') {
+        return { key: 'sha', warn: true };
+    }
+    return null;
+}
+
+function matchHashAlgo(raw) {
+    const c = normCompact(raw);
+    if (!c) return null;
+    if (c === 'md4') return { key: 'md4', label: 'MD4' };
+    if (c === 'md5') return { key: 'md5', label: 'MD5' };
+    if (c === 'sha' || c === 'sha0') return { key: 'sha', label: 'SHA' };
+    if (c === 'sha1') return { key: 'sha1', label: 'SHA-1' };
+    if (c === 'sha256') return { key: 'sha256', label: 'SHA-256' };
+    if (c === 'sha512') return { key: 'sha512', label: 'SHA-512' };
+    if (c === 'sha224') return { key: 'sha224', label: 'SHA-224' };
+    if (c === 'sha384') return { key: 'sha384', label: 'SHA-384' };
+    if (c === 'sha3') return { key: 'sha3', label: 'SHA-3' };
+    return null;
+}
+
+function matchHackerMethod(raw) {
+    const s = normBase(raw);
+    const c = normCompact(raw);
+    if (!c) return null;
+
+    if (c.includes('木馬') || c.includes('特洛伊') || c.includes('trojan')) return { key: 'trojan', label: '特洛伊木馬' };
+    if (c.includes('蠕蟲') || c.includes('worm')) return { key: 'worm', label: '蠕蟲' };
+    if (c.includes('勒索') || c.includes('ransom')) return { key: 'ransomware', label: '勒索軟體' };
+    if (c.includes('病毒') || c.includes('virus')) return { key: 'virus', label: '病毒' };
+    if (
+        c.includes('阻斷服務') || c.includes('拒絕服務') || c.includes('啟動溢滿') ||
+        c.includes('synflood') || c.includes('pingofdeath') || c.includes('denialofservice') ||
+        /\bd?dos\b/.test(s) || c === 'dos' || c === 'ddos'
+    ) return { key: 'dos', label: '阻斷服務 (DoS/DDoS)' };
+    if (c.includes('社交工程') || c.includes('socialengineering')) return { key: 'social', label: '社交工程' };
+    if (c.includes('釣魚') || c.includes('phishing')) return { key: 'phishing', label: '網路釣魚' };
+    if (c.includes('網址嫁接') || c.includes('快取毒化') || c.includes('dns毒化') || c.includes('pharming')) {
+        return { key: 'pharming', label: '網址嫁接' };
+    }
+    if (c.includes('鍵盤側錄') || c.includes('鍵盤監聽') || c.includes('側錄') || c.includes('keylog')) {
+        return { key: 'keylogger', label: '鍵盤側錄' };
+    }
+    if (
+        c.includes('封包監聽') || c.includes('封包竊聽') || c.includes('封包嗅探') ||
+        c.includes('監聽') || c.includes('竊聽') || c.includes('sniffer') ||
+        c.includes('sniffing') || c.includes('eavesdrop')
+    ) return { key: 'sniffing', label: '封包監聽／竊聽' };
+    if (c.includes('後門') || c.includes('backdoor')) return { key: 'backdoor', label: '後門' };
+    if (c.includes('arp欺騙') || c.includes('arp偽造') || c.includes('arp毒化') || c.includes('arpspoof')) {
+        return { key: 'arp_spoof', label: 'ARP 欺騙' };
+    }
+    if (c.includes('ip偽造') || c.includes('ip欺騙') || c.includes('位址偽造') || c.includes('位址欺騙') || c.includes('ipspoof') || c.includes('spoofing')) {
+        return { key: 'ip_spoof', label: 'IP 偽造' };
+    }
+    if (c.includes('緩衝區溢位') || c.includes('緩衝溢位') || c.includes('堆疊溢位') || c.includes('bufferoverflow')) {
+        return { key: 'buf_overflow', label: '緩衝區溢位' };
+    }
+    if (c.includes('中間人') || c.includes('maninthemiddle') || /\bmitm\b/.test(s) || c === 'mitm') {
+        return { key: 'mitm', label: '中間人攻擊' };
+    }
+    if (c.includes('sql注入') || c.includes('sql隱碼') || c.includes('資料隱碼') || c.includes('sqlinjection') || /\bsqli\b/.test(s) || c === 'sqli') {
+        return { key: 'sqli', label: 'SQL 注入' };
+    }
+    if (c.includes('跨站腳本') || /\bxss\b/.test(s) || c === 'xss') return { key: 'xss', label: 'XSS 跨站腳本' };
+    if (c.includes('跨站請求') || /\bcsrf\b/.test(s) || c === 'csrf') return { key: 'csrf', label: 'CSRF 跨站請求偽造' };
+    if (c.includes('密碼破解') || c.includes('字典攻擊') || c.includes('暴力破解') || c.includes('bruteforce') || c.includes('dictionaryattack')) {
+        return { key: 'pw_crack', label: '密碼破解' };
+    }
+    if (c.includes('間諜軟體') || c.includes('間諜程式') || c.includes('spyware')) return { key: 'spyware', label: '間諜軟體' };
+    if (c.includes('連線劫持') || c.includes('會話劫持') || c.includes('sessionhijack')) return { key: 'hijack', label: '連線劫持' };
+    if (c.includes('惡意程式') || c.includes('惡意軟體') || c.includes('malware')) return { key: 'malware', label: '惡意程式' };
+    return null;
+}
+
+function matchInfoSecGoal(raw) {
+    const c = normCompact(raw);
+    if (!c) return null;
+    if (c === '機密性' || c === '私密性' || c === '保密性' || c === '機密' || c === '私密' || c === 'confidentiality' || c.includes('機密性') || c.includes('私密性')) {
+        return { key: 'confidentiality', label: '機密性／私密性' };
+    }
+    if (c === '完整性' || c === '完整' || c === 'integrity' || c.includes('完整性')) {
+        return { key: 'integrity', label: '完整性' };
+    }
+    if (c === '可用性' || c === '可用' || c === '可得性' || c === 'availability' || c.includes('可用性')) {
+        return { key: 'availability', label: '可用性' };
+    }
+    if (c === '不可否認性' || c === '不可否認' || c === '無法否認' || c === 'nonrepudiation' || c.includes('不可否認')) {
+        return { key: 'nonrepudiation', label: '不可否認性' };
+    }
+    if (c === '可靠性' || c === '可靠度' || c === '可靠' || c === 'reliability' || c.includes('可靠性')) {
+        return { key: 'reliability', label: '可靠性' };
+    }
+    return null;
+}
+
+function matchFirewallType(raw) {
+    const s = normBase(raw);
+    const c = normCompact(raw);
+    if (!c) return null;
+
+    if (
+        c.includes('封包過濾') || c.includes('封包攔截') || c.includes('封包篩選') ||
+        c.includes('packetfilter') || c.includes('packetfiltering')
+    ) return { key: 'packet_filter', label: '封包過濾型（封包攔截）' };
+
+    if (
+        c.includes('應用閘道') || c.includes('應用層閘道') || c.includes('應用型') ||
+        c.includes('代理伺服器') || c.includes('代理型') || c.includes('proxy') ||
+        c.includes('applicationgateway') || c.includes('applicationlevelgateway') ||
+        c === '應用' || c === '應用層' || c === '代理'
+    ) return { key: 'app_gateway', label: '應用層閘道型（代理伺服器）' };
+
+    if (c.includes('狀態檢測') || c.includes('狀態檢查') || c.includes('狀態式') || c.includes('stateful')) {
+        return { key: 'stateful', label: '狀態檢測型' };
+    }
+    if (/\bwaf\b/.test(s) || c === 'waf' || c.includes('網站應用程式防火牆') || c.includes('webapplicationfirewall')) {
+        return { key: 'waf', label: 'WAF' };
+    }
+    return null;
+}
+
+function matchLifecycleMalware(raw) {
+    const c = normCompact(raw);
+    if (!c) return null;
+    if (c === '病毒' || c === '電腦病毒' || c === 'virus' || c === 'computervirus') {
+        return { key: 'virus', label: '電腦病毒 (Virus)' };
+    }
+    return null;
+}
+
+const fillQuestions = [
+    { q: 1, count: 2, ptsPer: 3, matcher: matchSecretKey },
+    { q: 2, count: 2, ptsPer: 3, matcher: matchPublicKey, shaWarnId: 'q2-sha-warn' },
+    { q: 3, count: 2, ptsPer: 3, matcher: matchHashAlgo },
+    { q: 4, count: 3, ptsPer: 3, matcher: matchHackerMethod },
+    { q: 5, count: 3, ptsPer: 3, matcher: matchInfoSecGoal },
+    { q: 6, count: 2, ptsPer: 3, matcher: matchFirewallType },
+    { q: 7, count: 1, ptsPer: 3, matcher: matchLifecycleMalware }
+];
+
+/* ===== Exam State ===== */
+let fillGraded = false;
+let fillScore = 0;
+let fillCorrectCount = 0;
+const shortMax = { 1: 10, 2: 15, 3: 10, 4: 10, 5: 10 };
+const shortScores = { 1: null, 2: null, 3: null, 4: null, 5: null };
+
+/* ===== Grading Part 1 ===== */
+function gradeFillAll() {
+    fillGraded = true;
+    fillScore = 0;
+    fillCorrectCount = 0;
+
+    fillQuestions.forEach(cfg => {
+        const seen = new Set();
+        let qCorrect = 0;
+        let qShaWarn = false;
+        const maxPts = cfg.count * cfg.ptsPer;
+
+        for (let i = 0; i < cfg.count; i++) {
+            const inp = document.getElementById(`f-q${cfg.q}-${i}`);
+            const mark = document.getElementById(`m-q${cfg.q}-${i}`);
+            const hint = document.getElementById(`h-q${cfg.q}-${i}`);
+            const raw = inp.value;
+            const res = cfg.matcher(raw);
+
+            inp.classList.remove('in-ok', 'in-bad', 'in-warn');
+            hint.className = 'blank-hint';
+
+            if (!normBase(raw)) {
+                inp.classList.add('in-bad');
+                mark.textContent = '❌';
+                hint.textContent = '尚未作答';
+                hint.classList.add('is-bad');
+                continue;
+            }
+
+            if (res && res.warn) {
+                inp.classList.add('in-warn');
+                mark.textContent = '⚠️';
+                hint.textContent = '課本曾列於此，但實務屬雜湊函數，考場優先填 RSA、DSA';
+                hint.classList.add('is-warn');
+                qShaWarn = true;
+                continue;
+            }
+
+            if (!res) {
+                inp.classList.add('in-bad');
+                mark.textContent = '❌';
+                hint.textContent = '答案不符，請對照下方標準答案';
+                hint.classList.add('is-bad');
+                continue;
+            }
+
+            if (seen.has(res.key)) {
+                inp.classList.add('in-bad');
+                mark.textContent = '❌';
+                hint.textContent = `與本題前面答案重複（${res.label}），不重複計分`;
+                hint.classList.add('is-bad');
+                continue;
+            }
+
+            seen.add(res.key);
+            qCorrect++;
+            fillCorrectCount++;
+            inp.classList.add('in-ok');
+            mark.textContent = '✅';
+            hint.textContent = res.bonus ? `給分（${res.label}）` : `正確（${res.label}）`;
+            hint.classList.add('is-ok');
+        }
+
+        if (cfg.shaWarnId) {
+            document.getElementById(cfg.shaWarnId).classList.toggle('show', qShaWarn);
+        }
+
+        const qPts = qCorrect * cfg.ptsPer;
+        fillScore += qPts;
+
+        const ptsEl = document.getElementById(`p1-q${cfg.q}-pts`);
+        ptsEl.textContent = `${qPts} / ${maxPts} 分`;
+        ptsEl.className = 'q-pts-badge ' + (qCorrect === cfg.count ? 'ok' : qCorrect > 0 ? 'part' : 'bad');
+
+        const navEl = document.getElementById(`nav-p1-${cfg.q}`);
+        navEl.textContent = qCorrect === cfg.count ? '✅' : qShaWarn ? '⚠️' : qCorrect > 0 ? `${qPts}/${maxPts}` : '❌';
+
+        document.getElementById(`exp-p1-${cfg.q}`).classList.add('show');
+    });
+
+    updateScoreUI();
+    syncExpandAllButton();
+}
+
+/* Clear per-input styling when edited after grading */
+document.querySelectorAll('.fill-input').forEach(inp => {
+    inp.addEventListener('input', () => {
+        inp.classList.remove('in-ok', 'in-bad', 'in-warn');
+        const idPart = inp.id.replace('f-', '');
+        const mark = document.getElementById('m-' + idPart);
+        const hint = document.getElementById('h-' + idPart);
+        if (mark) mark.textContent = '';
+        if (hint) { hint.textContent = ''; hint.className = 'blank-hint'; }
+    });
+});
+
+/* ===== Part 2: Toggle & Self-Grading ===== */
+function toggleShort(q) {
+    const box = document.getElementById(`ans-p2-${q}`);
+    const btn = document.getElementById(`btn-toggle-p2-${q}`);
+    const open = box.classList.toggle('show');
+    btn.textContent = open ? '🙈 隱藏標準詳解與參考圖' : '👁️ 顯示標準詳解與參考圖';
+    syncExpandAllButton();
+}
+
+function setSelfScore(q, score, tier) {
+    shortScores[q] = score;
+    const max = shortMax[q];
+    document.querySelectorAll(`.sg-btn[data-q="${q}"]`).forEach(btn => {
+        btn.classList.remove('active-zero', 'active-half', 'active-full');
+        if (btn.dataset.tier === tier) {
+            btn.classList.add('active-' + tier);
+        }
+    });
+
+    const ptsEl = document.getElementById(`p2-q${q}-pts`);
+    ptsEl.textContent = `${fmtScore(score)} / ${max} 分`;
+    ptsEl.className = 'q-pts-badge ' + (score === max ? 'ok' : score > 0 ? 'part' : 'bad');
+
+    const navEl = document.getElementById(`nav-p2-${q}`);
+    navEl.textContent = `${fmtScore(score)}/${max}`;
+
+    updateScoreUI();
+}
+
+/* ===== Expand / Collapse All Explanations ===== */
+function areAllDetailsExpanded() {
+    const fillExps = Array.from(document.querySelectorAll('.fill-exp'));
+    const shortExps = Array.from(document.querySelectorAll('.short-answer-box'));
+    return fillExps.every(el => el.classList.contains('show')) &&
+           shortExps.every(el => el.classList.contains('show'));
+}
+
+function syncExpandAllButton() {
+    const btn = document.getElementById('btn-expand-all');
+    btn.textContent = areAllDetailsExpanded() ? '🙈 全部收合詳解' : '👁️ 全部展開詳解';
+}
+
+function expandAllDetails() {
+    document.querySelectorAll('.fill-exp').forEach(el => el.classList.add('show'));
+    for (let q = 1; q <= 5; q++) {
+        document.getElementById(`ans-p2-${q}`).classList.add('show');
+        document.getElementById(`btn-toggle-p2-${q}`).textContent = '🙈 隱藏標準詳解與參考圖';
+    }
+    syncExpandAllButton();
+}
+
+function collapseAllDetails() {
+    document.querySelectorAll('.fill-exp').forEach(el => el.classList.remove('show'));
+    for (let q = 1; q <= 5; q++) {
+        document.getElementById(`ans-p2-${q}`).classList.remove('show');
+        document.getElementById(`btn-toggle-p2-${q}`).textContent = '👁️ 顯示標準詳解與參考圖';
+    }
+    syncExpandAllButton();
+}
+
+function toggleAllDetails() {
+    if (areAllDetailsExpanded()) collapseAllDetails();
+    else expandAllDetails();
+}
+
+/* ===== Score Aggregation ===== */
+function updateScoreUI() {
+    let shortTotal = 0;
+    let shortRated = 0;
+    for (let q = 1; q <= 5; q++) {
+        if (shortScores[q] !== null) {
+            shortTotal += shortScores[q];
+            shortRated++;
+        }
+    }
+    const grandTotal = fillScore + shortTotal;
+    const pct = Math.min(100, Math.round(grandTotal));
+
+    document.getElementById('top-fill-score').textContent = fmtScore(fillScore);
+    document.getElementById('top-short-score').textContent = fmtScore(shortTotal);
+    document.getElementById('top-total-score').textContent = fmtScore(grandTotal);
+    document.getElementById('top-score-bar').style.width = pct + '%';
+    document.getElementById('top-score-pct').textContent = fmtScore(grandTotal) + '%';
+
+    document.getElementById('p1-score-badge').textContent = fillGraded ? fmtScore(fillScore) : '尚未批改';
+    document.getElementById('p1-footer-score').textContent = fillGraded ? fmtScore(fillScore) : '尚未批改';
+    document.getElementById('p1-footer-detail').textContent = fillGraded ? `（答對 ${fillCorrectCount} / 15 格）` : '';
+
+    document.getElementById('p2-score-badge').textContent = fmtScore(shortTotal);
+
+    document.getElementById('sum-total').textContent = `總分：${fmtScore(grandTotal)} / 100 分`;
+    document.getElementById('sum-detail').textContent =
+        `填充題：${fmtScore(fillScore)} / 45 分（${fillGraded ? `答對 ${fillCorrectCount} / 15 格` : '尚未批改'}）　｜　簡答與手繪自評：${fmtScore(shortTotal)} / 55 分（已自評 ${shortRated} / 5 題）`;
+}
+
+/* ===== Reset Functions ===== */
+function resetPart1() {
+    fillGraded = false;
+    fillScore = 0;
+    fillCorrectCount = 0;
+
+    fillQuestions.forEach(cfg => {
+        for (let i = 0; i < cfg.count; i++) {
+            const inp = document.getElementById(`f-q${cfg.q}-${i}`);
+            const mark = document.getElementById(`m-q${cfg.q}-${i}`);
+            const hint = document.getElementById(`h-q${cfg.q}-${i}`);
+            inp.value = '';
+            inp.classList.remove('in-ok', 'in-bad', 'in-warn');
+            mark.textContent = '';
+            hint.textContent = '';
+            hint.className = 'blank-hint';
+        }
+        if (cfg.shaWarnId) {
+            document.getElementById(cfg.shaWarnId).classList.remove('show');
+        }
+        const ptsEl = document.getElementById(`p1-q${cfg.q}-pts`);
+        ptsEl.textContent = `0 / ${cfg.count * cfg.ptsPer} 分`;
+        ptsEl.className = 'q-pts-badge';
+        document.getElementById(`nav-p1-${cfg.q}`).textContent = '';
+        document.getElementById(`exp-p1-${cfg.q}`).classList.remove('show');
+    });
+
+    updateScoreUI();
+    syncExpandAllButton();
+}
+
+function resetExam() {
+    const hasAnyInput =
+        fillGraded ||
+        Object.values(shortScores).some(v => v !== null) ||
+        Array.from(document.querySelectorAll('.fill-input, .answer-textarea')).some(el => el.value.trim() !== '');
+    if (hasAnyInput && !confirm('確定要清空所有作答紀錄、自評分數並收合詳解嗎？')) return;
+
+    resetPart1();
+
+    for (let q = 1; q <= 5; q++) {
+        shortScores[q] = null;
+        document.getElementById(`ta-p2-${q}`).value = '';
+        document.getElementById(`ans-p2-${q}`).classList.remove('show');
+        document.getElementById(`btn-toggle-p2-${q}`).textContent = '👁️ 顯示標準詳解與參考圖';
+        document.querySelectorAll(`.sg-btn[data-q="${q}"]`).forEach(btn => {
+            btn.classList.remove('active-zero', 'active-half', 'active-full');
+        });
+        const ptsEl = document.getElementById(`p2-q${q}-pts`);
+        ptsEl.textContent = `尚未自評 / ${shortMax[q]} 分`;
+        ptsEl.className = 'q-pts-badge';
+        document.getElementById(`nav-p2-${q}`).textContent = '';
+    }
+
+    updateScoreUI();
+    syncExpandAllButton();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+updateScoreUI();
+</script>
+</body>
+</html>
